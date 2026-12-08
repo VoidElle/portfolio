@@ -26,6 +26,8 @@
         "code": "Code",
         "live": "Live",
         "caseStudy": "Case Study",
+        "stars": "stars",
+        "forks": "forks",
         "viewAll": "View all projects",
         "allTitle": "All projects",
         "allSub": "Everything I've built, grouped by area.",

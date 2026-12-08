@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import { useLang } from '../context/useLang';
 import { getTechIcon } from '../data/techIcons';
+import type { RepoStats } from '../hooks/useGithubRepoStats';
 
 interface Props {
     title: string;
@@ -15,10 +16,18 @@ interface Props {
     source?: string;
     caseStudy?: string;
     animDelay?: number;
+    repoStats?: RepoStats;
 }
 
-const PortfolioItem: React.FC<Props> = ({ title, description, imgUrl, imgDarkUrl, imgContain = false, stack, link, source, caseStudy, animDelay = 0 }) => {
-    const { t } = useLang();
+const PortfolioItem: React.FC<Props> = ({ title, description, imgUrl, imgDarkUrl, imgContain = false, stack, link, source, caseStudy, animDelay = 0, repoStats }) => {
+    const { t, lang } = useLang();
+    const compact = new Intl.NumberFormat(lang, { notation: 'compact' });
+    const counts = repoStats
+        ? [
+            { value: repoStats.stars, icon: 'fas fa-star', label: t('projects.stars') },
+            { value: repoStats.forks, icon: 'fas fa-code-fork', label: t('projects.forks') },
+        ].filter((c) => c.value > 0)
+        : [];
     const [ref, inView] = useInView<HTMLDivElement>();
     const isGithub = link?.includes('github.com') ?? false;
 
@@ -65,7 +74,19 @@ const PortfolioItem: React.FC<Props> = ({ title, description, imgUrl, imgDarkUrl
 
             <div className="p-4 flex flex-col flex-1">
                 <div className="flex items-start justify-between gap-2 mb-2.5 flex-wrap">
-                    <h3 className="font-head font-bold text-fg">{title}</h3>
+                    <div>
+                        <h3 className="font-head font-bold text-fg">{title}</h3>
+                        {counts.length > 0 && (
+                            <div className="flex gap-3 mt-1 text-[0.68rem] text-muted tabular-nums">
+                                {counts.map(({ value, icon, label }) => (
+                                    <span key={icon} className="inline-flex items-center gap-1" aria-label={`${value} ${label}`}>
+                                        <i className={icon} aria-hidden="true" />
+                                        {compact.format(value)}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
+                    </div>
                     <div className="flex flex-wrap gap-1.5 justify-end">
                         {caseStudy && (
                             <Link

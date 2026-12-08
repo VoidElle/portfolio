@@ -26,6 +26,8 @@
         "code": "Codice",
         "live": "Live",
         "caseStudy": "Case Study",
+        "stars": "stelle",
+        "forks": "fork",
         "viewAll": "Vedi tutti i progetti",
         "allTitle": "Tutti i progetti",
         "allSub": "Tutto quello che ho costruito, diviso per area.",

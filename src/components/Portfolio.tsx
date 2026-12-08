@@ -1,12 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import portfolio from "../data/portfolio";
+import portfolio, { featuredProjects } from "../data/portfolio";
 import ProjectGrid from "./ProjectGrid";
 import { useLang } from '../context/useLang';
-
-// Avvale + the 5 most recent projects; the rest live on /projects.
-const INITIAL_COUNT = 6;
 
 const Portfolio: React.FC = () => {
     const { t } = useLang();
@@ -23,9 +20,9 @@ const Portfolio: React.FC = () => {
                 {t('projects.sub')}
             </p>
 
-            <ProjectGrid projects={portfolio.slice(0, INITIAL_COUNT)} />
+            <ProjectGrid projects={featuredProjects} />
 
-            {portfolio.length > INITIAL_COUNT && (
+            {portfolio.length > featuredProjects.length && (
                 <div className="flex justify-center mt-10">
                     <Link
                         to="/projects"

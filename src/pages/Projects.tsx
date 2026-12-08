@@ -58,7 +58,7 @@ const Projects = () => {
                     >
                         {t(`projects.categories.${category}`)}
                     </h2>
-                    <ProjectGrid projects={projects} />
+                    <ProjectGrid projects={projects} sortByStars />
                 </section>
             ))}
 

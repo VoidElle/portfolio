@@ -233,4 +233,12 @@ const portfolio: Project[] = [
     },
 ];
 
+// Shown on the home page, in this order: Avvale, the most popular projects, then the newest.
+const FEATURED_IDS = [15, 7, 6, 5, 20, 19];
+export const featuredProjects = FEATURED_IDS.map((id) => {
+    const project = portfolio.find((p) => p.id === id);
+    if (!project) throw new Error(`Featured project ${id} not found`);
+    return project;
+});
+
 export default portfolio;
