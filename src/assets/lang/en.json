@@ -30,6 +30,11 @@
     "portfolio": {
         "title": "Portfolio",
         "projects": {
+            "20": { "description": "Python library to read and change every setting of the AULA F75 keyboard over USB, the 2.4G dongle or Bluetooth, no official driver needed" },
+            "19": { "description": "HTTPS client for Expo and React Native that trusts only the certificates you ship, for self-signed IoT devices and IP-only hosts" },
+            "18": { "description": "ESP32 and ESPHome bridge that controls a DAB Esybox pump from Home Assistant over Bluetooth, with no cloud and no maintenance outages" },
+            "17": { "description": "Home Assistant integration that switches to a backup TTS engine when the primary one fails or is too slow, so voice assistants never go silent" },
+            "16": { "description": "Python tool that periodically checks the Tuscany CUP booking portal for an e-prescription and alerts you on Telegram as soon as a slot frees up" },
             "15": { "description": "Confidential enterprise mobile apps I built for several clients at Avvale, across cross-platform and native projects. Names and details stay under NDA" },
             "14": { "description": "Passive LQI and routing-health monitor for Zigbee2MQTT that flags degrading devices before they fail, without extra radio traffic" },
             "13": { "description": "AI skill that turns yesterday's Jira activity into a ready-to-paste standup summary via MCP" },
@@ -222,6 +227,206 @@
             "links": "Links",
             "live": "Live",
             "code": "Source"
+        },
+        "open-aula-f75-api": {
+            "subtitle": "A Python library that controls the AULA F75 keyboard over USB, 2.4G and Bluetooth, without the official driver.",
+            "summary": "Case study of Open AULA F75 API, a Python library that reads and changes the settings of the AULA F75 keyboard over USB, 2.4G and Bluetooth.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "Open AULA F75 API is a Python library to read and change the settings of the AULA F75 mechanical keyboard. I built it because the official software runs only on Windows and the web driver only in Chrome or Edge, and I use a Mac. It covers lighting effects, per-key RGB, the keymap on all three layers, macros, polling rate, sleep timer and battery info, with the same API over USB, the 2.4G dongle and Bluetooth."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "The library is written in Python 3.10+ and talks to the keyboard through hidapi, so it needs no kernel driver and should also run on Windows and Linux. Settings come back as typed objects, and the test suite runs on CI against fake HID devices that answer like the real keyboard.",
+                    "callout": "The protocol was reconstructed from the commands the official web driver sends. The framing, the command list and the layouts of the settings block, color table, keymap and macro table are documented in the repository so others can build on them."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "One connect() call picks the best available link and returns a keyboard object with the same methods on every connection.",
+                    "bullets": [
+                        "connect() tries USB first, then the 2.4G dongle, then Bluetooth LE.",
+                        "High-level setters change only the requested field, then read the whole block back and compare it, raising an error if it does not match.",
+                        "Keymap and macro APIs work by key name, including modifier combinations, media keys, mouse buttons and macro playback modes.",
+                        "A backup script saves the settings, color table, per-key colors, keymap layers and macros to JSON, and saves nothing if any part cannot be read."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "Writing to a keyboard's memory is risky, so the design puts safety ahead of convenience.",
+                    "bullets": [
+                        "Bluetooth drops most frames of long replies, so reads repeat until every frame has arrived. A full backup over Bluetooth takes about 11 minutes, against 0.2 s over USB.",
+                        "Writes are refused unless the device UUID is the F75's, and a keymap write that would remove the last Fn key is refused too.",
+                        "The factory reset command only runs when called with confirm=True."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "Open AULA F75 API is released as open source under the MIT license. The whole API has been verified on a real keyboard over USB, 2.4G and Bluetooth, with each change read back and restored, and it is how I configure my own keyboard on macOS."
+                }
+            }
+        },
+        "expo-self-signed-https": {
+            "subtitle": "An HTTPS client for Expo that trusts only the certificates you ship, for self-signed and IP-only hosts.",
+            "summary": "Case study of expo-self-signed-https, an Expo native module that lets React Native apps talk to self-signed and IP-only HTTPS hosts safely.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "expo-self-signed-https is an HTTPS client for Expo and React Native apps that need to reach hosts the system trust store cannot verify, such as IoT devices on a local network or a device hotspot reached by IP. On iOS and Android those certificates make fetch and axios fail with a generic network error before any HTTP exchange, and JavaScript has no option to accept them. The library accepts only the certificates the app ships, with optional public-key pins."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "It is an Expo native module with a Swift implementation on iOS and a Kotlin one on Android, behind a strict TypeScript API and an optional axios adapter. It targets Expo SDK 58, iOS 16.4+ and Android API 24+, and needs a development build.",
+                    "callout": "The usual workaround, native code that trusts every certificate, is not an option for a store app: Google Play flags a trust-all X509TrustManager or a HostnameVerifier that always returns true, and it would trust anyone answering on that address. Accepting only the shipped certificates keeps the app both working and publishable."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "The app declares, per host, which certificates it trusts, and every request is checked against that list on the native side.",
+                    "bullets": [
+                        "System CAs are never trusted: the chain must validate against the certificates the app provides.",
+                        "Optional SPKI pins are checked over the validated chain.",
+                        "Only hosts on the allowlist are reachable, only over https, with TLS 1.2 minimum and redirects not followed.",
+                        "iOS and Android apply the same rules and return the same error codes, so the JavaScript side handles failures once."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "The library deliberately skips hostname checks to support IP-only hosts, so the security model has to be narrow and explicit.",
+                    "bullets": [
+                        "It is not meant for public internet hosts, and the documentation says so before anything else.",
+                        "Keeping behavior and error codes identical across two native implementations needed a shared rule set and tests on both platforms.",
+                        "The module cannot run in Expo Go, so the docs walk through prebuild and development builds."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "expo-self-signed-https is released as open source under the MIT license, with CI and full documentation of the API, the security model, certificates and pins, debugging and limitations. It came out of a real need to talk to local devices from a store app without weakening TLS."
+                }
+            }
+        },
+        "dab-esybox-local-bridge": {
+            "subtitle": "A local Bluetooth bridge between a DAB Esybox pump and Home Assistant, running on an ESP32 with ESPHome.",
+            "summary": "Case study of DAB Esybox Local Bridge, an ESP32 and ESPHome bridge that monitors and controls a DAB Esybox pump from Home Assistant over Bluetooth LE.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "DAB Esybox Local Bridge connects a DAB Esybox water pump to Home Assistant over Bluetooth LE, through an ESP32 running ESPHome. The existing cloud integration depends on the DAB servers, which go into maintenance regularly, and during those windows every entity turns unknown and the pump cannot be controlled. This bridge talks to the pump directly, the same way the official app does in local mode, so monitoring and control keep working with no internet."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "The bridge is an ESPHome configuration with custom C++ components, shipped as a remote package so updates are a version bump. It runs on any ESP32 with Wi-Fi and Bluetooth LE, with ready-made configs for seven chip variants, and exposes about 80 entities to Home Assistant through the native API.",
+                    "callout": "The enum labels come from the pump's own parameter definition, generated into a header, so values shown in Home Assistant match what the pump reports. Codes the definition does not list are shown as the raw number rather than guessed."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "Every 8 seconds the bridge reads the full parameter set the pump exposes locally and publishes it to Home Assistant.",
+                    "bullets": [
+                        "Sensors cover pressure, flow, speed, power, temperatures, water and energy counters, pump status and error history.",
+                        "Controls include the pressure setpoint, restart pressure drop, pump enable, Power Shower and Sleep Mode, and writes are confirmed by the pump in the next read.",
+                        "The 8 second polling also keeps the session alive, since the pump drops it after about 20 minutes without requests.",
+                        "A Connected sensor and the Bluetooth RSSI track link health, and after 60 seconds without data every reading goes unknown so stale values never look current."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "The local protocol has no authentication and no encryption, and the pump has hard limits the bridge has to work around.",
+                    "bullets": [
+                        "The README states the security risks up front: anyone in Bluetooth range can read the traffic, and a takeover only shows up as the Connected sensor turning off.",
+                        "The pump only accepts a local connection after its button is held for about 5 seconds, so the docs explain how to get notified when the link drops.",
+                        "Local mode turns the pump's Wi-Fi off, which the docs call out so users know the cloud integration will show unknown meanwhile."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "DAB Esybox Local Bridge is released as open source under the MIT license, with versioned releases and a changelog. It is verified on a real Esybox with the classic ESP32, and it is how I monitor and control my own pump without depending on the cloud."
+                }
+            }
+        },
+        "hass-tts-fallback": {
+            "subtitle": "A Home Assistant TTS entity that switches to a backup engine when the main one fails.",
+            "summary": "Case study of TTS Fallback, a Home Assistant custom integration that renders speech with a primary TTS engine and falls back to a second one when it fails.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "TTS Fallback is a Home Assistant custom integration that adds one text-to-speech entity backed by two engines. Home Assistant has no built-in way to fall back from one TTS engine to another, so when a cloud voice stops answering or the internet is down, an Assist satellite stays silent. With TTS Fallback each message is rendered by a primary engine, such as Microsoft Edge TTS, and by a local fallback, such as Piper, when the primary fails or is too slow."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "The integration is written in Python against the Home Assistant TTS platform and is configured entirely from the UI, with no YAML. It can be used anywhere a TTS engine is accepted: an Assist pipeline, the tts.speak action or a media player.",
+                    "callout": "The timeout measures time to first audio rather than the whole message, so a slow primary is abandoned after 3 seconds by default instead of keeping the user waiting for a full render."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "For each message the entity tries the primary engine and only calls the fallback when it has to.",
+                    "bullets": [
+                        "Fallback triggers on an error, on empty audio, or when the primary produces no audio within the timeout, and every failover logs a warning with the engine and the reason.",
+                        "Each engine gets the language in its own spelling, such as it-IT, it_IT or it, plus its own voice and extra options.",
+                        "Sentences glued together by an LLM get their missing space, so engines do not read the period aloud as \"dot\".",
+                        "The audio is returned in the format of the engine that answered, and Home Assistant converts it for the caller."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "Wrapping other engines inside one entity meant working within how Home Assistant caches and passes options to TTS.",
+                    "bullets": [
+                        "Loops, where A falls back to B and B falls back to A, are refused in the configuration and stopped at runtime.",
+                        "The configuration form lists the options each engine accepts and rejects the others, so mistakes surface when saving rather than when speaking.",
+                        "Home Assistant caches the entity's output per message, so a message once answered by the fallback keeps that voice until the cache is cleared, which is documented."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "TTS Fallback is released as an open source custom integration, installable as a custom repository or manually. It is tested on Home Assistant OS with Edge TTS as primary and Piper as fallback, and it keeps my own voice assistants talking when the cloud voice is down."
+                }
+            }
+        },
+        "tuscany-cup-periodic-checker": {
+            "subtitle": "A periodic checker for the Tuscany CUP booking portal that alerts you as soon as an appointment frees up.",
+            "summary": "Case study of Tuscany CUP Periodic Checker, a Python tool that watches the Regione Toscana CUP portal for an e-prescription and sends an alert when a slot appears.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "Tuscany CUP Periodic Checker takes an electronic prescription, periodically asks the Regione Toscana CUP booking portal for available appointments and sends a notification as soon as a free slot appears. Without it, the only way to catch a freed-up appointment is to keep reloading the portal by hand. It targets one regional service, so its interface and documentation are in Italian on purpose."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "The tool is written in Python and runs on the standard library alone, with Brotli as an optional dependency. It runs from a terminal on macOS, Linux and Windows, or 24/7 as a Home Assistant add-on whose Docker images are built on GitHub Actions and published to GHCR.",
+                    "callout": "It uses the same two calls the public portal makes, at roughly one check per hour with random jitter plus two night checks, which is less than a person reloading the page would do."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "Each check reads the prescription, asks for availability and alerts only when something new appears.",
+                    "bullets": [
+                        "The prescription is re-read at every check, because the portal regenerates its IDs.",
+                        "Two extra checks run shortly after midnight, when the portal loads new dates.",
+                        "Alerts go to Telegram with date, time, facility, address, phone and a book-now button, plus a desktop notification on macOS, Linux or Windows.",
+                        "A \"not available\" button under each slot in Telegram dismisses it, so that slot is never notified again."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "The tool handles health data and talks to a public service, so privacy and politeness drove the design.",
+                    "bullets": [
+                        "Personal data stays only in the local .env file and never ends up in the logs.",
+                        "The interval has a random ±20% jitter and a short pause between the two calls, to avoid a fixed, bot-like pattern.",
+                        "A repeated network or API error is logged again but not re-sent, so a portal outage does not flood Telegram."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "Tuscany CUP Periodic Checker is published as an open source project with unit and end-to-end tests against a fake portal. It runs as a Home Assistant add-on on an always-on setup, and it is how I stopped refreshing the booking portal by hand."
+                }
+            }
         },
         "avvale-projects": {
             "subtitle": "The mobile apps I designed and shipped for enterprise clients at Avvale, described in general terms because every engagement is under NDA.",

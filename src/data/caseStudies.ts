@@ -1,3 +1,8 @@
+import openAulaF75ApiImage from "../assets/projects/openAulaF75Api.webp";
+import expoSelfSignedHttpsImage from "../assets/projects/expoSelfSignedHttps.webp";
+import dabEsyboxLocalBridgeImage from "../assets/projects/dabEsyboxLocalBridge.webp";
+import hassTtsFallbackImage from "../assets/projects/hassTtsFallback.svg";
+import tuscanyCupCheckerImage from "../assets/projects/tuscanyCupChecker.webp";
 import zigbeeMeshHealthImage from "../assets/projects/zigbeeMeshHealth.png";
 import hassLlmWatchdogImage from "../assets/projects/hassLlmWatchdog.webp";
 import sossoldiImage from "../assets/projects/sossoldi.webp";
@@ -114,6 +119,212 @@ export const caseStudies: CaseStudy[] = [
                 id: "outcome",
                 titleKey: "caseStudies.avvale-projects.sections.outcome.title",
                 bodyKey: "caseStudies.avvale-projects.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "open-aula-f75-api",
+        projectId: 20,
+        title: "Open AULA F75 API",
+        subtitleKey: "caseStudies.open-aula-f75-api.subtitle",
+        roleKey: "caseStudies.open-aula-f75-api.role",
+        stack: ["Python",  "USB HID",  "Bluetooth LE"],
+        coverImg: openAulaF75ApiImage,
+        coverCaptionKey: "caseStudies.open-aula-f75-api.coverCaption",
+        sourceUrl: "https://github.com/VoidElle/open-aula-f75-api",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.open-aula-f75-api.sections.overview.title",
+                bodyKey: "caseStudies.open-aula-f75-api.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.open-aula-f75-api.sections.stack.title",
+                bodyKey: "caseStudies.open-aula-f75-api.sections.stack.body",
+                calloutKey: "caseStudies.open-aula-f75-api.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.open-aula-f75-api.sections.how-it-works.title",
+                bodyKey: "caseStudies.open-aula-f75-api.sections.how-it-works.body",
+                bulletsKey: "caseStudies.open-aula-f75-api.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.open-aula-f75-api.sections.challenges.title",
+                bodyKey: "caseStudies.open-aula-f75-api.sections.challenges.body",
+                bulletsKey: "caseStudies.open-aula-f75-api.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.open-aula-f75-api.sections.outcome.title",
+                bodyKey: "caseStudies.open-aula-f75-api.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "expo-self-signed-https",
+        projectId: 19,
+        title: "Expo Self-Signed HTTPS",
+        subtitleKey: "caseStudies.expo-self-signed-https.subtitle",
+        roleKey: "caseStudies.expo-self-signed-https.role",
+        stack: ["Expo",  "React Native",  "TypeScript",  "Swift",  "Kotlin",  "iOS",  "Android"],
+        coverImg: expoSelfSignedHttpsImage,
+        coverCaptionKey: "caseStudies.expo-self-signed-https.coverCaption",
+        sourceUrl: "https://github.com/VoidElle/expo-self-signed-https",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.expo-self-signed-https.sections.overview.title",
+                bodyKey: "caseStudies.expo-self-signed-https.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.expo-self-signed-https.sections.stack.title",
+                bodyKey: "caseStudies.expo-self-signed-https.sections.stack.body",
+                calloutKey: "caseStudies.expo-self-signed-https.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.expo-self-signed-https.sections.how-it-works.title",
+                bodyKey: "caseStudies.expo-self-signed-https.sections.how-it-works.body",
+                bulletsKey: "caseStudies.expo-self-signed-https.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.expo-self-signed-https.sections.challenges.title",
+                bodyKey: "caseStudies.expo-self-signed-https.sections.challenges.body",
+                bulletsKey: "caseStudies.expo-self-signed-https.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.expo-self-signed-https.sections.outcome.title",
+                bodyKey: "caseStudies.expo-self-signed-https.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "dab-esybox-local-bridge",
+        projectId: 18,
+        title: "DAB Esybox Local Bridge",
+        subtitleKey: "caseStudies.dab-esybox-local-bridge.subtitle",
+        roleKey: "caseStudies.dab-esybox-local-bridge.role",
+        stack: ["ESPHome",  "ESP32",  "C++",  "Bluetooth LE",  "Home Assistant"],
+        coverImg: dabEsyboxLocalBridgeImage,
+        coverCaptionKey: "caseStudies.dab-esybox-local-bridge.coverCaption",
+        sourceUrl: "https://github.com/VoidElle/dab-esybox-local-bridge",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.dab-esybox-local-bridge.sections.overview.title",
+                bodyKey: "caseStudies.dab-esybox-local-bridge.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.dab-esybox-local-bridge.sections.stack.title",
+                bodyKey: "caseStudies.dab-esybox-local-bridge.sections.stack.body",
+                calloutKey: "caseStudies.dab-esybox-local-bridge.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.dab-esybox-local-bridge.sections.how-it-works.title",
+                bodyKey: "caseStudies.dab-esybox-local-bridge.sections.how-it-works.body",
+                bulletsKey: "caseStudies.dab-esybox-local-bridge.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.dab-esybox-local-bridge.sections.challenges.title",
+                bodyKey: "caseStudies.dab-esybox-local-bridge.sections.challenges.body",
+                bulletsKey: "caseStudies.dab-esybox-local-bridge.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.dab-esybox-local-bridge.sections.outcome.title",
+                bodyKey: "caseStudies.dab-esybox-local-bridge.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "hass-tts-fallback",
+        projectId: 17,
+        title: "Hass TTS Fallback",
+        subtitleKey: "caseStudies.hass-tts-fallback.subtitle",
+        roleKey: "caseStudies.hass-tts-fallback.role",
+        stack: ["Python",  "Home Assistant"],
+        coverImg: hassTtsFallbackImage,
+        coverContain: true,
+        coverCaptionKey: "caseStudies.hass-tts-fallback.coverCaption",
+        sourceUrl: "https://github.com/VoidElle/hass-tts-fallback",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.hass-tts-fallback.sections.overview.title",
+                bodyKey: "caseStudies.hass-tts-fallback.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.hass-tts-fallback.sections.stack.title",
+                bodyKey: "caseStudies.hass-tts-fallback.sections.stack.body",
+                calloutKey: "caseStudies.hass-tts-fallback.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.hass-tts-fallback.sections.how-it-works.title",
+                bodyKey: "caseStudies.hass-tts-fallback.sections.how-it-works.body",
+                bulletsKey: "caseStudies.hass-tts-fallback.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.hass-tts-fallback.sections.challenges.title",
+                bodyKey: "caseStudies.hass-tts-fallback.sections.challenges.body",
+                bulletsKey: "caseStudies.hass-tts-fallback.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.hass-tts-fallback.sections.outcome.title",
+                bodyKey: "caseStudies.hass-tts-fallback.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "tuscany-cup-periodic-checker",
+        projectId: 16,
+        title: "Tuscany CUP Periodic Checker",
+        subtitleKey: "caseStudies.tuscany-cup-periodic-checker.subtitle",
+        roleKey: "caseStudies.tuscany-cup-periodic-checker.role",
+        stack: ["Python",  "Telegram",  "Docker",  "Home Assistant"],
+        coverImg: tuscanyCupCheckerImage,
+        coverCaptionKey: "caseStudies.tuscany-cup-periodic-checker.coverCaption",
+        sourceUrl: "https://github.com/VoidElle/tuscany-CUP-periodic-checker",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.tuscany-cup-periodic-checker.sections.overview.title",
+                bodyKey: "caseStudies.tuscany-cup-periodic-checker.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.tuscany-cup-periodic-checker.sections.stack.title",
+                bodyKey: "caseStudies.tuscany-cup-periodic-checker.sections.stack.body",
+                calloutKey: "caseStudies.tuscany-cup-periodic-checker.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.tuscany-cup-periodic-checker.sections.how-it-works.title",
+                bodyKey: "caseStudies.tuscany-cup-periodic-checker.sections.how-it-works.body",
+                bulletsKey: "caseStudies.tuscany-cup-periodic-checker.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.tuscany-cup-periodic-checker.sections.challenges.title",
+                bodyKey: "caseStudies.tuscany-cup-periodic-checker.sections.challenges.body",
+                bulletsKey: "caseStudies.tuscany-cup-periodic-checker.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.tuscany-cup-periodic-checker.sections.outcome.title",
+                bodyKey: "caseStudies.tuscany-cup-periodic-checker.sections.outcome.body"
             }
         ]
     },

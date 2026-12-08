@@ -13,6 +13,11 @@ import openIalarmMkLocalApiImage from "../assets/projects/openIalarmMkLocalApi.w
 import whatIDidImage from "../assets/projects/whatIDid.webp";
 import zigbeeMeshHealthImage from "../assets/projects/zigbeeMeshHealth.png";
 import jiraStandupSkillImage from "../assets/projects/jiraStandupSkill.svg";
+import openAulaF75ApiImage from "../assets/projects/openAulaF75Api.webp";
+import expoSelfSignedHttpsImage from "../assets/projects/expoSelfSignedHttps.webp";
+import dabEsyboxLocalBridgeImage from "../assets/projects/dabEsyboxLocalBridge.webp";
+import hassTtsFallbackImage from "../assets/projects/hassTtsFallback.svg";
+import tuscanyCupCheckerImage from "../assets/projects/tuscanyCupChecker.webp";
 import avvaleLogomark from "../assets/projects/avvaleLogomark.png";
 
 export interface Project {
@@ -35,6 +40,47 @@ const portfolio: Project[] = [
         imgContain: true,
         stack: ["Flutter", "Dart", "React Native", "Expo", "TypeScript", "Kotlin", "Java", "Jetpack Compose", "Firebase", "Android", "iOS"],
         caseStudy: "avvale-projects"
+    },
+    {
+        id: 20,
+        title: "Open AULA F75 API",
+        imgUrl: openAulaF75ApiImage,
+        stack: ["Python", "USB HID", "Bluetooth LE"],
+        link: "https://github.com/VoidElle/open-aula-f75-api",
+        caseStudy: "open-aula-f75-api"
+    },
+    {
+        id: 19,
+        title: "Expo Self-Signed HTTPS",
+        imgUrl: expoSelfSignedHttpsImage,
+        stack: ["Expo", "React Native", "TypeScript", "Swift", "Kotlin", "iOS", "Android"],
+        link: "https://github.com/VoidElle/expo-self-signed-https",
+        caseStudy: "expo-self-signed-https"
+    },
+    {
+        id: 18,
+        title: "DAB Esybox Local Bridge",
+        imgUrl: dabEsyboxLocalBridgeImage,
+        stack: ["ESPHome", "ESP32", "C++", "Bluetooth LE", "Home Assistant"],
+        link: "https://github.com/VoidElle/dab-esybox-local-bridge",
+        caseStudy: "dab-esybox-local-bridge"
+    },
+    {
+        id: 17,
+        title: "Hass TTS Fallback",
+        imgUrl: hassTtsFallbackImage,
+        imgContain: true,
+        stack: ["Python", "Home Assistant"],
+        link: "https://github.com/VoidElle/hass-tts-fallback",
+        caseStudy: "hass-tts-fallback"
+    },
+    {
+        id: 16,
+        title: "Tuscany CUP Periodic Checker",
+        imgUrl: tuscanyCupCheckerImage,
+        stack: ["Python", "Telegram", "Docker", "Home Assistant"],
+        link: "https://github.com/VoidElle/tuscany-CUP-periodic-checker",
+        caseStudy: "tuscany-cup-periodic-checker"
     },
     {
         id: 14,
