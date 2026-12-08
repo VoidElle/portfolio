@@ -26,8 +26,17 @@
         "code": "Codice",
         "live": "Live",
         "caseStudy": "Case Study",
-        "showAll": "Mostra tutti i progetti",
-        "showLess": "Mostra meno"
+        "viewAll": "Vedi tutti i progetti",
+        "allTitle": "Tutti i progetti",
+        "allSub": "Tutto quello che ho costruito, diviso per area.",
+        "back": "Torna alla home",
+        "categories": {
+            "mobile": "App mobile",
+            "smart-home": "Smart home e IoT",
+            "libraries": "Librerie e API",
+            "web": "Web e desktop",
+            "tools": "AI e automazione"
+        }
     },
     "portfolio": {
         "title": "Portfolio",

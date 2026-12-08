@@ -1,22 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 
 import portfolio from "../data/portfolio";
-import PortfolioItem from "./PortfolioItem";
+import ProjectGrid from "./ProjectGrid";
 import { useLang } from '../context/useLang';
 
-// Avvale + the 5 most recent projects; the rest open on demand.
+// Avvale + the 5 most recent projects; the rest live on /projects.
 const INITIAL_COUNT = 6;
 
 const Portfolio: React.FC = () => {
     const { t } = useLang();
-    const [showAll, setShowAll] = useState(false);
-    const visible = showAll ? portfolio : portfolio.slice(0, INITIAL_COUNT);
-
-    const toggle = () => {
-        // Collapsing from far down would leave the reader below the section.
-        if (showAll) document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-        setShowAll(!showAll);
-    };
 
     return (
         <section id="projects" className="py-20 border-t border-subtle">
@@ -30,35 +23,17 @@ const Portfolio: React.FC = () => {
                 {t('projects.sub')}
             </p>
 
-            <div id="projects-grid" className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {visible.map((project, index) => (
-                    <PortfolioItem
-                        key={`portfolio-${project.id}`}
-                        imgUrl={project.imgUrl}
-                        imgDarkUrl={project.imgDarkUrl}
-                        imgContain={project.imgContain}
-                        title={project.title}
-                        description={t(`portfolio.projects.${project.id}.description`)}
-                        stack={project.stack}
-                        link={project.link}
-                        source={project.source}
-                        caseStudy={project.caseStudy}
-                        animDelay={(index % 2) * 80}
-                    />
-                ))}
-            </div>
+            <ProjectGrid projects={portfolio.slice(0, INITIAL_COUNT)} />
 
             {portfolio.length > INITIAL_COUNT && (
                 <div className="flex justify-center mt-10">
-                    <button
-                        type="button"
-                        onClick={toggle}
-                        aria-expanded={showAll}
-                        aria-controls="projects-grid"
+                    <Link
+                        to="/projects"
                         className="inline-flex items-center gap-2 rounded-full border border-subtle px-6 py-2.5 text-sm font-semibold text-fg hover:border-strong hover:text-accent transition-[color,border-color,transform] ease-out active:scale-[0.97]"
                     >
-                        {showAll ? t('projects.showLess') : `${t('projects.showAll')} (${portfolio.length})`}
-                    </button>
+                        {t('projects.viewAll')} ({portfolio.length})
+                        <i className="fas fa-arrow-right text-xs" aria-hidden="true" />
+                    </Link>
                 </div>
             )}
         </section>

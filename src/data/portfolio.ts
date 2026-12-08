@@ -20,9 +20,14 @@ import hassTtsFallbackImage from "../assets/projects/hassTtsFallback.svg";
 import tuscanyCupCheckerImage from "../assets/projects/tuscanyCupChecker.webp";
 import avvaleLogomark from "../assets/projects/avvaleLogomark.png";
 
+// Display order of the groups on the all-projects page.
+export const PROJECT_CATEGORIES = ['mobile', 'smart-home', 'libraries', 'web', 'tools'] as const;
+export type ProjectCategory = typeof PROJECT_CATEGORIES[number];
+
 export interface Project {
     id: number;
     title: string;
+    category: ProjectCategory;
     imgUrl?: string;
     imgDarkUrl?: string;
     imgContain?: boolean;
@@ -36,6 +41,7 @@ const portfolio: Project[] = [
     {
         id: 15,
         title: "Avvale Projects",
+        category: "mobile",
         imgUrl: avvaleLogomark,
         imgContain: true,
         stack: ["Flutter", "Dart", "React Native", "Expo", "TypeScript", "Kotlin", "Java", "Jetpack Compose", "Firebase", "Android", "iOS"],
@@ -44,6 +50,7 @@ const portfolio: Project[] = [
     {
         id: 20,
         title: "Open AULA F75 API",
+        category: "libraries",
         imgUrl: openAulaF75ApiImage,
         stack: ["Python", "USB HID", "Bluetooth LE"],
         link: "https://github.com/VoidElle/open-aula-f75-api",
@@ -52,6 +59,7 @@ const portfolio: Project[] = [
     {
         id: 19,
         title: "Expo Self-Signed HTTPS",
+        category: "libraries",
         imgUrl: expoSelfSignedHttpsImage,
         stack: ["Expo", "React Native", "TypeScript", "Swift", "Kotlin", "iOS", "Android"],
         link: "https://github.com/VoidElle/expo-self-signed-https",
@@ -60,6 +68,7 @@ const portfolio: Project[] = [
     {
         id: 18,
         title: "DAB Esybox Local Bridge",
+        category: "smart-home",
         imgUrl: dabEsyboxLocalBridgeImage,
         stack: ["ESPHome", "ESP32", "C++", "Bluetooth LE", "Home Assistant"],
         link: "https://github.com/VoidElle/dab-esybox-local-bridge",
@@ -68,6 +77,7 @@ const portfolio: Project[] = [
     {
         id: 17,
         title: "Hass TTS Fallback",
+        category: "smart-home",
         imgUrl: hassTtsFallbackImage,
         imgContain: true,
         stack: ["Python", "Home Assistant"],
@@ -77,6 +87,7 @@ const portfolio: Project[] = [
     {
         id: 16,
         title: "Tuscany CUP Periodic Checker",
+        category: "tools",
         imgUrl: tuscanyCupCheckerImage,
         stack: ["Python", "Telegram", "Docker", "Home Assistant"],
         link: "https://github.com/VoidElle/tuscany-CUP-periodic-checker",
@@ -85,6 +96,7 @@ const portfolio: Project[] = [
     {
         id: 14,
         title: "Zigbee Mesh Health",
+        category: "smart-home",
         imgUrl: zigbeeMeshHealthImage,
         imgContain: true,
         stack: ["JavaScript", "Zigbee2MQTT"],
@@ -94,6 +106,7 @@ const portfolio: Project[] = [
     {
         id: 13,
         title: "Jira Standup Skill",
+        category: "tools",
         imgUrl: jiraStandupSkillImage,
         imgContain: true,
         stack: ["MCP", "AI"],
@@ -103,6 +116,7 @@ const portfolio: Project[] = [
     {
         id: 12,
         title: "Hass LLM Watchdog",
+        category: "smart-home",
         imgUrl: hassLlmWatchdogImage,
         imgContain: true,
         stack: ["Python", "Home Assistant"],
@@ -112,6 +126,7 @@ const portfolio: Project[] = [
     {
         id: 11,
         title: "Hass Open iAlarm MK",
+        category: "smart-home",
         imgUrl: hassOpenIalarmMkImage,
         stack: ["Python", "Home Assistant"],
         link: "https://github.com/VoidElle/hass-open-ialarm-mk",
@@ -120,6 +135,7 @@ const portfolio: Project[] = [
     {
         id: 10,
         title: "Open iAlarm MK Local API",
+        category: "libraries",
         imgUrl: openIalarmMkLocalApiImage,
         stack: ["Python", "TCP"],
         link: "https://github.com/VoidElle/open-ialarm-mk-local-api",
@@ -128,6 +144,7 @@ const portfolio: Project[] = [
     {
         id: 9,
         title: "What I Did",
+        category: "web",
         imgUrl: whatIDidImage,
         stack: ["TypeScript", "Tauri"],
         link: "https://github.com/VoidElle/what-i-did",
@@ -136,6 +153,7 @@ const portfolio: Project[] = [
     {
         id: 8,
         title: "Gymnalyzer",
+        category: "web",
         imgUrl: gymnalyzerImage,
         stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
         link: "https://www.gymnalyzer.com",
@@ -144,6 +162,7 @@ const portfolio: Project[] = [
     {
         id: 7,
         title: "Open Tecnosystemi",
+        category: "smart-home",
         imgUrl: openTecnosystemi,
         stack: ["Python", "Home assistant"],
         link: "https://github.com/VoidElle/hass-open-tecnosystemi",
@@ -152,6 +171,7 @@ const portfolio: Project[] = [
     {
         id: 6,
         title: "Open Pico Local API",
+        category: "libraries",
         imgUrl: openPicoLocalApi,
         stack: ["Python", "UDP"],
         link: "https://github.com/VoidElle/open-pico-local-api",
@@ -160,6 +180,7 @@ const portfolio: Project[] = [
     {
         id: 5,
         title: "Open Polaris Local API",
+        category: "libraries",
         imgUrl: openPolarisLocalApi,
         stack: ["Python", "TCP"],
         link: "https://github.com/VoidElle/open-polaris-local-api",
@@ -168,6 +189,7 @@ const portfolio: Project[] = [
     {
         id: 4,
         title: "Black Theory",
+        category: "mobile",
         imgUrl: blackTheoryImage,
         stack: ["Flutter", "Dart", "Android", "iOS"],
         link: "https://github.com/VoidElle/black-theory",
@@ -176,6 +198,7 @@ const portfolio: Project[] = [
     {
         id: 3,
         title: "Open Pico App",
+        category: "mobile",
         imgUrl: openPicoApp,
         stack: ["Flutter", "Dart", "Android", "iOS"],
         link: "https://github.com/VoidElle/open-pico-app",
@@ -184,6 +207,7 @@ const portfolio: Project[] = [
     {
         id: 2,
         title: "Alphonse Club",
+        category: "web",
         imgUrl: alphonseClubImage,
         stack: ["Next.js", "React", "Typescript", "Tailwind CSS", "Supabase", "Clerk"],
         caseStudy: "alphonse-club"
@@ -191,6 +215,7 @@ const portfolio: Project[] = [
     {
         id: 1,
         title: "Sossoldi",
+        category: "mobile",
         imgUrl: sossoldiImage,
         stack: ["Flutter", "Dart", "Android", "iOS"],
         link: "https://rip-comm.github.io/sossoldi/",
@@ -200,6 +225,7 @@ const portfolio: Project[] = [
     {
         id: 0,
         title: "Portfolio",
+        category: "web",
         imgUrl: portfolioImage,
         stack: ["React", "Javascript", "Tailwind CSS"],
         link: "https://github.com/VoidElle/Portfolio",
