@@ -25,7 +25,9 @@
         "sub": "A selection of projects I've built.",
         "code": "Code",
         "live": "Live",
-        "caseStudy": "Case Study"
+        "caseStudy": "Case Study",
+        "showAll": "Show all projects",
+        "showLess": "Show less"
     },
     "portfolio": {
         "title": "Portfolio",

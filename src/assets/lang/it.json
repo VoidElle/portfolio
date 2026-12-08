@@ -25,7 +25,9 @@
         "sub": "Una selezione dei progetti che ho realizzato.",
         "code": "Codice",
         "live": "Live",
-        "caseStudy": "Case Study"
+        "caseStudy": "Case Study",
+        "showAll": "Mostra tutti i progetti",
+        "showLess": "Mostra meno"
     },
     "portfolio": {
         "title": "Portfolio",
