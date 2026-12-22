@@ -15,7 +15,7 @@ const en = {
         imageAlt: 'Soilcue, a plant care app. Every plant has its own pace.',
     },
     hero: {
-        title: 'Every plant has its own pace.',
+        title: 'Every plant has its own pace',
         body: 'Soilcue reminds you when to water and learns from what you do.',
         note: 'Free. No account, no ads.',
         badge: 'Designed with accessibility in mind',
@@ -39,7 +39,7 @@ const en = {
         ],
     },
     why: {
-        title: 'It learns as you go.',
+        title: 'It learns as you go',
         early: {
             title: 'Watered early or late?',
             body: 'The countdown restarts from the day you did. Running late doesn’t change the plant’s usual gap.',
@@ -48,36 +48,36 @@ const en = {
             next: 'Next: Tuesday',
         },
         learns: {
-            title: 'Damp soil counts.',
+            title: 'Damp soil counts',
             body: 'Tap Soil still damp. The reminder moves, and that plant’s gap gets a little longer.',
             days: ['5d', '6d', '7d', '8d'],
             pill: 'Soil still damp, 3 times',
         },
         winter: {
-            title: 'Winter goes slower.',
+            title: 'Winter goes slower',
             body: 'Gaps get longer in winter. Lithops rest until March, and you can set a rest for any plant.',
             months: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
             pill: 'Lithops rest December to February',
         },
         free: {
-            title: 'Free. No sign-up.',
+            title: 'Free. No sign-up',
             body: 'No account to create, no ads, no subscription. Install it and add your first plant.',
             free: 'Free',
             struck: ['Account', 'Ads', 'Subscription'],
         },
     },
     watering: {
-        title: 'The easy part.',
+        title: 'The easy part',
         sub: 'One reminder to answer, and a first guess that already knows your pot.',
         lock: {
-            title: 'Tap the notification.',
+            title: 'Tap the notification',
             body: 'One reminder a day covers every thirsty plant. If there’s only one, tap Watered or Soil still damp without opening the app.',
             now: 'now',
             heading: 'Monstera is thirsty',
             text: 'About every 9 days. Kitchen window.',
         },
         guess: {
-            title: 'It starts with your pot.',
+            title: 'It starts with your pot',
             body: 'Species, pot size, material and light set the first guess. Already know its rhythm? Change it.',
             pill: 'Pot and light',
             pots: ['Plastic', 'Terracotta', 'Ceramic'],
@@ -86,7 +86,7 @@ const en = {
         },
     },
     data: {
-        title: 'Never met your plants.',
+        title: 'Never met your plants',
         body: 'Soilcue is privacy-first: your plants, their history and your settings are saved on your phone. The app doesn’t connect to the internet, so none of it reaches us.',
         link: 'Privacy policy',
     },
@@ -101,7 +101,7 @@ const en = {
         // shown last; the e-mail link follows the answer
         accessible: { q: 'Is it accessible?', a: 'It’s built with VoiceOver, TalkBack, large text and reduced motion in mind. Something in your way? Write to' },
     },
-    closing: { title: 'Your plants set the pace.', sub: 'Soilcue takes notes.' },
+    closing: { title: 'Your plants set the pace', sub: 'Soilcue takes notes.' },
     footer: { privacy: 'Privacy', contact: 'Contact', note: 'Made by one developer with too many plants.' },
     // Apple's credit lines; its guidelines allow translating them, never the trademarks
     legal: 'Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries.',
@@ -141,7 +141,7 @@ const it: typeof en = {
         imageAlt: 'Soilcue, un’app per la cura delle piante. Ogni pianta ha i suoi tempi.',
     },
     hero: {
-        title: 'Ogni pianta ha i suoi tempi.',
+        title: 'Ogni pianta ha i suoi tempi',
         body: 'Soilcue ti ricorda quando annaffiare e impara da quello che fai.',
         note: 'Gratis. Senza account e senza pubblicità.',
         badge: 'Progettata pensando all’accessibilità',
@@ -165,7 +165,7 @@ const it: typeof en = {
         ],
     },
     why: {
-        title: 'Un calendario che si lascia correggere.',
+        title: 'Un calendario che si lascia correggere',
         early: {
             title: 'Annaffiata prima o dopo?',
             body: 'Il conto riparte dal giorno in cui l’hai fatto. Un ritardo non cambia l’intervallo abituale della pianta.',
@@ -174,36 +174,36 @@ const it: typeof en = {
             next: 'Prossima: martedì',
         },
         learns: {
-            title: 'La terra umida conta.',
+            title: 'La terra umida conta',
             body: 'Tocca Terra ancora umida. Il promemoria si sposta e l’intervallo di quella pianta si allunga un po’.',
             days: ['5g', '6g', '7g', '8g'],
             pill: 'Terra ancora umida, 3 volte',
         },
         winter: {
-            title: 'D’inverno si va piano.',
+            title: 'D’inverno si va piano',
             body: 'Gli intervalli si allungano. I lithops riposano fino a marzo, e il riposo puoi darlo a qualsiasi pianta.',
             months: ['G', 'F', 'M', 'A', 'M', 'G', 'L', 'A', 'S', 'O', 'N', 'D'],
             pill: 'I lithops riposano da dicembre a febbraio',
         },
         free: {
-            title: 'Gratis. Niente iscrizioni.',
+            title: 'Gratis. Niente iscrizioni',
             body: 'Nessun account da creare, niente pubblicità, nessun abbonamento. La installi e aggiungi la prima pianta.',
             free: 'Gratis',
             struck: ['Account', 'Pubblicità', 'Abbonamento'],
         },
     },
     watering: {
-        title: 'La parte facile.',
+        title: 'La parte facile',
         sub: 'Un promemoria a cui rispondere, e una prima stima che tiene conto del tuo vaso.',
         lock: {
-            title: 'Rispondi dalla notifica.',
+            title: 'Rispondi dalla notifica',
             body: 'Un solo promemoria al giorno, con tutte le piante che hanno sete. Se è una sola, tocca Annaffiata o Terra ancora umida senza aprire l’app.',
             now: 'ora',
             heading: 'Monstera ha sete',
             text: 'Circa ogni 9 giorni. Finestra della cucina.',
         },
         guess: {
-            title: 'Si parte dal vaso.',
+            title: 'Si parte dal vaso',
             body: 'Specie, vaso e luce decidono la prima stima. Conosci già il ritmo giusto? Cambiala.',
             pill: 'Vaso e luce',
             pots: ['Plastica', 'Terracotta', 'Ceramica'],
@@ -212,7 +212,7 @@ const it: typeof en = {
         },
     },
     data: {
-        title: 'Le tue piante? Mai viste.',
+        title: 'Le tue piante? Mai viste',
         body: 'Piante, storico e impostazioni sono salvati sul tuo telefono. L’app non si collega a internet, quindi a noi non arriva niente.',
         link: 'Informativa sulla privacy',
     },
@@ -226,7 +226,7 @@ const it: typeof en = {
         ],
         accessible: { q: 'È accessibile?', a: 'È fatta pensando a VoiceOver, TalkBack, testo grande e movimento ridotto. Qualcosa ti ostacola? Scrivi a' },
     },
-    closing: { title: 'Il ritmo lo decidono le piante.', sub: 'Soilcue prende appunti.' },
+    closing: { title: 'Il ritmo lo decidono le piante', sub: 'Soilcue prende appunti.' },
     footer: { privacy: 'Privacy', contact: 'Contatti', note: 'Fatta da un solo sviluppatore con troppe piante.' },
     legal: 'Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri Paesi.',
     // Parola per parola da soilcue-app/docs/privacy/privacy-it.md
