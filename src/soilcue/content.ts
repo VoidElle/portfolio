@@ -7,6 +7,13 @@ const en = {
     switchLang: 'it',
     navLabel: 'Main',
     nav: { why: 'Why Soilcue', questions: 'Questions' },
+    // the static HTML carries the English ones (vite.config.js): previews don't run JavaScript
+    meta: {
+        locale: 'en_US',
+        description: 'A watering app that learns each plant and works from your lock screen. For iPhone and Android.',
+        privacyDescription: 'Soilcue collects no data. There is no account, no ads, no analytics, and the app does not connect to the internet.',
+        imageAlt: 'Soilcue, a watering app: reminders that move when you do.',
+    },
     hero: {
         title: 'Reminders that move when you do.',
         body: 'A watering app that learns each plant and works from your lock screen.',
@@ -90,6 +97,8 @@ const en = {
     },
     closing: { title: 'Your plants don’t read calendars.', sub: 'Neither should their reminders.' },
     footer: { privacy: 'Privacy', contact: 'Contact', note: 'Built by one developer with too many plants.' },
+    // Apple's credit lines; its guidelines allow translating them, never the trademarks
+    legal: 'Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries.',
     // Word for word from soilcue-app/docs/privacy/privacy-en.md
     privacy: {
         documentTitle: 'Soilcue privacy policy',
@@ -119,6 +128,12 @@ const it: typeof en = {
     switchLang: 'en',
     navLabel: 'Principale',
     nav: { why: 'Perché Soilcue', questions: 'Domande' },
+    meta: {
+        locale: 'it_IT',
+        description: 'Un’app per annaffiare che impara a conoscere ogni pianta e funziona dalla schermata di blocco. Per iPhone e Android.',
+        privacyDescription: 'Soilcue non raccoglie dati. Non c’è nessun account, niente pubblicità, nessuna analisi, e l’app non si collega a internet.',
+        imageAlt: 'Soilcue, un’app per annaffiare: promemoria che si spostano con te.',
+    },
     hero: {
         title: 'Promemoria che si spostano con te.',
         body: 'Un’app per annaffiare che impara a conoscere ogni pianta e funziona dalla schermata di blocco.',
@@ -201,6 +216,7 @@ const it: typeof en = {
     },
     closing: { title: 'Le tue piante non leggono il calendario.', sub: 'Neanche i loro promemoria dovrebbero.' },
     footer: { privacy: 'Privacy', contact: 'Contatti', note: 'Fatto da un solo sviluppatore con troppe piante.' },
+    legal: 'Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri Paesi.',
     // Parola per parola da soilcue-app/docs/privacy/privacy-it.md
     privacy: {
         documentTitle: 'Informativa sulla privacy di Soilcue',

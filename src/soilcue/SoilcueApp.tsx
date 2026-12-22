@@ -9,10 +9,24 @@ import Privacy from './Privacy';
 import Sprout from './icons/sprout.svg?react';
 import './soilcue.css';
 
+declare global {
+    // set by the loader in the static HTML (splash.html) until it has left
+    interface Window { scSplashReady?: (() => void) | null }
+}
+
+/** Font and hero images, or 1.5 s, whichever comes first. */
+const assetsReady = () => Promise.race([
+    Promise.allSettled([
+        document.fonts.load('500 1em Gabarito'),
+        ...[...document.querySelectorAll<HTMLImageElement>('.sc-hero img')].map(img => img.decode()),
+    ]),
+    new Promise(resolve => setTimeout(resolve, 1500)),
+]);
+
 /** Everything under /soilcue: own nav, footer and always-light colours, outside RootLayout. */
 export default function SoilcueApp() {
     const { lang, setLang } = useLang();
-    const { key, hash } = useLocation();
+    const { key, hash, pathname } = useLocation();
     const type = useNavigationType();
     const t = COPY[lang];
     const mail = `mailto:${SITE.email}`;
@@ -29,6 +43,24 @@ export default function SoilcueApp() {
         };
     }, []);
 
+    // description and share tags follow the language; the titles are set by each page
+    useEffect(() => {
+        const privacy = pathname.replace(/\/$/, '').endsWith('/privacy');
+        const title = privacy ? t.privacy.documentTitle : t.title;
+        const description = privacy ? t.meta.privacyDescription : t.meta.description;
+        const restore = Object.entries({
+            description,
+            'og:title': title, 'og:description': description, 'og:locale': t.meta.locale, 'og:image:alt': t.meta.imageAlt,
+            'twitter:title': title, 'twitter:description': description, 'twitter:image:alt': t.meta.imageAlt,
+        }).map(([name, value]) => {
+            const tag = document.querySelector(`meta[name="${name}"], meta[property="${name}"]`);
+            const previous = tag?.getAttribute('content');
+            tag?.setAttribute('content', value);
+            return () => { if (previous != null) tag?.setAttribute('content', previous); };
+        });
+        return () => restore.forEach(undo => undo());
+    }, [t, pathname]);
+
     useEffect(() => {
         const previous = history.scrollRestoration;
         history.scrollRestoration = 'manual';
@@ -40,9 +72,20 @@ export default function SoilcueApp() {
     useEffect(() => {
         const saved: number | undefined = type === 'POP' ? history.state?.scY : undefined;
         const target = hash ? document.getElementById(hash.slice(1)) : null;
-        if (saved !== undefined) window.scrollTo({ top: saved, behavior: 'instant' });
-        else if (target) target.scrollIntoView();
-        else window.scrollTo({ top: 0, behavior: 'instant' });
+        const place = () => {
+            if (saved !== undefined) window.scrollTo({ top: saved, behavior: 'instant' });
+            else if (target) target.scrollIntoView({ behavior: window.scSplashReady ? 'instant' : 'auto' });
+            else window.scrollTo({ top: 0, behavior: 'instant' });
+        };
+        place();
+        // first load: place again once the font has set the heights, then let the loader go
+        if (window.scSplashReady) {
+            assetsReady().then(() => {
+                if (!window.scSplashReady) return;
+                place();
+                window.scSplashReady();
+            });
+        }
 
         // kept in the history entry itself; debounced because browsers limit replaceState
         let timer = 0;
@@ -100,11 +143,7 @@ export default function SoilcueApp() {
                     <a href={mail}>{t.footer.contact}</a>
                 </p>
                 <p className="sc-footer-note">{t.footer.note}</p>
-                {/* Apple's credit lines, in English: no official translation found */}
-                <p className="sc-footer-legal" lang="en">
-                    Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.
-                    App Store is a service mark of Apple Inc., registered in the U.S. and other countries.
-                </p>
+                <p className="sc-footer-legal">{t.legal}</p>
             </footer>
         </div>
     );

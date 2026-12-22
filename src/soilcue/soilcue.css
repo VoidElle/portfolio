@@ -292,6 +292,9 @@ html.sc-page body::after { display: none; }
     .sc-days svg { animation: sc-pop var(--sc-t-medium) var(--sc-ease) var(--d) both; }
     .sc-privacy { animation: sc-rise var(--sc-t-long) var(--sc-ease-quart) both; }
 
+    /* the page entrance starts only once the loader has left */
+    .sc-splashing .sc * { animation-play-state: paused !important; }
+
     /* scroll: what useReveal marked (it only marks what starts below the screen) */
     [data-reveal='wait'] { opacity: 0; translate: 0 24px; }
     [data-reveal='play'] { animation: sc-rise var(--sc-t-enter) var(--sc-ease-quart) var(--sc-delay, 0ms) both; }

@@ -181,6 +181,7 @@ fallback when the slug is unknown. Each page renders its own `Footer`; the layou
 Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `en.json`; plain CSS in
 `soilcue.css`, excluded from the Tailwind scan). The privacy text is a word-for-word copy of
 `soilcue-app/docs/privacy/privacy-{en,it}.md`: change both together.
+`splash.html` is the loader of both Soilcue pages, inlined by the plugin below (build and dev); `SoilcueApp` dismisses it.
 The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
 `"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.
