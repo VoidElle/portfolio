@@ -6,13 +6,14 @@ const en = {
     switchTo: 'Italiano',
     switchLang: 'it',
     navLabel: 'Main',
-    nav: { why: 'Why Soilcue', accessibility: 'Accessibility', questions: 'Questions' },
+    nav: { why: 'Why Soilcue', questions: 'Questions' },
     hero: {
         title: 'Reminders that move when you do.',
         body: 'A watering app that learns each plant and works from your lock screen.',
-        soon: 'Coming soon for iPhone and Android',
         note: 'No account, no ads, no subscription.',
-        caption: 'This is the real Today screen.',
+        badge: 'Designed for accessibility',
+        appStore: 'Download on the App Store',
+        play: 'Get it on Google Play',
         alt: 'The Today screen. Monstera is thirsty today, day 9, about every 9 days, with the choices Watered and Soil still damp. Then Pothos tomorrow, Jade plant in 12 days, Lithops dormant until March.',
     },
     today: {
@@ -76,10 +77,6 @@ const en = {
             value: 'About every 4 days',
         },
     },
-    accessibility: {
-        title: 'Made for everyone who has plants.',
-        body: 'Soilcue works with the largest text size, with reduced motion and with TalkBack. Colours are chosen so text is easy to read. Something in your way? Write to',
-    },
     faq: {
         title: 'Questions',
         items: [
@@ -88,6 +85,8 @@ const en = {
             { q: 'Do I need an account?', a: 'No. Your plants stay on your phone.' },
             { q: 'What happens when I change phone?', a: 'Export your plants and history to a file and import it on the new phone.' },
         ],
+        // shown last; the e-mail link follows the answer
+        accessible: { q: 'Is it accessible?', a: 'Soilcue works with VoiceOver and TalkBack, with the largest text size, and with reduced motion. Something in your way? Write to' },
     },
     closing: { title: 'Your plants don’t read calendars.', sub: 'Neither should their reminders.' },
     footer: { privacy: 'Privacy', contact: 'Contact', note: 'Built by one developer with too many plants.' },
@@ -119,13 +118,14 @@ const it: typeof en = {
     switchTo: 'English',
     switchLang: 'en',
     navLabel: 'Principale',
-    nav: { why: 'Perché Soilcue', accessibility: 'Accessibilità', questions: 'Domande' },
+    nav: { why: 'Perché Soilcue', questions: 'Domande' },
     hero: {
         title: 'Promemoria che si spostano con te.',
         body: 'Un’app per annaffiare che impara a conoscere ogni pianta e funziona dalla schermata di blocco.',
-        soon: 'In arrivo su iPhone e Android',
         note: 'Nessun account, niente pubblicità, nessun abbonamento.',
-        caption: 'Questa è la vera schermata Oggi.',
+        badge: 'Pensata per l’accessibilità',
+        appStore: 'Scarica su App Store',
+        play: 'Disponibile su Google Play',
         alt: 'La schermata Oggi. Monstera ha sete oggi, giorno 9, circa ogni 9 giorni, con le scelte Annaffiata e Terra ancora umida. Poi Pothos domani, l’albero di giada tra 12 giorni, i lithops a riposo fino a marzo.',
     },
     today: {
@@ -189,10 +189,6 @@ const it: typeof en = {
             value: 'Circa ogni 4 giorni',
         },
     },
-    accessibility: {
-        title: 'Pensata per chiunque abbia piante.',
-        body: 'Soilcue funziona con il testo alla dimensione massima, con le animazioni ridotte e con TalkBack. I colori sono scelti per leggere bene. Qualcosa ti ostacola? Scrivi a',
-    },
     faq: {
         title: 'Domande',
         items: [
@@ -201,6 +197,7 @@ const it: typeof en = {
             { q: 'Mi serve un account?', a: 'No. Le tue piante restano sul telefono.' },
             { q: 'Cosa succede se cambio telefono?', a: 'Esporta piante e storico in un file e importalo sul nuovo telefono.' },
         ],
+        accessible: { q: 'È accessibile?', a: 'Soilcue funziona con VoiceOver e TalkBack, con il testo più grande e con il movimento ridotto. Qualcosa ti ostacola? Scrivi a' },
     },
     closing: { title: 'Le tue piante non leggono il calendario.', sub: 'Neanche i loro promemoria dovrebbero.' },
     footer: { privacy: 'Privacy', contact: 'Contatti', note: 'Fatto da un solo sviluppatore con troppe piante.' },

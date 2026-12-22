@@ -7,7 +7,7 @@ import svgr from 'vite-plugin-svgr'
 const SITE = 'https://lucadelcorona.com'
 const IMAGE_ALT = 'Soilcue, a watering app: reminders that move when you do.'
 const SOILCUE_PAGES = [
-  ['soilcue', 'Soilcue - Reminders that move when you do', 'A watering app that learns each plant and works from your lock screen. Coming soon for iPhone and Android.'],
+  ['soilcue', 'Soilcue - Reminders that move when you do', 'A watering app that learns each plant and works from your lock screen. For iPhone and Android.'],
   ['soilcue/privacy', 'Soilcue privacy policy', 'Soilcue collects no data. There is no account, no ads, no analytics, and the app does not connect to the internet.'],
 ]
 

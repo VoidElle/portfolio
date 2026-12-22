@@ -1,16 +1,48 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { SITE } from '../data/site';
+import type { Lang } from '../context/useLang';
 import type { Copy } from './content';
 import { DampArt, EarlyArt, FreeArt, GuessArt, LockArt, TodayArt, WinterArt } from './Art';
+import { useReveal } from './useReveal';
+import { APP_STORE_URL, BADGES, PLAY_URL } from './stores';
 import Plus from './icons/plus.svg?react';
+import Accessible from './icons/accessibility.svg?react';
 import DropSticker from './icons/drop_sticker.svg?react';
 import LeafSticker from './icons/leaf_sticker.svg?react';
 
-export default function Landing({ t, mail }: { t: Copy; mail: string }) {
+/** When each part of the hero starts, one after the other. */
+const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+
+const ACCESSIBLE = 'accessible';
+
+function Stores({ t, lang }: { t: Copy['hero']; lang: Lang }) {
+    return (
+        <>
+            <a className="sc-store-apple" href={APP_STORE_URL}><img src={BADGES[lang].apple} alt={t.appStore} /></a>
+            <a className="sc-store-play" href={PLAY_URL}><img src={BADGES[lang].play} alt={t.play} width="646" height="250" /></a>
+        </>
+    );
+}
+
+export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: string }) {
     useDocumentTitle(t.title);
-    const [open, setOpen] = useState([true, false, false, false]);
+    const root = useRef<HTMLDivElement>(null);
+    useReveal(root);
+
+    const questions = [...t.faq.items, t.faq.accessible];
+    const last = questions.length - 1;
+    const [open, setOpen] = useState(() => questions.map((_, i) => i === 0));
+    // the accessibility pill in the hero opens its answer on arrival
+    const { key, hash } = useLocation();
+    useEffect(() => {
+        if (hash !== `#${ACCESSIBLE}`) return;
+        setOpen(current => current.map((o, i) => o || i === last));
+        document.querySelector<HTMLButtonElement>(`#${ACCESSIBLE} button`)?.focus({ preventScroll: true });
+    }, [key, hash, last]);
+
     const { why, watering } = t;
     const tiles = [
         { ...why.early, art: <EarlyArt t={why.early} /> },
@@ -20,26 +52,31 @@ export default function Landing({ t, mail }: { t: Copy; mail: string }) {
     ];
 
     return (
-        <>
+        <div ref={root}>
             <div className="sc-hero sc-wrap">
                 <div className="sc-hero-copy">
-                    <h1>{t.hero.title}</h1>
-                    <p className="sc-lead">{t.hero.body}</p>
-                    <p className="sc-pill">{t.hero.soon}</p>
-                    <p className="sc-note">{t.hero.note}</p>
+                    <h1 className="sc-load" style={at(80)}>{t.hero.title}</h1>
+                    <p className="sc-lead sc-load" style={at(160)}>{t.hero.body}</p>
+                    <div className="sc-stores sc-load" style={at(240)}><Stores t={t.hero} lang={lang} /></div>
+                    <p className="sc-load" style={at(320)}>
+                        <Link className="sc-a11y" to={`/soilcue#${ACCESSIBLE}`}>
+                            <Accessible aria-hidden="true" />
+                            {t.hero.badge}
+                        </Link>
+                    </p>
+                    <p className="sc-note sc-load" style={at(400)}>{t.hero.note}</p>
                 </div>
-                <figure className="sc-hero-visual">
+                <div className="sc-hero-visual sc-load sc-load-card" style={at(480)}>
                     <TodayArt t={t.today} label={t.hero.alt} />
-                    <figcaption>{t.hero.caption}</figcaption>
-                </figure>
+                </div>
             </div>
 
             <section id="why" className="sc-band sc-why">
                 <div className="sc-wrap">
-                    <h2>{why.title}</h2>
+                    <h2 data-anim="reveal">{why.title}</h2>
                     <ul className="sc-grid">
-                        {tiles.map(tile => (
-                            <li key={tile.title}>
+                        {tiles.map((tile, i) => (
+                            <li key={i} data-anim="reveal">
                                 {tile.art}
                                 <h3>{tile.title}</h3>
                                 <p>{tile.body}</p>
@@ -50,20 +87,20 @@ export default function Landing({ t, mail }: { t: Copy; mail: string }) {
             </section>
 
             <section className="sc-watering sc-wrap">
-                <div>
+                <div data-anim="reveal">
                     <h2>{watering.title}</h2>
                     <p className="sc-lead">{watering.sub}</p>
                 </div>
                 <div className="sc-feature">
                     <LockArt t={watering.lock} today={t.today} />
-                    <div>
+                    <div data-anim="reveal">
                         <h3>{watering.lock.title}</h3>
                         <p>{watering.lock.body}</p>
                     </div>
                 </div>
                 <div className="sc-feature sc-feature-flip">
                     <GuessArt t={watering.guess} />
-                    <div>
+                    <div data-anim="reveal">
                         <h3>{watering.guess.title}</h3>
                         <p>{watering.guess.body}</p>
                         <p className="sc-pill">{watering.guess.pill}</p>
@@ -71,39 +108,30 @@ export default function Landing({ t, mail }: { t: Copy; mail: string }) {
                 </div>
             </section>
 
-            <section id="accessibility" className="sc-band sc-access">
-                <div className="sc-wrap">
-                    <h2>{t.accessibility.title}</h2>
-                    <div className="sc-card">
-                        <p>{t.accessibility.body} <a href={mail}>{SITE.email}</a>.</p>
-                    </div>
-                </div>
-            </section>
-
             <section id="questions" className="sc-faq">
-                <h2>{t.faq.title}</h2>
-                {t.faq.items.map((item, i) => (
-                    <div key={i} className="sc-question">
+                <h2 data-anim="reveal">{t.faq.title}</h2>
+                {questions.map((item, i) => (
+                    <div key={i} id={i === last ? ACCESSIBLE : undefined} className="sc-question" data-anim="reveal">
                         <button type="button" aria-expanded={open[i]} aria-controls={`sc-answer-${i}`} onClick={() => setOpen(open.map((o, j) => (j === i ? !o : o)))}>
                             {item.q}
                             <Plus aria-hidden="true" />
                         </button>
                         <div className="sc-answer" id={`sc-answer-${i}`}>
-                            <div><p>{item.a}</p></div>
+                            <div><p>{item.a}{i === last && <> <a href={mail}>{SITE.email}</a>.</>}</p></div>
                         </div>
                     </div>
                 ))}
             </section>
 
             <section className="sc-closing">
-                <div>
+                <div data-anim="reveal">
                     <DropSticker className="sc-closing-drop" aria-hidden="true" />
                     <LeafSticker className="sc-closing-leaf" aria-hidden="true" />
                     <h2>{t.closing.title}</h2>
                     <p>{t.closing.sub}</p>
-                    <p className="sc-pill">{t.hero.soon}</p>
+                    <div className="sc-stores"><Stores t={t.hero} lang={lang} /></div>
                 </div>
             </section>
-        </>
+        </div>
     );
 }

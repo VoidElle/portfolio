@@ -11,8 +11,8 @@ export default function Privacy({ t, mail }: { t: Copy; mail: string }) {
             <h1>{p.title}</h1>
             <p className="sc-updated">{p.updated}</p>
             <p><strong>{p.lead}</strong> {p.intro}</p>
-            {p.sections.map(([heading, body]) => (
-                <section key={heading}>
+            {p.sections.map(([heading, body], i) => (
+                <section key={i}>
                     <h2>{heading}</h2>
                     <p>{body}</p>
                 </section>

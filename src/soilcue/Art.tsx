@@ -1,6 +1,6 @@
 // Decorative HTML/CSS drawings: the text beside each one already carries its meaning.
 // Nothing in here is interactive; the "buttons" are spans.
-import { useLayoutEffect, useRef } from 'react';
+import type { CSSProperties } from 'react';
 import type { Copy } from './content';
 import Sprout from './icons/sprout.svg?react';
 import Drop from './icons/drop.svg?react';
@@ -10,27 +10,8 @@ import Pot from './icons/pot.svg?react';
 import DropSticker from './icons/drop_sticker.svg?react';
 import LeafSticker from './icons/leaf_sticker.svg?react';
 
-/** Marks a drawing so its CSS entrance runs once, when about half of it is on screen.
- *  Without the mark (no IntersectionObserver) the drawing is simply complete. */
-function useEntrance() {
-    const ref = useRef<HTMLDivElement>(null);
-    useLayoutEffect(() => {
-        const el = ref.current;
-        if (!el || !('IntersectionObserver' in window)) return;
-        el.dataset.enter = 'wait';
-        const observer = new IntersectionObserver(([entry]) => {
-            // the first callback reports isIntersecting even below the threshold
-            if (entry.intersectionRatio < 0.45) return;
-            el.dataset.enter = 'play';
-            observer.disconnect();
-        }, { threshold: 0.5 });
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
-    return ref;
-}
-
-const nth = (i: number, stepMs: number, fromMs = 0) => ({ animationDelay: `${fromMs + i * stepMs}ms` });
+/** `--d`: this piece's place in its drawing's timeline (see soilcue.css). */
+const nth = (i: number, stepMs: number, fromMs = 0) => ({ '--d': `${fromMs + i * stepMs}ms` }) as CSSProperties;
 
 export function TodayArt({ t, label }: { t: Copy['today']; label: string }) {
     return (
@@ -41,7 +22,7 @@ export function TodayArt({ t, label }: { t: Copy['today']; label: string }) {
                 <span className="sc-thirsty-title">{t.name}<br />{t.needs}</span>
                 <span className="sc-thirsty-every">{t.every}</span>
                 <span className="sc-days">
-                    {Array.from({ length: 9 }, (_, i) => <Drop key={i} style={nth(i, 40)} />)}
+                    {Array.from({ length: 9 }, (_, i) => <Drop key={i} style={nth(i, 40, 640)} />)}
                     {t.day}
                 </span>
                 <span className="sc-actions">
@@ -64,9 +45,8 @@ export function TodayArt({ t, label }: { t: Copy['today']; label: string }) {
 }
 
 export function EarlyArt({ t }: { t: Copy['why']['early'] }) {
-    const ref = useEntrance();
     return (
-        <div ref={ref} className="sc-art sc-art-early" aria-hidden="true">
+        <div data-anim="enter" className="sc-art sc-art-early" aria-hidden="true">
             <span className="sc-old">{t.old}</span>
             <Chevron className="sc-chevron" />
             <span className="sc-done">
@@ -78,9 +58,8 @@ export function EarlyArt({ t }: { t: Copy['why']['early'] }) {
 }
 
 export function DampArt({ t }: { t: Copy['why']['learns'] }) {
-    const ref = useEntrance();
     return (
-        <div ref={ref} className="sc-art sc-art-damp" aria-hidden="true">
+        <div data-anim="enter" className="sc-art sc-art-damp" aria-hidden="true">
             <span className="sc-steps">{t.days.map((day, i) => <span key={i} style={nth(i, 67.5)}>{day}</span>)}</span>
             <span className="sc-pill sc-pill-small">{t.pill}</span>
         </div>
@@ -90,9 +69,8 @@ export function DampArt({ t }: { t: Copy['why']['learns'] }) {
 const MONTH_HEIGHTS = [28, 34, 48, 68, 88, 108, 124, 116, 88, 62, 40, 24];
 
 export function WinterArt({ t }: { t: Copy['why']['winter'] }) {
-    const ref = useEntrance();
     return (
-        <div ref={ref} className="sc-art sc-art-winter" aria-hidden="true">
+        <div data-anim="enter" className="sc-art sc-art-winter" aria-hidden="true">
             <DropSticker className="sc-winter-drop" />
             <span className="sc-months">
                 {t.months.map((month, i) => (
@@ -105,9 +83,8 @@ export function WinterArt({ t }: { t: Copy['why']['winter'] }) {
 }
 
 export function FreeArt({ t }: { t: Copy['why']['free'] }) {
-    const ref = useEntrance();
     return (
-        <div ref={ref} className="sc-art sc-art-free" aria-hidden="true">
+        <div data-anim="enter" className="sc-art sc-art-free" aria-hidden="true">
             <span className="sc-free">{t.free}</span>
             <span className="sc-struck">{t.struck.map((word, i) => <s key={i} style={nth(i, 90, 180)}>{word}</s>)}</span>
         </div>
@@ -115,9 +92,8 @@ export function FreeArt({ t }: { t: Copy['why']['free'] }) {
 }
 
 export function LockArt({ t, today }: { t: Copy['watering']['lock']; today: Copy['today'] }) {
-    const ref = useEntrance();
     return (
-        <div ref={ref} className="sc-panel sc-panel-lock" aria-hidden="true">
+        <div data-anim="reveal enter" className="sc-panel sc-panel-lock" aria-hidden="true">
             <LeafSticker className="sc-lock-leaf" />
             <div className="sc-notification">
                 <span className="sc-notification-app">
@@ -136,9 +112,8 @@ export function LockArt({ t, today }: { t: Copy['watering']['lock']; today: Copy
 }
 
 export function GuessArt({ t }: { t: Copy['watering']['guess'] }) {
-    const ref = useEntrance();
     return (
-        <div ref={ref} className="sc-panel sc-panel-guess" aria-hidden="true">
+        <div data-anim="reveal enter" className="sc-panel sc-panel-guess" aria-hidden="true">
             <div className="sc-pots">
                 {t.pots.map((pot, i) => (
                     <span key={i} className={i === 1 ? 'sc-pot sc-pot-selected' : 'sc-pot'}>

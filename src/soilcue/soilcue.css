@@ -7,6 +7,8 @@
 }
 
 html.sc-page {
+    --sc-t-enter: 600ms;
+    --sc-ease-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
     --sc-t-press: 120ms;
     --sc-t-short: 200ms;
     --sc-t-medium: 300ms;
@@ -61,6 +63,7 @@ html.sc-page body::after { display: none; }
 .sc-footer-links { display: flex; gap: 1.6rem; }
 .sc-footer-links a { display: inline-flex; align-items: center; min-width: 3rem; min-height: 3rem; }
 .sc-footer-note { color: var(--sc-muted); }
+.sc-footer-legal { width: 100%; margin-top: 1rem; font-size: 0.75rem; color: var(--sc-muted); }
 
 /* hero */
 .sc-hero { display: grid; overflow-x: clip; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.5rem 3.5rem; }
@@ -69,8 +72,9 @@ html.sc-page body::after { display: none; }
 .sc-lead { margin-top: 1rem; font-size: 1.125rem; line-height: 1.5; color: var(--sc-muted); }
 .sc-hero-copy .sc-lead { max-width: 29rem; }
 .sc-pill { display: inline-block; margin-top: 1.25rem; padding: 0.45rem 0.875rem; border-radius: 999px; background: var(--sc-sprout); color: var(--sc-ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
-.sc-note { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--sc-muted); }
-.sc-hero-visual figcaption { margin-top: 3.75rem; text-align: center; font-size: 0.875rem; color: var(--sc-muted); }
+.sc-note { margin-top: 1rem; font-size: 0.9375rem; color: var(--sc-muted); }
+/* the drop sticker hangs below the card */
+.sc-hero-visual { padding-bottom: 2rem; }
 
 /* Today screen */
 .sc-today { position: relative; display: flex; flex-direction: column; min-height: 37.5rem; padding-block: 6rem 1.25rem; border-radius: 40px; background: var(--sc-paper-dark); }
@@ -108,7 +112,7 @@ html.sc-page body::after { display: none; }
 .sc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 1.5rem; max-width: 33rem; margin: 2rem auto 0; }
 .sc-grid h3 { margin-top: 1.25rem; }
 .sc-grid p, .sc-feature p:not(.sc-pill) { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; color: var(--sc-muted); }
-.sc-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; min-height: 16.25rem; padding: 1.25rem 0.75rem; overflow: hidden; border-radius: 32px; text-align: center; font-size: 0.8125rem; line-height: 1.35; }
+.sc-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; min-height: 16.25rem; padding: 1.25rem 0.75rem; overflow: clip; border-radius: 32px; text-align: center; font-size: 0.8125rem; line-height: 1.35; }
 .sc-art .sc-pill-small { margin: 0; font-size: 0.8125rem; }
 .sc-art-early { background: var(--sc-fern); }
 .sc-old { padding: 0.55rem 1.1rem; border-radius: 999px; background: var(--sc-paper-dark); color: var(--sc-muted); font-weight: 700; text-decoration: line-through; }
@@ -139,7 +143,7 @@ html.sc-page body::after { display: none; }
 /* watering */
 .sc-watering { display: flex; flex-direction: column; gap: 2rem; padding-block: 4.5rem; }
 .sc-feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-.sc-panel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.125rem; min-height: 20rem; padding: 1rem; overflow: hidden; border-radius: 40px; line-height: 1.35; }
+.sc-panel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.125rem; min-height: 20rem; padding: 1rem; overflow: clip; border-radius: 40px; line-height: 1.35; }
 .sc-panel-lock { background: var(--sc-fern); }
 .sc-lock-leaf { position: absolute; top: -1.75rem; right: -2rem; width: 7.5rem; height: auto; opacity: 0.92; }
 .sc-notification { position: relative; display: flex; flex-direction: column; width: min(100%, 23.75rem); padding: 1rem; border-radius: 24px; background: color-mix(in srgb, var(--sc-white) 92%, var(--sc-fern)); }
@@ -166,11 +170,25 @@ html.sc-page body::after { display: none; }
 .sc-guess { display: flex; flex-direction: column; width: min(100%, 24.25rem); padding: 1rem 1.25rem; border-radius: 24px; background: var(--sc-fern); color: var(--sc-white); font-size: 1.0625rem; font-weight: 800; }
 .sc-guess small { font-size: 0.8125rem; color: var(--sc-sprout); }
 
-/* accessibility */
-.sc-access .sc-wrap { padding-block: 4.5rem; }
-.sc-card { margin-top: 2rem; padding: 1.25rem; border-radius: 32px; background: var(--sc-white); }
-.sc-card p { max-width: 45rem; font-size: 1.125rem; line-height: 1.5; color: var(--sc-muted); }
-.sc-card a { text-decoration: underline; }
+/* store badges (official images, never restyled) and the accessibility pill */
+.sc-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.sc-stores a { display: block; max-width: 100%; }
+.sc-stores img { display: block; max-width: 100%; height: auto; }
+/* 48 px of visible badge each; Google's image carries a quarter-height margin, taken back here.
+   The 12 px gap and the margins around keep the clear space both stores ask for. */
+.sc-store-apple img { width: 8.975rem; }
+.sc-stores .sc-store-play { margin: -0.73rem; }
+.sc-store-play img { width: 11.536rem; }
+/* the Italian image has margins above and below only */
+.sc-stores .sc-store-play:lang(it) { margin: -0.453rem 0; }
+.sc-store-play:lang(it) img { width: 10.094rem; }
+.sc-closing .sc-stores { position: relative; justify-content: center; margin-top: 1.25rem; }
+/* drawn 32 px high, touchable 48 */
+.sc-a11y { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.375rem 0.875rem; border-radius: 999px; background: var(--sc-sprout); font-size: 0.8125rem; font-weight: 600; }
+.sc-a11y::after { content: ''; position: absolute; inset: -0.5rem 0; }
+.sc-a11y svg { width: 1.125rem; height: 1.125rem; }
+.sc-answer a { text-decoration: underline; }
+#accessible { scroll-margin-top: 2rem; }
 
 /* faq */
 .sc-faq { max-width: 50rem; margin-inline: auto; padding: 3.5rem 1.25rem 0; }
@@ -191,10 +209,9 @@ html.sc-page body::after { display: none; }
 
 /* closing */
 .sc-closing { max-width: 80rem; margin-inline: auto; padding: 3.5rem 1.25rem 0; }
-.sc-closing > div { position: relative; overflow: hidden; padding: 4rem 1.25rem; border-radius: 40px; background: var(--sc-fern); color: var(--sc-white); text-align: center; }
+.sc-closing > div { position: relative; overflow: clip; padding: 4rem 1rem; border-radius: 40px; background: var(--sc-fern); color: var(--sc-white); text-align: center; }
 .sc-closing h2, .sc-closing p { position: relative; }
 .sc-closing p { margin-top: 1rem; font-size: 1.125rem; color: rgb(255 255 255 / 0.85); }
-.sc .sc-closing .sc-pill { color: var(--sc-ink); font-size: 0.9375rem; }
 .sc-closing-drop { position: absolute; top: 0.75rem; right: 0.5rem; width: 3rem; height: auto; }
 .sc-closing-leaf { position: absolute; left: -2.5rem; bottom: -5.5rem; width: 8rem; height: auto; rotate: -40deg; }
 
@@ -212,7 +229,7 @@ html.sc-page body::after { display: none; }
     .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 67.5rem; gap: 3rem 1.5rem; }
     .sc-months { gap: 0.5625rem; }
     .sc-grid .sc-months { gap: min(0.5625rem, 0.6vw); }
-    .sc-watering, .sc-access .sc-wrap, .sc-why .sc-wrap { padding-inline: 2.5rem; }
+    .sc-watering, .sc-why .sc-wrap { padding-inline: 2.5rem; }
     .sc-faq { max-width: 52.5rem; padding-inline: 2.5rem; }
     .sc-feature { max-width: 37.5rem; width: 100%; margin-inline: auto; }
     .sc-footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-inline: 4rem; }
@@ -226,11 +243,12 @@ html.sc-page body::after { display: none; }
     .sc h2 { font-size: 3.75rem; line-height: 1; letter-spacing: -0.125rem; }
     .sc h3 { font-size: 1.75rem; }
     .sc-lead { margin-top: 1.5rem; font-size: 1.25rem; }
+    .sc-hero-copy .sc-stores, .sc-note { margin-top: 1.5rem; }
+    .sc-a11y { margin-top: 1.5rem; }
     .sc-grid p, .sc-feature p:not(.sc-pill), .sc-answer p { font-size: 1.125rem; }
     .sc-grid p { margin-top: 0.5rem; }
     .sc-question button { font-size: 1.0625rem; }
-    .sc-why .sc-wrap, .sc-access .sc-wrap { padding: 7rem 4rem; }
-    .sc-access .sc-wrap { padding-inline: 5rem; }
+    .sc-why .sc-wrap { padding: 7rem 4rem; }
     .sc-grid { margin-top: 3.5rem; }
     .sc-watering { gap: 4.5rem; padding: 7rem 5rem; }
     .sc-feature { grid-template-columns: minmax(0, 600fr) minmax(0, 440fr); align-items: center; gap: 5rem; max-width: none; }
@@ -238,8 +256,6 @@ html.sc-page body::after { display: none; }
     .sc-feature-flip > .sc-panel { order: 2; }
     .sc-panel { min-height: 25rem; }
     .sc-lock-leaf { width: 10rem; top: -2.5rem; right: -3rem; }
-    .sc-card { margin-top: 3.5rem; padding: 1.75rem; }
-    .sc-card p { font-size: 1.25rem; }
     .sc-faq { padding-top: 6.5rem; }
     .sc .sc-faq h2 { font-size: 1.75rem; letter-spacing: 0; line-height: 1.2; }
     .sc-closing { padding-top: 6.5rem; }
@@ -252,7 +268,7 @@ html.sc-page body::after { display: none; }
 @media (min-width: 75em) {
     .sc-hero { grid-template-columns: minmax(0, 560px) 496px; justify-content: space-between; align-items: center; gap: 4rem; padding: 5rem 5rem 6rem; }
     .sc-hero-copy, .sc-hero-visual { margin: 0; max-width: none; }
-    .sc-hero-visual figcaption { margin-top: 1rem; }
+    .sc-hero-visual { padding-bottom: 0; }
     .sc-hero h1 { font-size: 5.5rem; line-height: 0.98; letter-spacing: -0.2rem; }
     .sc-today { border-radius: 40px; }
     .sc-thirsty { margin-left: 1.5rem; }
@@ -261,33 +277,60 @@ html.sc-page body::after { display: none; }
     .sc-today-drop { left: -1.25rem; bottom: -0.5rem; }
 }
 
-/* motion, as in the app. Everything at rest is the default, so print, reduced motion and old browsers get it complete. */
+/* Motion. Everything at rest is the default, so print, reduced motion and old browsers get it complete. */
 @media screen and (prefers-reduced-motion: no-preference) {
-    .sc-lang, .sc-nav a, .sc-footer a, .sc-question button { transition: transform var(--sc-t-press) var(--sc-ease); }
-    .sc-lang:active, .sc-nav a:active, .sc-footer a:active, .sc-question button:active { transform: scale(0.96); }
+    .sc-lang, .sc-nav a, .sc-footer a, .sc-question button, .sc-a11y { transition: transform var(--sc-t-press) var(--sc-ease); }
+    .sc-lang:active, .sc-nav a:active, .sc-footer a:active, .sc-question button:active, .sc-a11y:active { transform: scale(0.96); }
 
     .sc-question button svg { transition: transform var(--sc-t-long) var(--sc-ease); }
     .sc-answer { transition: grid-template-rows var(--sc-t-long) var(--sc-ease), margin-top var(--sc-t-long) var(--sc-ease), opacity var(--sc-t-long) var(--sc-ease), visibility var(--sc-t-long); }
 
-    .sc-days svg { animation: sc-pop var(--sc-t-medium) var(--sc-ease) both; }
+    /* page load: nav, then the hero one piece after the other, over by 1.3 s */
+    .sc-load { animation: sc-rise var(--sc-t-enter) var(--sc-ease-quart) var(--d, 0ms) both; }
+    .sc-load-card { animation-name: sc-card; }
+    .sc-today-leaf { animation: sc-turn var(--sc-t-enter) var(--sc-ease-quart) 560ms both; }
+    .sc-days svg { animation: sc-pop var(--sc-t-medium) var(--sc-ease) var(--d) both; }
+    .sc-privacy { animation: sc-rise var(--sc-t-long) var(--sc-ease-quart) both; }
 
-    /* entrances: fractions of the 450 ms of the app's onboarding */
-    [data-enter] .sc-old { animation: sc-strike 225ms var(--sc-ease) both; }
-    [data-enter] .sc-chevron { animation: sc-fade 180ms var(--sc-ease) 135ms both; }
-    [data-enter] .sc-done { animation: sc-drop-in 270ms var(--sc-ease) 180ms both; }
-    [data-enter] .sc-steps span { transform-origin: bottom; animation: sc-grow 247.5ms var(--sc-ease) both; }
-    [data-enter] .sc-months i { transform-origin: bottom; animation: sc-grow 202.5ms var(--sc-ease) both; }
-    [data-enter] .sc-pill-small { animation: sc-fade 180ms var(--sc-ease) 270ms both; }
-    [data-enter] .sc-free { animation: sc-pop 180ms var(--sc-ease) both; }
-    [data-enter] .sc-struck s { animation: sc-strike 90ms var(--sc-ease) both; }
-    [data-enter] .sc-notification { animation: sc-drop-in 270ms var(--sc-ease) both; }
-    [data-enter] .sc-pot-selected { animation: sc-select var(--sc-t-short) var(--sc-ease) both; }
-    [data-enter] .sc-pot-check { animation: sc-pop var(--sc-t-short) var(--sc-ease) both; }
-    [data-enter] .sc-guess { animation: sc-drop-in 270ms var(--sc-ease) 180ms both; }
-    [data-enter='wait'] * { animation-play-state: paused; }
+    /* scroll: what useReveal marked (it only marks what starts below the screen) */
+    [data-reveal='wait'] { opacity: 0; translate: 0 24px; }
+    [data-reveal='play'] { animation: sc-rise var(--sc-t-enter) var(--sc-ease-quart) var(--sc-delay, 0ms) both; }
+    [data-reveal] .sc-closing-drop { animation: sc-from-right var(--sc-t-enter) var(--sc-ease-quart) 200ms both; }
+    [data-reveal] .sc-closing-leaf { animation: sc-from-left var(--sc-t-enter) var(--sc-ease-quart) 200ms both; }
+
+    /* inside the drawings: the app's onboarding timing, after their box has arrived (--sc-after) */
+    [data-enter] .sc-old { animation: sc-strike 225ms var(--sc-ease) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-chevron { animation: sc-fade 180ms var(--sc-ease) calc(var(--sc-after, 0ms) + 135ms) both; }
+    [data-enter] .sc-done { animation: sc-drop-in 270ms var(--sc-ease) calc(var(--sc-after, 0ms) + 180ms) both; }
+    [data-enter] .sc-steps span { transform-origin: bottom; animation: sc-grow 247.5ms var(--sc-ease) calc(var(--sc-after, 0ms) + var(--d)) both; }
+    [data-enter] .sc-months i { transform-origin: bottom; animation: sc-grow 202.5ms var(--sc-ease) calc(var(--sc-after, 0ms) + var(--d)) both; }
+    [data-enter] .sc-pill-small { animation: sc-fade 180ms var(--sc-ease) calc(var(--sc-after, 0ms) + 270ms) both; }
+    [data-enter] .sc-free { animation: sc-pop 180ms var(--sc-ease) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-struck s { animation: sc-strike 90ms var(--sc-ease) calc(var(--sc-after, 0ms) + var(--d)) both; }
+    [data-enter] .sc-notification { animation: sc-drop-in 270ms var(--sc-ease) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-pot-selected { animation: sc-select var(--sc-t-short) var(--sc-ease) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-pot-check { animation: sc-pop var(--sc-t-short) var(--sc-ease) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-guess { animation: sc-drop-in 270ms var(--sc-ease) calc(var(--sc-after, 0ms) + 180ms) both; }
+    /* important: the `animation` shorthands above are more specific and would set it running */
+    [data-enter='wait'] *, [data-reveal='wait'] * { animation-play-state: paused !important; }
+
+    /* stickers drift with the scroll, 24 px at most; `transform` so it adds to their entrances */
+    @supports (animation-timeline: view()) {
+        .sc-today-drop, .sc-winter-drop, .sc-lock-leaf { animation: sc-drift linear both; animation-timeline: view(); }
+        .sc-today-leaf {
+            animation: sc-turn var(--sc-t-enter) var(--sc-ease-quart) 560ms both, sc-drift linear both;
+            animation-timeline: auto, view();
+        }
+    }
 }
+@keyframes sc-rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes sc-card { from { opacity: 0; translate: 0 24px; scale: 0.96; } }
+@keyframes sc-turn { from { rotate: -4deg; } }
+@keyframes sc-drift { from { transform: translateY(12px); } to { transform: translateY(-12px); } }
+@keyframes sc-from-right { from { translate: 7rem 0; } }
+@keyframes sc-from-left { from { translate: -9rem 0; } }
 @keyframes sc-fade { from { opacity: 0; } }
-@keyframes sc-pop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes sc-pop { from { opacity: 0; scale: 0.5; } }
 @keyframes sc-grow { from { transform: scaleY(0); } }
 @keyframes sc-drop-in { from { opacity: 0; transform: translateY(-40%); } }
 @keyframes sc-strike { from { text-decoration-color: transparent; } }
