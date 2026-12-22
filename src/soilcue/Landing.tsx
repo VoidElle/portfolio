@@ -114,6 +114,14 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
                 </div>
             </section>
 
+            <section className="sc-band sc-data">
+                <div data-anim="reveal">
+                    <h2>{t.data.title}</h2>
+                    <p className="sc-lead">{t.data.body}</p>
+                    <Link to="/soilcue/privacy">{t.data.link}</Link>
+                </div>
+            </section>
+
             <section id="questions" className="sc-faq">
                 <h2 data-anim="reveal">{t.faq.title}</h2>
                 {questions.map((item, i) => (

@@ -60,8 +60,8 @@ const en = {
             pill: 'Lithops rest December to February',
         },
         free: {
-            title: 'No sign-up.',
-            body: 'No account and no ads. Your plants and their history are saved on your phone.',
+            title: 'Free. No sign-up.',
+            body: 'No account to create, no ads, no subscription. Install it and add your first plant.',
             free: 'Free',
             struck: ['Account', 'Ads', 'Subscription'],
         },
@@ -85,12 +85,17 @@ const en = {
             value: 'About every 4 days',
         },
     },
+    data: {
+        title: 'Never met your plants.',
+        body: 'Soilcue is privacy-first: your plants, their history and your settings are saved on your phone. The app doesn’t connect to the internet, so none of it reaches us.',
+        link: 'Privacy policy',
+    },
     faq: {
         title: 'Questions',
         items: [
             { q: 'Does it recognise plant photos?', a: 'No. Pick the species from the list, or add your own.' },
             { q: 'What if I forget for a few days?', a: 'The plant stays thirsty on Today until you log it. The count restarts from there.' },
-            { q: 'Is it really free?', a: 'Yes. There are no ads and nothing to subscribe to. The app doesn’t even connect to the internet.' },
+            { q: 'Is it really free?', a: 'Yes. There are no ads and nothing to subscribe to.' },
             { q: 'What if I change phone?', a: 'Export your plants and history to a file, then import it on the new one. It replaces whatever is on that phone.' },
         ],
         // shown last; the e-mail link follows the answer
@@ -181,8 +186,8 @@ const it: typeof en = {
             pill: 'I lithops riposano da dicembre a febbraio',
         },
         free: {
-            title: 'Niente iscrizioni.',
-            body: 'Nessun account e nessuna pubblicità. Piante e storico sono salvati sul tuo telefono.',
+            title: 'Gratis. Niente iscrizioni.',
+            body: 'Nessun account da creare, niente pubblicità, nessun abbonamento. La installi e aggiungi la prima pianta.',
             free: 'Gratis',
             struck: ['Account', 'Pubblicità', 'Abbonamento'],
         },
@@ -206,12 +211,17 @@ const it: typeof en = {
             value: 'Circa ogni 4 giorni',
         },
     },
+    data: {
+        title: 'Le tue piante? Mai viste.',
+        body: 'Piante, storico e impostazioni sono salvati sul tuo telefono. L’app non si collega a internet, quindi a noi non arriva niente.',
+        link: 'Informativa sulla privacy',
+    },
     faq: {
         title: 'Domande',
         items: [
             { q: 'Riconosce le piante da una foto?', a: 'No. Scegli la specie dall’elenco, oppure aggiungi la tua.' },
             { q: 'E se me ne scordo per un po’?', a: 'La pianta resta tra quelle con sete in Oggi finché non la segni. Il conto riparte da lì.' },
-            { q: 'È davvero gratis?', a: 'Sì. Niente pubblicità e niente abbonamenti. L’app non si collega nemmeno a internet.' },
+            { q: 'È davvero gratis?', a: 'Sì. Niente pubblicità e niente abbonamenti.' },
             { q: 'E se cambio telefono?', a: 'Esporta piante e storico in un file e importalo su quello nuovo. Sostituisce ciò che c’è su quel telefono.' },
         ],
         accessible: { q: 'È accessibile?', a: 'È fatta pensando a VoiceOver, TalkBack, testo grande e movimento ridotto. Qualcosa ti ostacola? Scrivi a' },

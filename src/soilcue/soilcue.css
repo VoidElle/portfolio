@@ -190,6 +190,11 @@ html.sc-page body::after { display: none; }
 #accessible { scroll-margin-top: 2rem; }
 
 /* faq */
+.sc-data { padding: 4.5rem 1.25rem; text-align: center; }
+.sc-data > div { max-width: 67.5rem; margin-inline: auto; padding: 2.5rem 1.25rem; border-radius: 40px; background: var(--sc-white); }
+.sc-data h2 { text-wrap: balance; }
+.sc-data p { max-width: 40rem; margin-inline: auto; }
+.sc-data a { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1rem; color: var(--sc-fern); font-weight: 700; text-decoration: underline; }
 .sc-faq { max-width: 50rem; margin-inline: auto; padding: 3.5rem 1.25rem 0; }
 .sc .sc-faq h2 { margin-bottom: 1rem; font-size: 1.75rem; }
 .sc-question { border-bottom: 1px solid var(--sc-hairline); }
@@ -249,6 +254,8 @@ html.sc-page body::after { display: none; }
     .sc-grid p { margin-top: 0.5rem; }
     .sc-question button { font-size: 1.0625rem; }
     .sc-why .sc-wrap { padding: 7rem 4rem; }
+    .sc-data { padding: 7rem 4rem; }
+    .sc-data > div { padding: 5rem 4rem; }
     .sc-grid { margin-top: 3.5rem; }
     .sc-watering { gap: 4.5rem; padding: 7rem 5rem; }
     .sc-feature { grid-template-columns: minmax(0, 600fr) minmax(0, 440fr); align-items: center; gap: 5rem; max-width: none; }
