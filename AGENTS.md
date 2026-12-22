@@ -176,6 +176,14 @@ Pages are default-exported components in `src/pages/`. `Home` is the scroll colu
 reads `useParams().slug`, resolves it with `getCaseStudy`, and renders the `caseStudies.notFound.*`
 fallback when the slug is unknown. Each page renders its own `Footer`; the layout does not.
 
+`/soilcue` (landing of the Soilcue app) and `/soilcue/privacy` sit outside `RootLayout`: one lazy route
+`soilcue/*` loads `src/soilcue/SoilcueApp.tsx`, which has its own nav, footer and always-light colours.
+Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `en.json`; plain CSS in
+`soilcue.css`, excluded from the Tailwind scan). The privacy text is a word-for-word copy of
+`soilcue-app/docs/privacy/privacy-{en,it}.md`: change both together.
+The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
+Motion copies the app (`lib/ui/theme/app_motion.dart`): CSS only, at-rest is the default, entrances run on `[data-enter]`.
+
 `vercel.json` rewrites all paths to `/` to support client-side routing on Vercel. Deep links to
 `/projects/:slug` already work - do not edit the rewrites.
 

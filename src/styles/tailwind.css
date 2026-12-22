@@ -1,4 +1,6 @@
 @import "tailwindcss" source("../**/*.{tsx,ts}");
+/* Soilcue ships its own CSS; keep it out of the portfolio bundle. */
+@source not "../soilcue";
 
 @theme {
     --font-head: 'Space Grotesk', sans-serif;
