@@ -68,7 +68,7 @@ html.sc-page body::after { display: none; }
 /* hero */
 .sc-hero { display: grid; overflow-x: clip; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.5rem 3.5rem; }
 .sc-hero-copy, .sc-hero-visual { width: 100%; max-width: 31rem; margin-inline: auto; }
-.sc-hero h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -0.19rem; }
+.sc-hero h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -0.19rem; text-wrap: balance; }
 .sc-lead { margin-top: 1rem; font-size: 1.125rem; line-height: 1.5; color: var(--sc-muted); }
 .sc-hero-copy .sc-lead { max-width: 29rem; }
 .sc-pill { display: inline-block; margin-top: 1.25rem; padding: 0.45rem 0.875rem; border-radius: 999px; background: var(--sc-sprout); color: var(--sc-ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
@@ -172,7 +172,7 @@ html.sc-page body::after { display: none; }
 
 /* store badges (official images, never restyled) and the accessibility pill */
 .sc-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
-.sc-stores a { display: block; max-width: 100%; }
+.sc-stores > * { display: block; max-width: 100%; }
 .sc-stores img { display: block; max-width: 100%; height: auto; }
 /* 48 px of visible badge each; Google's image carries a quarter-height margin, taken back here.
    The 12 px gap and the margins around keep the clear space both stores ask for. */
@@ -183,6 +183,8 @@ html.sc-page body::after { display: none; }
 .sc-stores .sc-store-play:lang(it) { margin: -0.453rem 0; }
 .sc-store-play:lang(it) img { width: 10.094rem; }
 .sc-closing .sc-stores { position: relative; justify-content: center; margin-top: 1.25rem; }
+.sc .sc-soon { margin-top: 0.75rem; font-size: 0.9375rem; }
+.sc-soon { color: var(--sc-muted); }
 /* drawn 32 px high, touchable 48 */
 .sc-a11y { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.375rem 0.875rem; border-radius: 999px; background: var(--sc-sprout); font-size: 0.8125rem; font-weight: 600; }
 .sc-a11y::after { content: ''; position: absolute; inset: -0.5rem 0; }
@@ -211,6 +213,7 @@ html.sc-page body::after { display: none; }
 .sc-closing { max-width: 80rem; margin-inline: auto; padding: 3.5rem 1.25rem 0; }
 .sc-closing > div { position: relative; overflow: clip; padding: 4rem 1rem; border-radius: 40px; background: var(--sc-fern); color: var(--sc-white); text-align: center; }
 .sc-closing h2, .sc-closing p { position: relative; }
+.sc-closing h2 { text-wrap: balance; }
 .sc-closing p { margin-top: 1rem; font-size: 1.125rem; color: rgb(255 255 255 / 0.85); }
 .sc-closing-drop { position: absolute; top: 0.75rem; right: 0.5rem; width: 3rem; height: auto; }
 .sc-closing-leaf { position: absolute; left: -2.5rem; bottom: -5.5rem; width: 8rem; height: auto; rotate: -40deg; }

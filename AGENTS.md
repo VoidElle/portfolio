@@ -185,7 +185,7 @@ Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `e
 The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
 `"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.
-**TODO before publishing:** real store links in `src/soilcue/stores.ts` (App Store ID is a placeholder, Play ID is the draft one).
+**TODO at release:** in `src/soilcue/stores.ts` set the real store links (App Store ID is a placeholder, Play ID is the draft one), then `RELEASED = true` (until then the badges are not links).
 
 `vercel.json` rewrites all paths to `/` to support client-side routing on Vercel. Deep links to
 `/projects/:slug` already work - do not edit the rewrites.

@@ -7,7 +7,7 @@ import type { Lang } from '../context/useLang';
 import type { Copy } from './content';
 import { DampArt, EarlyArt, FreeArt, GuessArt, LockArt, TodayArt, WinterArt } from './Art';
 import { useReveal } from './useReveal';
-import { APP_STORE_URL, BADGES, PLAY_URL } from './stores';
+import { APP_STORE_URL, BADGES, PLAY_URL, RELEASED } from './stores';
 import Plus from './icons/plus.svg?react';
 import Accessible from './icons/accessibility.svg?react';
 import DropSticker from './icons/drop_sticker.svg?react';
@@ -19,10 +19,16 @@ const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 const ACCESSIBLE = 'accessible';
 
 function Stores({ t, lang }: { t: Copy['hero']; lang: Lang }) {
+    // not released: same official images, but nothing to press or to reach with Tab
+    const Badge = RELEASED ? 'a' : 'span';
+    const soon = t.soon.toLowerCase();
     return (
         <>
-            <a className="sc-store-apple" href={APP_STORE_URL}><img src={BADGES[lang].apple} alt={t.appStore} /></a>
-            <a className="sc-store-play" href={PLAY_URL}><img src={BADGES[lang].play} alt={t.play} width="646" height="250" /></a>
+            <div className="sc-stores">
+                <Badge className="sc-store-apple" href={RELEASED ? APP_STORE_URL : undefined}><img src={BADGES[lang].apple} alt={RELEASED ? t.appStore : `App Store, ${soon}`} /></Badge>
+                <Badge className="sc-store-play" href={RELEASED ? PLAY_URL : undefined}><img src={BADGES[lang].play} alt={RELEASED ? t.play : `Google Play, ${soon}`} width="646" height="250" /></Badge>
+            </div>
+            {!RELEASED && <p className="sc-soon">{t.soon}</p>}
         </>
     );
 }
@@ -57,7 +63,7 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
                 <div className="sc-hero-copy">
                     <h1 className="sc-load" style={at(80)}>{t.hero.title}</h1>
                     <p className="sc-lead sc-load" style={at(160)}>{t.hero.body}</p>
-                    <div className="sc-stores sc-load" style={at(240)}><Stores t={t.hero} lang={lang} /></div>
+                    <div className="sc-load" style={at(240)}><Stores t={t.hero} lang={lang} /></div>
                     <p className="sc-load" style={at(320)}>
                         <Link className="sc-a11y" to={`/soilcue#${ACCESSIBLE}`}>
                             <Accessible aria-hidden="true" />
@@ -129,7 +135,7 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
                     <LeafSticker className="sc-closing-leaf" aria-hidden="true" />
                     <h2>{t.closing.title}</h2>
                     <p>{t.closing.sub}</p>
-                    <div className="sc-stores"><Stores t={t.hero} lang={lang} /></div>
+                    <Stores t={t.hero} lang={lang} />
                 </div>
             </section>
         </div>
