@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 
 import { SITE } from '../data/site';
@@ -11,7 +11,7 @@ import './soilcue.css';
 
 declare global {
     // set by the loader in the static HTML (splash.html) until it has left
-    interface Window { scSplashReady?: (() => void) | null }
+    interface Window { scSplashReady?: ((onLive?: () => void) => void) | null }
 }
 
 /** Font and hero images, or 1.5 s, whichever comes first. */
@@ -83,7 +83,10 @@ export default function SoilcueApp() {
             assetsReady().then(() => {
                 if (!window.scSplashReady) return;
                 place();
-                window.scSplashReady();
+                // the page was inert under the loader: focus the opened question only once it is live
+                window.scSplashReady(() => {
+                    if (hash === '#accessible') target?.querySelector('button')?.focus({ preventScroll: true });
+                });
             });
         }
 
@@ -107,6 +110,18 @@ export default function SoilcueApp() {
             document.removeEventListener('click', save, true);
         };
     }, [key, hash, type]);
+
+    // A followed link takes the keyboard with it: to its section, or to the new page. Never on first load.
+    const page = useRef(pathname);
+    useEffect(() => {
+        const turned = page.current !== pathname;
+        page.current = pathname;
+        const section = hash && type !== 'POP' ? document.getElementById(hash.slice(1)) : null;
+        const goal = section ?? (turned ? document.getElementById('sc-main') : null);
+        if (!goal || goal.contains(document.activeElement)) return;
+        goal.tabIndex = -1;
+        goal.focus({ preventScroll: true });
+    }, [key, hash, type, pathname]);
 
     return (
         <div className="sc">

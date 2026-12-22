@@ -126,11 +126,13 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
                 <h2 data-anim="reveal">{t.faq.title}</h2>
                 {questions.map((item, i) => (
                     <div key={i} id={i === last ? ACCESSIBLE : undefined} className="sc-question" data-anim="reveal">
-                        <button type="button" aria-expanded={open[i]} aria-controls={`sc-answer-${i}`} onClick={() => setOpen(open.map((o, j) => (j === i ? !o : o)))}>
-                            {item.q}
-                            <Plus aria-hidden="true" />
-                        </button>
-                        <div className="sc-answer" id={`sc-answer-${i}`}>
+                        <h3>
+                            <button type="button" aria-expanded={open[i]} aria-controls={`sc-answer-${i}`} onClick={() => setOpen(open.map((o, j) => (j === i ? !o : o)))}>
+                                {item.q}
+                                <Plus aria-hidden="true" />
+                            </button>
+                        </h3>
+                        <div className="sc-answer" id={`sc-answer-${i}`} data-open={open[i]}>
                             <div><p>{item.a}{i === last && <> <a href={mail}>{SITE.email}</a>.</>}</p></div>
                         </div>
                     </div>

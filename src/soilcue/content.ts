@@ -22,7 +22,7 @@ const en = {
         appStore: 'Download on the App Store',
         play: 'Get it on Google Play',
         soon: 'Coming soon',
-        alt: 'The app’s Today screen. Monstera is thirsty today, day 9, about every 9 days, with two buttons: Watered and Soil still damp. Below, Pothos is due tomorrow, the Jade plant in 12 days, and Lithops is dormant until March.',
+        alt: 'Illustration of the app’s Today screen: Monstera is thirsty today, day 9, about every 9 days, with the choices Watered and Soil still damp. Below, Pothos is due tomorrow, the Jade plant in 12 days, and Lithops is dormant until March.',
     },
     today: {
         label: 'Thirsty today',
@@ -148,7 +148,7 @@ const it: typeof en = {
         appStore: 'Scarica su App Store',
         play: 'Disponibile su Google Play',
         soon: 'In arrivo',
-        alt: 'La schermata Oggi dell’app. Monstera ha sete oggi, giorno 9, circa ogni 9 giorni, con due pulsanti: Annaffiata e Terra ancora umida. Sotto, Pothos domani, l’albero di giada tra 12 giorni, i lithops a riposo fino a marzo.',
+        alt: 'Illustrazione della schermata Oggi dell’app: Monstera ha sete oggi, giorno 9, circa ogni 9 giorni, con le scelte Annaffiata e Terra ancora umida. Sotto, Pothos domani, l’albero di giada tra 12 giorni, i lithops a riposo fino a marzo.',
     },
     today: {
         label: 'Ha sete oggi',
