@@ -20,6 +20,7 @@ function soilcueHtml() {
   const withSplash = html => {
     let styles = ''
     return html
+      .replace('href="/icon.svg"', 'href="/soilcue/icon.svg"')
       .replace(/<link rel="stylesheet"[^>]*href="\/assets\/[^>]*>\s*/g, link => { styles += link.trim(); return '' })
       .replace(/<script type="module"(?=[^>]*\ssrc=)/g, `$& onerror="window.scFailed=true;document.getElementById('sc-splash')?.classList.add('failed')"`)
       .replace('<body>', () => `<body>\n${readFileSync(splashFile, 'utf8')}${styles}`)

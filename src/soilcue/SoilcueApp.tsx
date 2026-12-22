@@ -6,7 +6,7 @@ import { useLang } from '../context/useLang';
 import { COPY } from './content';
 import Landing from './Landing';
 import Privacy from './Privacy';
-import Sprout from './icons/sprout.svg?react';
+import AppIcon from './icons/app_icon.svg?react';
 import './soilcue.css';
 
 declare global {
@@ -115,7 +115,7 @@ export default function SoilcueApp() {
             <header className="sc-header">
                 <div className="sc-nav sc-load">
                     <Link className="sc-brand" to="/soilcue">
-                        <span className="sc-mark" aria-hidden="true"><Sprout /></span>
+                        <span className="sc-mark" aria-hidden="true"><AppIcon /></span>
                         Soilcue
                     </Link>
                     <nav aria-label={t.navLabel}>

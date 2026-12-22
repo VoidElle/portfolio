@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import type { Copy } from './content';
 import Sprout from './icons/sprout.svg?react';
+import AppIcon from './icons/app_icon.svg?react';
 import Drop from './icons/drop.svg?react';
 import Check from './icons/check.svg?react';
 import Chevron from './icons/chev.svg?react';
@@ -97,7 +98,7 @@ export function LockArt({ t, today }: { t: Copy['watering']['lock']; today: Copy
             <LeafSticker className="sc-lock-leaf" />
             <div className="sc-notification">
                 <span className="sc-notification-app">
-                    <span className="sc-mark sc-mark-small"><LeafSticker /></span>
+                    <span className="sc-mark sc-mark-small"><AppIcon /></span>
                     Soilcue<span>{t.now}</span>
                 </span>
                 <b>{t.heading}</b>
