@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { SITE } from '../data/site';
 import type { Lang } from '../context/useLang';
 import type { Copy } from './content';
 import { DampArt, EarlyArt, FreeArt, GuessArt, LockArt, TodayArt, WinterArt } from './Art';
 import { useReveal } from './useReveal';
+import { Rich } from './Rich';
 import { APP_STORE_URL, BADGES, PLAY_URL, RELEASED } from './stores';
 import Plus from './icons/plus.svg?react';
 import Accessible from './icons/accessibility.svg?react';
@@ -33,7 +33,7 @@ function Stores({ t, lang }: { t: Copy['hero']; lang: Lang }) {
     );
 }
 
-export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: string }) {
+export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
     useDocumentTitle(t.title);
     const root = useRef<HTMLDivElement>(null);
     useReveal(root);
@@ -41,7 +41,7 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
     const questions = [...t.faq.items, t.faq.accessible];
     const last = questions.length - 1;
     const [open, setOpen] = useState(() => questions.map((_, i) => i === 0));
-    // the accessibility pill in the hero opens its answer on arrival
+    // a link to /soilcue#accessible opens its answer on arrival
     const { key, hash } = useLocation();
     useEffect(() => {
         if (hash !== `#${ACCESSIBLE}`) return;
@@ -65,9 +65,9 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
                     <p className="sc-lead sc-load" style={at(160)}>{t.hero.body}</p>
                     <div className="sc-load" style={at(240)}><Stores t={t.hero} lang={lang} /></div>
                     <p className="sc-load" style={at(320)}>
-                        <Link className="sc-a11y" to={`/soilcue#${ACCESSIBLE}`}>
-                            <Accessible aria-hidden="true" />
-                            {t.hero.badge}
+                        <Link className="sc-a11y" to="/soilcue/accessibility">
+                            <span className="sc-a11y-mark"><Accessible aria-hidden="true" /></span>
+                            <span className="sc-a11y-text"><b>{t.hero.badge}</b> <small>WCAG 2.2 AA</small></span>
                         </Link>
                     </p>
                     <p className="sc-note sc-load" style={at(400)}>{t.hero.note}</p>
@@ -133,7 +133,7 @@ export default function Landing({ t, lang, mail }: { t: Copy; lang: Lang; mail: 
                             </button>
                         </h3>
                         <div className="sc-answer" id={`sc-answer-${i}`} data-open={open[i]}>
-                            <div><p>{item.a}{i === last && <> <a href={mail}>{SITE.email}</a>.</>}</p></div>
+                            <div><p><Rich text={item.a} /></p></div>
                         </div>
                     </div>
                 ))}

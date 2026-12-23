@@ -5,7 +5,7 @@ import { SITE } from '../data/site';
 import { useLang } from '../context/useLang';
 import { COPY } from './content';
 import Landing from './Landing';
-import Privacy from './Privacy';
+import Doc from './Doc';
 import AppIcon from './icons/app_icon.svg?react';
 import './soilcue.css';
 
@@ -45,9 +45,10 @@ export default function SoilcueApp() {
 
     // description and share tags follow the language; the titles are set by each page
     useEffect(() => {
-        const privacy = pathname.replace(/\/$/, '').endsWith('/privacy');
-        const title = privacy ? t.privacy.documentTitle : t.title;
-        const description = privacy ? t.meta.privacyDescription : t.meta.description;
+        const page = pathname.replace(/\/$/, '').split('/').pop();
+        const [title, description] = page === 'privacy' ? [t.privacy.documentTitle, t.meta.privacyDescription]
+            : page === 'accessibility' ? [t.accessibility.documentTitle, t.meta.accessibilityDescription]
+                : [t.title, t.meta.description];
         const restore = Object.entries({
             description,
             'og:title': title, 'og:description': description, 'og:locale': t.meta.locale, 'og:image:alt': t.meta.imageAlt,
@@ -145,9 +146,10 @@ export default function SoilcueApp() {
 
             <main id="sc-main" tabIndex={-1}>
                 <Routes>
-                    <Route index element={<Landing t={t} lang={lang} mail={mail} />} />
-                    <Route path="privacy" element={<Privacy t={t} mail={mail} />} />
-                    <Route path="*" element={<Landing t={t} lang={lang} mail={mail} />} />
+                    <Route index element={<Landing t={t} lang={lang} />} />
+                    <Route path="privacy" element={<Doc key="privacy" page={t.privacy} mail={mail} />} />
+                    <Route path="accessibility" element={<Doc key="accessibility" page={t.accessibility} mail={mail} />} />
+                    <Route path="*" element={<Landing t={t} lang={lang} />} />
                 </Routes>
             </main>
 
@@ -155,6 +157,7 @@ export default function SoilcueApp() {
                 <p className="sc-footer-name">Soilcue</p>
                 <p className="sc-footer-links">
                     <Link to="/soilcue/privacy">{t.footer.privacy}</Link>
+                    <Link to="/soilcue/accessibility">{t.footer.accessibility}</Link>
                     <a href={mail}>{t.footer.contact}</a>
                 </p>
                 <p className="sc-footer-note">{t.footer.note}</p>

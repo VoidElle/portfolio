@@ -9,6 +9,7 @@ const IMAGE_ALT = 'Soilcue, a plant care app. Every plant has its own pace.'
 const SOILCUE_PAGES = [
   ['soilcue', 'Soilcue - Plant care that learns from you', 'A free plant care app that reminds you when to water and learns from what you do. For iPhone and Android.'],
   ['soilcue/privacy', 'Soilcue privacy policy', 'Soilcue collects no data. There is no account, no ads, no analytics, and the app does not connect to the internet.'],
+  ['soilcue/accessibility', 'Soilcue accessibility', 'How accessible Soilcue is: WCAG 2.2 level AA, what was checked and the known limits.'],
 ]
 
 // Link previews don't run JavaScript: give the Soilcue routes their own static head.
@@ -57,10 +58,10 @@ function soilcueHtml() {
         var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = href; document.head.appendChild(link);
       });
     })()</script>`
-      preload = { soilcue: [...shared, pick], 'soilcue/privacy': shared }
+      preload = { soilcue: [...shared, pick], 'soilcue/privacy': shared, 'soilcue/accessibility': shared }
     },
     transformIndexHtml(html, { server, originalUrl }) {
-      if (server && /^\/soilcue(\/privacy)?\/?([?#]|$)/.test(originalUrl ?? '')) return withSplash(html)
+      if (server && /^\/soilcue(\/(privacy|accessibility))?\/?([?#]|$)/.test(originalUrl ?? '')) return withSplash(html)
     },
     closeBundle() {
       if (!building) return

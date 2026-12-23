@@ -60,7 +60,7 @@ html.sc-page body::after { display: none; }
 .sc-lang { min-width: 5.625rem; min-height: 3.25rem; padding-inline: calc(1.125rem - 2px); border: 2px solid transparent; border-radius: 999px; background: var(--sc-fern); color: var(--sc-white); font-weight: 700; cursor: pointer; }
 .sc-footer { display: flex; flex-direction: column; align-items: flex-start; max-width: 80rem; margin-inline: auto; padding: 1.75rem 1.25rem 2.5rem; font-size: 0.875rem; }
 .sc-footer-name { font-size: 1.0625rem; font-weight: 700; }
-.sc-footer-links { display: flex; gap: 1.6rem; }
+.sc-footer-links { display: flex; flex-wrap: wrap; column-gap: 1.6rem; }
 .sc-footer-links a { display: inline-flex; align-items: center; min-width: 3rem; min-height: 3rem; }
 .sc-footer-note { color: var(--sc-muted); }
 .sc-footer-legal { width: 100%; margin-top: 1rem; font-size: 0.75rem; color: var(--sc-muted); }
@@ -188,10 +188,12 @@ html.sc-page body::after { display: none; }
 .sc-closing .sc-stores { position: relative; justify-content: center; margin-top: 1.25rem; }
 .sc .sc-soon { margin-top: 0.75rem; font-size: 0.9375rem; }
 .sc-soon { color: var(--sc-muted); }
-/* drawn 32 px high, touchable 48 */
-.sc-a11y { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.375rem 0.875rem; border-radius: 999px; background: var(--sc-sprout); font-size: 0.8125rem; font-weight: 600; }
-.sc-a11y::after { content: ''; position: absolute; inset: -0.5rem 0; }
-.sc-a11y svg { width: 1.125rem; height: 1.125rem; }
+.sc-a11y { display: inline-flex; max-width: 100%; min-height: 3rem; margin-top: 1rem; border: 2px solid var(--sc-fern); border-radius: 10px; background: var(--sc-white); line-height: 1.15; }
+.sc-a11y-mark { display: grid; place-items: center; width: min(3rem, 15vw); border-radius: 8px 0 0 8px; background: var(--sc-fern); color: var(--sc-white); }
+.sc-a11y-mark svg { width: 1.5rem; height: 1.5rem; }
+.sc-a11y-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0.125rem min(0.875rem, 4.5vw); }
+.sc-a11y-text b { font-size: 1rem; font-weight: 800; }
+.sc-a11y-text small { font-size: 0.75rem; font-weight: 600; color: var(--sc-muted); }
 .sc-answer a { text-decoration: underline; }
 #accessible { scroll-margin-top: 2rem; }
 
@@ -231,9 +233,11 @@ html.sc-page body::after { display: none; }
 .sc-privacy { max-width: 47.5rem; margin-inline: auto; padding: 3rem 1.25rem; font-size: 1rem; line-height: 1.5; }
 .sc-privacy h1 { font-size: 2.25rem; line-height: 1.1; }
 .sc .sc-privacy h2 { margin-top: 2rem; font-size: 1.5rem; }
-.sc-privacy p { margin-top: 0.75rem; color: var(--sc-muted); }
+.sc-privacy p { margin-top: 0.75rem; white-space: pre-line; color: var(--sc-muted); }
 .sc-privacy strong { color: var(--sc-ink); }
 .sc-privacy a { display: inline-block; max-width: 100%; padding-block: 0.75rem; text-decoration: underline; }
+/* a link inside a sentence stays in the sentence */
+.sc-privacy section a { display: inline; padding-block: 0; }
 
 /* tablet and up */
 @media (min-width: 48em) {

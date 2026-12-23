@@ -12,13 +12,14 @@ const en = {
         locale: 'en_US',
         description: 'A free plant care app that reminds you when to water and learns from what you do. For iPhone and Android.',
         privacyDescription: 'Soilcue collects no data. There is no account, no ads, no analytics, and the app does not connect to the internet.',
+        accessibilityDescription: 'How accessible Soilcue is: WCAG 2.2 level AA, what was checked and the known limits.',
         imageAlt: 'Soilcue, a plant care app. Every plant has its own pace.',
     },
     hero: {
         title: 'Every plant has its own pace',
         body: 'Soilcue reminds you when to water and learns from what you do.',
         note: 'Free. No account, no ads.',
-        badge: 'Designed with accessibility in mind',
+        badge: 'Accessible',
         appStore: 'Download on the App Store',
         play: 'Get it on Google Play',
         soon: 'Coming soon',
@@ -98,13 +99,25 @@ const en = {
             { q: 'Is it really free?', a: 'Yes. There are no ads and nothing to subscribe to.' },
             { q: 'What if I change phone?', a: 'Export your plants and history to a file, then import it on the new one. It replaces whatever is on that phone.' },
         ],
-        // shown last; the e-mail link follows the answer
-        accessible: { q: 'Is it accessible?', a: 'It’s built with VoiceOver, TalkBack, large text and reduced motion in mind. Something in your way? Write to' },
+        // shown last
+        accessible: { q: 'Is it accessible?', a: 'Yes. The site meets WCAG 2.2 AA, and so does the app with “Easier to see and use” on. [Read how we checked](/soilcue/accessibility). Something in your way? Write to [info@lucadelcorona.com](mailto:info@lucadelcorona.com).' },
     },
     closing: { title: 'Your plants set the pace', sub: 'Soilcue takes notes.' },
-    footer: { privacy: 'Privacy', contact: 'Contact', note: 'Made by one developer with too many plants.' },
+    footer: { privacy: 'Privacy', accessibility: 'Accessibility', contact: 'Contact', note: 'Made by one developer with too many plants.' },
     // Apple's credit lines; its guidelines allow translating them, never the trademarks
     legal: 'Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries.',
+    accessibility: {
+        documentTitle: 'Soilcue accessibility',
+        title: 'Accessibility',
+        sections: [
+            ['Our claim', 'This site meets the [Web Content Accessibility Guidelines 2.2, level AA](https://www.w3.org/TR/WCAG22/). The app meets them with “Easier to see and use” on.', 'Date: 23 December 2026.\nPages covered: /soilcue, /soilcue/privacy, /soilcue/accessibility.\nTechnologies used: HTML, CSS, JavaScript, SVG, WAI-ARIA.', 'This is our own claim, not a certification.'],
+            ['What it covers', 'This website, and the Soilcue app for iPhone and Android.'],
+            ['In the app', 'Screen reader: every action has a name, and changes are announced.', 'Keyboard: you can reach and use every control, and see where you are.', 'Large text: screens grow and scroll. Nothing is cut.', 'Reduced motion: Soilcue follows your phone setting.', '“Easier to see and use”: stronger outlines and states, and messages that stay until you close them.'],
+            ['How we checked', 'By hand, on 23 December 2026, the app and this site: on iPhone with VoiceOver and Safari, on Android with TalkBack and Chrome. Also with a keyboard, large text, reduced motion, and automatic checks.'],
+            ['Known limits', 'With “Easier to see and use” off, some outlines are lighter than WCAG asks.', 'Not tested yet: Voice Control, Voice Access and switch devices.'],
+            ['Tell us', 'Something in your way? Write to [info@lucadelcorona.com](mailto:info@lucadelcorona.com).'],
+        ],
+    },
     // Word for word from soilcue-app/docs/privacy/privacy-en.md
     privacy: {
         documentTitle: 'Soilcue privacy policy',
@@ -138,13 +151,14 @@ const it: typeof en = {
         locale: 'it_IT',
         description: 'Un’app gratis per la cura delle piante: ti ricorda quando annaffiare e impara da quello che fai. Per iPhone e Android.',
         privacyDescription: 'Soilcue non raccoglie dati. Non c’è nessun account, niente pubblicità, nessuna analisi, e l’app non si collega a internet.',
+        accessibilityDescription: 'Quanto è accessibile Soilcue: WCAG 2.2 livello AA, che cosa abbiamo controllato e quali limiti restano.',
         imageAlt: 'Soilcue, un’app per la cura delle piante. Ogni pianta ha i suoi tempi.',
     },
     hero: {
         title: 'Ogni pianta ha i suoi tempi',
         body: 'Soilcue ti ricorda quando annaffiare e impara da quello che fai.',
         note: 'Gratis. Senza account e senza pubblicità.',
-        badge: 'Progettata pensando all’accessibilità',
+        badge: 'Accessibile',
         appStore: 'Scarica su App Store',
         play: 'Disponibile su Google Play',
         soon: 'In arrivo',
@@ -224,11 +238,23 @@ const it: typeof en = {
             { q: 'È davvero gratis?', a: 'Sì. Niente pubblicità e niente abbonamenti.' },
             { q: 'E se cambio telefono?', a: 'Esporta piante e storico in un file e importalo su quello nuovo. Sostituisce ciò che c’è su quel telefono.' },
         ],
-        accessible: { q: 'È accessibile?', a: 'È fatta pensando a VoiceOver, TalkBack, testo grande e movimento ridotto. Qualcosa ti ostacola? Scrivi a' },
+        accessible: { q: 'È accessibile?', a: 'Sì. Il sito rispetta le WCAG 2.2 AA, e anche l’app con “Più facile da vedere e usare” attiva. [Leggi come abbiamo controllato](/soilcue/accessibility). Qualcosa ti ostacola? Scrivi a [info@lucadelcorona.com](mailto:info@lucadelcorona.com).' },
     },
     closing: { title: 'Il ritmo lo decidono le piante', sub: 'Soilcue prende appunti.' },
-    footer: { privacy: 'Privacy', contact: 'Contatti', note: 'Fatta da un solo sviluppatore con troppe piante.' },
+    footer: { privacy: 'Privacy', accessibility: 'Accessibilità', contact: 'Contatti', note: 'Fatta da un solo sviluppatore con troppe piante.' },
     legal: 'Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri Paesi.',
+    accessibility: {
+        documentTitle: 'Accessibilità di Soilcue',
+        title: 'Accessibilità',
+        sections: [
+            ['Cosa dichiariamo', 'Il sito rispetta le [Linee guida per l’accessibilità dei contenuti web (WCAG) 2.2, livello AA](https://www.w3.org/TR/WCAG22/). L’app le rispetta quando è attiva l’opzione “Più facile da vedere e usare”.', 'Data: 23 dicembre 2026.\nPagine incluse: /soilcue, /soilcue/privacy, /soilcue/accessibility.\nTecnologie usate: HTML, CSS, JavaScript, SVG, WAI-ARIA.', 'La dichiarazione è nostra: non è una certificazione.'],
+            ['Che cosa riguarda', 'Questo sito e l’app Soilcue per iPhone e Android.'],
+            ['Nell’app', 'Lettore di schermo: ogni comando ha un nome e i cambiamenti vengono letti ad alta voce.', 'Tastiera: raggiungi e usi tutti i comandi, e vedi sempre dove ti trovi.', 'Testo grande: le schermate si allungano e scorrono, senza tagliare nulla.', 'Movimento ridotto: Soilcue segue l’impostazione del telefono.', '“Più facile da vedere e usare”: contorni e stati più marcati, e messaggi che restano finché non li chiudi.'],
+            ['Come abbiamo controllato', 'A mano, il 23 dicembre 2026, sia l’app sia il sito: su iPhone con VoiceOver e Safari, su Android con TalkBack e Chrome. In più con la tastiera, con il testo grande, con il movimento ridotto e con controlli automatici.'],
+            ['Limiti che conosciamo', 'Se “Più facile da vedere e usare” è spenta, alcuni contorni sono più chiari di quanto chiedono le WCAG.', 'Non ancora provati: Controllo vocale, Voice Access e i dispositivi a interruttori.'],
+            ['Scrivici', 'Qualcosa ti ostacola? Scrivi a [info@lucadelcorona.com](mailto:info@lucadelcorona.com).'],
+        ],
+    },
     // Parola per parola da soilcue-app/docs/privacy/privacy-it.md
     privacy: {
         documentTitle: 'Informativa sulla privacy di Soilcue',

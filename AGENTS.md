@@ -176,13 +176,15 @@ Pages are default-exported components in `src/pages/`. `Home` is the scroll colu
 reads `useParams().slug`, resolves it with `getCaseStudy`, and renders the `caseStudies.notFound.*`
 fallback when the slug is unknown. Each page renders its own `Footer`; the layout does not.
 
-`/soilcue` (landing of the Soilcue app) and `/soilcue/privacy` sit outside `RootLayout`: one lazy route
+`/soilcue` (landing of the Soilcue app), `/soilcue/privacy` and `/soilcue/accessibility` sit outside `RootLayout`: one lazy route
 `soilcue/*` loads `src/soilcue/SoilcueApp.tsx`, which has its own nav, footer and always-light colours.
 Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `en.json`; plain CSS in
 `soilcue.css`, excluded from the Tailwind scan). The privacy text is a word-for-word copy of
 `soilcue-app/docs/privacy/privacy-{en,it}.md`: change both together.
+The WCAG 2.2 AA badge and `/soilcue/accessibility` are a claim: if a check finds a violation, remove both until fixed.
+Update the date in the statement (`content.ts`) after every major change.
 `splash.html` is the loader of both Soilcue pages, inlined by the plugin below (build and dev); `SoilcueApp` dismisses it.
-The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
+The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
 `"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.
 **TODO at release:** in `src/soilcue/stores.ts` set the real store links (App Store ID is a placeholder, Play ID is the draft one), then `RELEASED = true` (until then the badges are not links).
