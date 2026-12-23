@@ -104,8 +104,8 @@ const en = {
     },
     closing: { title: 'Your plants set the pace', sub: 'Soilcue takes notes.' },
     footer: { privacy: 'Privacy', accessibility: 'Accessibility', contact: 'Contact', note: 'Made by one developer with too many plants.' },
-    // Apple's credit lines; its guidelines allow translating them, never the trademarks
-    legal: 'Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries.',
+    // Apple's credit lines, then Google's; Apple's guidelines allow translating them, never the trademarks
+    legal: 'Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.',
     accessibility: {
         documentTitle: 'Soilcue accessibility',
         title: 'Accessibility',
@@ -242,7 +242,7 @@ const it: typeof en = {
     },
     closing: { title: 'Il ritmo lo decidono le piante', sub: 'Soilcue prende appunti.' },
     footer: { privacy: 'Privacy', accessibility: 'Accessibilità', contact: 'Contatti', note: 'Fatta da un solo sviluppatore con troppe piante.' },
-    legal: 'Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri Paesi.',
+    legal: 'Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri Paesi. Google Play e il logo Google Play sono marchi di Google LLC.',
     accessibility: {
         documentTitle: 'Accessibilità di Soilcue',
         title: 'Accessibilità',

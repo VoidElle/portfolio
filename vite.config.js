@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 
-const SITE = 'https://lucadelcorona.com'
+const SITE = 'https://www.lucadelcorona.com'
 const IMAGE_ALT = 'Soilcue, a plant care app. Every plant has its own pace.'
 const SOILCUE_PAGES = [
   ['soilcue', 'Soilcue - Plant care that learns from you', 'A free plant care app that reminds you when to water and learns from what you do. For iPhone and Android.'],
