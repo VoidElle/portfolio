@@ -1,6 +1,9 @@
+import { Link } from 'react-router-dom';
+
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { SITE } from '../data/site';
 import { Rich } from './Rich';
+import Chevron from './icons/chev.svg?react';
 
 export interface Page {
     documentTitle: string;
@@ -15,11 +18,15 @@ export interface Page {
 }
 
 /** A page of text: privacy and accessibility. */
-export default function Doc({ page: p, mail }: { page: Page; mail: string }) {
+export default function Doc({ page: p, mail, back }: { page: Page; mail: string; back: string }) {
     useDocumentTitle(p.documentTitle);
+
+    // at both ends: these pages are long
+    const home = <Link className="sc-back" to="/soilcue"><Chevron aria-hidden="true" />{back}</Link>;
 
     return (
         <article className="sc-privacy">
+            {home}
             <h1>{p.title}</h1>
             {p.updated && <p className="sc-updated">{p.updated}</p>}
             {p.lead && <p><strong>{p.lead}</strong> {p.intro}</p>}
@@ -35,6 +42,7 @@ export default function Doc({ page: p, mail }: { page: Page; mail: string }) {
                     <p>{p.author} <a href={mail}>{SITE.email}</a></p>
                 </>
             )}
+            {home}
         </article>
     );
 }

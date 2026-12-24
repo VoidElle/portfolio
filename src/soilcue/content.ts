@@ -6,6 +6,7 @@ const en = {
     switchTo: 'Italiano',
     switchLang: 'it',
     navLabel: 'Main',
+    back: 'Back to home',
     nav: { why: 'How it works', questions: 'Questions' },
     // the static HTML carries the English ones (vite.config.js): previews don't run JavaScript
     meta: {
@@ -110,7 +111,7 @@ const en = {
         accessible: { q: 'Is it accessible?', a: 'Yes. The site meets WCAG 2.2 AA, and so does the app with “Easier to see and use” on. [Read how we checked](/soilcue/accessibility). Something in your way? Write to [info@lucadelcorona.com](mailto:info@lucadelcorona.com).' },
     },
     closing: { title: 'Your plants set the pace', sub: 'Soilcue takes notes.' },
-    footer: { privacy: 'Privacy', accessibility: 'Accessibility', contact: 'Contact', note: 'Made by one developer with too many plants.' },
+    footer: { privacy: 'Privacy', accessibility: 'Accessibility', contact: 'Contact', note: 'Made by a developer with too many plants.' },
     // Apple's credit lines, then Google's; Apple's guidelines allow translating them, never the trademarks
     legal: 'Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.',
     accessibility: {
@@ -153,6 +154,7 @@ const it: typeof en = {
     switchTo: 'English',
     switchLang: 'en',
     navLabel: 'Principale',
+    back: 'Torna alla home',
     nav: { why: 'Come funziona', questions: 'Domande' },
     meta: {
         locale: 'it_IT',
@@ -254,7 +256,7 @@ const it: typeof en = {
         accessible: { q: 'È accessibile?', a: 'Sì. Il sito rispetta le WCAG 2.2 AA, e anche l’app con “Più facile da vedere e usare” attiva. [Leggi come abbiamo controllato](/soilcue/accessibility). Qualcosa ti ostacola? Scrivi a [info@lucadelcorona.com](mailto:info@lucadelcorona.com).' },
     },
     closing: { title: 'Il ritmo lo decidono le piante', sub: 'Soilcue prende appunti.' },
-    footer: { privacy: 'Privacy', accessibility: 'Accessibilità', contact: 'Contatti', note: 'Fatta da un solo sviluppatore con troppe piante.' },
+    footer: { privacy: 'Privacy', accessibility: 'Accessibilità', contact: 'Contatti', note: 'Fatta da uno sviluppatore con troppe piante.' },
     legal: 'Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri Paesi. Google Play e il logo Google Play sono marchi di Google LLC.',
     accessibility: {
         documentTitle: 'Accessibilità di Soilcue',

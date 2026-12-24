@@ -151,8 +151,8 @@ export default function SoilcueApp() {
             <main id="sc-main" tabIndex={-1}>
                 <Routes>
                     <Route index element={<Landing t={t} lang={lang} />} />
-                    <Route path="privacy" element={<Doc key="privacy" page={t.privacy} mail={mail} />} />
-                    <Route path="accessibility" element={<Doc key="accessibility" page={t.accessibility} mail={mail} />} />
+                    <Route path="privacy" element={<Doc key="privacy" page={t.privacy} mail={mail} back={t.back} />} />
+                    <Route path="accessibility" element={<Doc key="accessibility" page={t.accessibility} mail={mail} back={t.back} />} />
                     <Route path="*" element={<Landing t={t} lang={lang} />} />
                 </Routes>
             </main>

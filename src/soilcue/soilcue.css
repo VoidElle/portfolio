@@ -342,6 +342,9 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-privacy p { margin-top: 0.75rem; white-space: pre-line; color: var(--sc-muted); }
 .sc-privacy strong { color: var(--sc-ink); }
 .sc-privacy a { display: inline-block; max-width: 100%; padding-block: 0.75rem; text-decoration: underline; }
+.sc-privacy .sc-back { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 3rem; margin-bottom: 1.5rem; padding: 0.5rem 1.25rem 0.5rem 0.75rem; border: 1.5px solid var(--sc-text); border-radius: 999px; background: var(--sc-white); font-weight: 700; text-decoration: none; }
+.sc-privacy .sc-back:last-child { margin: 2.5rem 0 0; }
+.sc-back svg { width: 1.25rem; height: 1.25rem; rotate: 180deg; }
 /* a link inside a sentence stays in the sentence */
 .sc-privacy section a { display: inline; padding-block: 0; }
 
@@ -542,8 +545,8 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 /* Motion. Everything at rest is the default, so print, reduced motion and old browsers get it complete. */
 @media screen and (prefers-reduced-motion: no-preference) {
     html.sc-page { --sc-spring: cubic-bezier(0.34, 1.4, 0.64, 1); }
-    .sc-lang, .sc-nav a, .sc-footer a, .sc-data a, .sc-question button, .sc-a11y, a.sc-store-apple, a.sc-store-play { transition: transform var(--sc-t-press) var(--sc-ease), translate 200ms var(--sc-ease); }
-    .sc-lang:active, .sc-nav a:active, .sc-footer a:active, .sc-question button:active, .sc-a11y:active { transform: scale(0.96); }
+    .sc-lang, .sc-nav a, .sc-footer a, .sc-data a, .sc-question button, .sc-a11y, .sc-back, a.sc-store-apple, a.sc-store-play { transition: transform var(--sc-t-press) var(--sc-ease), translate 200ms var(--sc-ease); }
+    .sc-lang:active, .sc-nav a:active, .sc-footer a:active, .sc-question button:active, .sc-a11y:active, .sc-back:active { transform: scale(0.96); }
 
     .sc-question button svg { transition: transform var(--sc-t-long) var(--sc-ease), rotate var(--sc-t-long) var(--sc-ease); }
     .sc-answer { transition: grid-template-rows var(--sc-t-long) var(--sc-ease), margin-top var(--sc-t-long) var(--sc-ease), opacity var(--sc-t-long) var(--sc-ease), visibility var(--sc-t-long); }
@@ -614,7 +617,7 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 /* the pointer gets an answer; the plants stay drawings: no cursor, nothing to press */
 @media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     .sc-landing .sc-grow:hover { --hover: sc-wiggle 600ms ease-in-out; }
-    .sc-lang:hover, .sc-nav a:hover, .sc-footer a:hover, .sc-data a:hover, .sc-a11y:hover, a.sc-store-apple:hover, a.sc-store-play:hover { translate: 0 -2px; }
+    .sc-lang:hover, .sc-nav a:hover, .sc-footer a:hover, .sc-data a:hover, .sc-a11y:hover, .sc-back:hover, a.sc-store-apple:hover, a.sc-store-play:hover { translate: 0 -2px; }
     .sc-question button:hover { translate: 4px 0; }
     .sc-question button:hover svg { rotate: 90deg; }
 }
