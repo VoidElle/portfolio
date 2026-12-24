@@ -124,15 +124,12 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-hero h1 { font-size: clamp(2.25rem, 11.8vw, 2.875rem); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
 .sc-lead { margin-top: 1.5rem; font-size: 1.125rem; }
 .sc-note { margin-top: 1.5rem; font-size: 0.875rem; }
-.sc-hero-visual { position: relative; z-index: 3; margin-top: 2.5rem; }
+/* a picture, and its box reaches over the plants beside the phone: the pointer goes through to them */
+.sc-hero-visual { position: relative; z-index: 3; margin-top: 2.5rem; pointer-events: none; }
 .sc-hero-drop, .sc-hero-leaf { position: absolute; left: calc(29 * var(--u)); top: 0; width: calc(41 * var(--u)); }
 /* a leaf's file has a margin around it: the drawing is three quarters of these widths */
 .sc-hero-leaf { --r: 14deg; left: calc(-4 * var(--u)); top: 6.5rem; width: calc(44 * var(--u)); }
 .sc-hero-shelf { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; width: 100%; max-width: 34rem; margin: 1rem auto -1rem; }
-.sc-monstera { position: relative; display: block; }
-/* positioned like the leaf, so that the pot, later in the page, is painted over the leaf's stem */
-.sc-monstera img { position: relative; width: 100%; }
-.sc-monstera .sc-leaf { position: absolute; inset: 0; }
 .sc-hero-monstera { width: calc(159 * var(--u)); }
 .sc-hero-jade { width: calc(77 * var(--u)); margin-bottom: 0.75rem; }
 .sc-hero-snake { width: calc(76 * var(--u)); margin-bottom: 0.5rem; }
@@ -208,8 +205,7 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-landing .sc-rain-drop { position: absolute; z-index: 1; left: 30%; top: 45%; width: 12%; opacity: 0; }
 .sc-landing .sc-rain-drop:nth-child(2) { left: 48%; top: 38%; }
 .sc-landing .sc-rain-drop:nth-child(3) { left: 62%; top: 48%; }
-.sc-leaf { opacity: 1; }
-.sc-early-art .sc-leaf { opacity: 0; transform-origin: 60% 72%; }
+.sc-drink { position: relative; width: 100%; transform-origin: 50% 100%; }
 .sc-damp { position: relative; margin-top: 4.5rem; padding-top: 0.5rem; }
 /* the mobile shelf under the first drawing spans the screen, not the column */
 .sc-damp .sc-soil { left: 50%; width: 100vw; translate: -50% 0; top: calc(-4.5rem - var(--mm) + 0.75rem); }
@@ -573,13 +569,13 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 
     /* the drawings: each one holds its first frame until its box is on screen */
     [data-enter] .sc-grow { --in: sc-grow 700ms var(--sc-spring) calc(var(--sc-after, 0ms) + var(--at, 0ms) + var(--i, 0) * 90ms) both; }
-    /* watered: the old line is struck, the new one lands, then water falls and the folded leaf rises */
+    /* watered: the old line is struck, the new one lands, then water falls and the plant shakes */
     [data-enter] .sc-old::after { animation: sc-wipe 350ms var(--sc-ease) var(--sc-after, 0ms) both; }
     [data-enter] .sc-chevron { --y: -10px; animation: sc-rise 200ms var(--sc-ease) calc(var(--sc-after, 0ms) + 300ms) both; }
     [data-enter] .sc-done { animation: sc-grow 450ms var(--sc-spring) calc(var(--sc-after, 0ms) + 450ms) both; }
     [data-enter] .sc-done-check { animation: sc-grow 300ms var(--sc-spring) calc(var(--sc-after, 0ms) + 750ms) both; }
     [data-enter] .sc-rain-drop { animation: sc-fall 500ms ease-in calc(var(--sc-after, 0ms) + 900ms + var(--i) * 100ms) both; }
-    .sc-early-art[data-enter] .sc-leaf { animation: sc-leaf-up 600ms cubic-bezier(0.34, 1.3, 0.64, 1) calc(var(--sc-after, 0ms) + 900ms) both; }
+    [data-enter] .sc-drink { animation: sc-wiggle 600ms ease-in-out calc(var(--sc-after, 0ms) + 1200ms); }
     /* steps: each block comes up, then its sprout; the number is uncovered, never stretched */
     [data-enter] .sc-step b { animation: sc-up 450ms var(--sc-ease-quart) calc(var(--sc-after, 0ms) + var(--i) * 100ms) both; }
     [data-enter] .sc-step .sc-grow { --at: 350ms; }
@@ -642,7 +638,6 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     from { translate: 0 calc(var(--fy) - var(--lift, 0px)); rotate: calc(var(--r, 0deg) - var(--fr)); }
     to { translate: 0 calc(-1 * var(--fy) - var(--lift, 0px)); rotate: calc(var(--r, 0deg) + var(--fr)); }
 }
-@keyframes sc-leaf-up { from { opacity: 1; rotate: 0deg; } 60% { opacity: 1; } to { opacity: 0; rotate: -40deg; } }
 @keyframes sc-fall { from { opacity: 0; translate: 0 -200%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 100%; } }
 
 @media (prefers-reduced-motion: reduce) {

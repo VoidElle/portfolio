@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { Lang } from '../context/useLang';
 import type { Copy } from './content';
-import { DampArt, EarlyArt, FreeArt, GuessArt, LockArt, Monstera, Pic, Soil, TodayArt, WinterArt } from './Art';
+import { DampArt, EarlyArt, FreeArt, GuessArt, LockArt, Pic, Soil, TodayArt, WinterArt } from './Art';
 import { useReveal } from './useReveal';
 import { Rich } from './Rich';
 import { APP_STORE_URL, BADGES, PLAY_URL, RELEASED } from './stores';
@@ -78,7 +78,7 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     {/* on phones the shelf starts below the screen: its plants then wait to be seen, instead of growing at load */}
                     <div data-anim="enter" className="sc-hero-shelf sc-stagger">
                         <Pic name="pothos-pink" className="sc-deco sc-grow sc-hero-pothos" />
-                        <Monstera className="sc-deco sc-grow sc-hero-monstera" eager />
+                        <Pic name="monstera-plant" className="sc-deco sc-grow sc-hero-monstera" eager />
                         <Pic name="jade" className="sc-deco sc-grow sc-hero-jade" eager />
                         <Pic name="lithops-awake" className="sc-deco sc-grow sc-hero-lithops" />
                         <Pic name="snake-plant" className="sc-deco sc-grow sc-hero-snake" eager />
@@ -150,7 +150,7 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                         </div>
                         <div data-anim="enter" className="sc-split-art sc-lock-art">
                             <LockArt t={watering.lock} today={t.today} />
-                            <Monstera className="sc-deco sc-grow sc-lock-monstera" leaf={false} />
+                            <Pic name="monstera-plant" className="sc-deco sc-grow sc-lock-monstera" />
                         </div>
                     </div>
                 </div>
@@ -212,7 +212,7 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     <div data-anim="enter" className="sc-closing-shelf sc-stagger">
                         <Pic name="pothos-pink" className="sc-deco sc-grow sc-end-pothos" />
                         <Pic name="jade" className="sc-deco sc-grow sc-end-jade" />
-                        <Monstera className="sc-deco sc-grow sc-end-monstera" />
+                        <Pic name="monstera-plant" className="sc-deco sc-grow sc-end-monstera" />
                         <Pic name="lithops-awake" className="sc-deco sc-grow sc-end-lithops" />
                         <Pic name="snake-plant" className="sc-deco sc-grow sc-end-snake" />
                         <Pic name="pothos-blue" className="sc-deco sc-grow sc-end-blue" />

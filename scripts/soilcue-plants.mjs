@@ -44,9 +44,7 @@ for (const file of readdirSync(from).filter(f => f.endsWith('.svg'))) {
     writeFileSync(join(to, file), shrink(svg, file))
     continue
   }
-  // two files with the same viewBox, so that the folded leaf can rise over the plant
+  // the site shows the plant without its folded leaf
   const leaf = ['stem-outline', 'leaf-outline', 'stem', 'leaf'].map(name => group(svg, name))
-  const open = svg.match(/^<svg[^>]*><g transform="[^"]*">/)[0]
   writeFileSync(join(to, 'monstera-plant.svg'), shrink(leaf.reduce((all, part) => all.replace(part, ''), svg), file))
-  writeFileSync(join(to, 'monstera-leaf.svg'), shrink(`${open}${leaf.join('')}</g></svg>`, file))
 }

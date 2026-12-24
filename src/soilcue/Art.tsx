@@ -18,7 +18,7 @@ const file = (name: string) => FILES[`./plants/${name}.svg`];
 /** Natural sizes; CSS sets the width and leaves the height to the file. */
 const SIZES = {
     'arrow-curve': [159, 54], drop: [62, 82], jade: [164, 214],
-    'lithops-asleep': [144, 146], 'lithops-awake': [109, 111], 'monstera-leaf': [401, 465], 'monstera-plant': [401, 465],
+    'lithops-asleep': [144, 146], 'lithops-awake': [109, 111], 'monstera-plant': [401, 465],
     moon: [74, 95], 'pot-ceramic': [139, 189], 'pot-plastic': [124, 201], 'pot-terracotta': [126, 247],
     'pothos-blue': [205, 233], 'pothos-pink': [188, 213], 'snake-plant': [137, 254], snowflake: [30, 26],
     'step-sprout': [71, 87], zzz: [77, 76],
@@ -27,16 +27,6 @@ const SIZES = {
 export function Pic({ name, className, eager }: { name: keyof typeof SIZES; className?: string; eager?: boolean }) {
     const [width, height] = SIZES[name];
     return <img className={className} src={file(name)} alt="" width={width} height={height} loading={eager ? undefined : 'lazy'} />;
-}
-
-/** The plant, and behind it the folded leaf as a file of its own, so that it can rise. */
-export function Monstera({ className = '', eager, leaf = true }: { className?: string; eager?: boolean; leaf?: boolean }) {
-    return (
-        <span className={`sc-monstera ${className}`}>
-            {leaf && <Pic name="monstera-leaf" className="sc-leaf" eager={eager} />}
-            <Pic name="monstera-plant" eager={eager} />
-        </span>
-    );
 }
 
 /** For each band: its height, and a row of it that is soil at every x, where the two colours meet. */
@@ -114,7 +104,7 @@ export function EarlyArt({ t }: { t: Copy['why']['early'] }) {
             </span>
             <span className="sc-watered sc-deco sc-grow sc-stagger">
                 {[0, 1, 2].map(i => <Pic key={i} name="drop" className="sc-rain-drop" />)}
-                <Monstera />
+                <Pic name="monstera-plant" className="sc-drink" />
             </span>
         </div>
     );
