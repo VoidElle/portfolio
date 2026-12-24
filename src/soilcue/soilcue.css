@@ -128,7 +128,8 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-hero-drop-small { left: calc(1 * var(--u)); top: 6.5rem; width: calc(26 * var(--u)); }
 .sc-hero-shelf { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; width: 100%; max-width: 34rem; margin: 1rem auto -1rem; }
 .sc-monstera { position: relative; display: block; }
-.sc-monstera img { width: 100%; }
+/* positioned like the leaf, so that the pot, later in the page, is painted over the leaf's stem */
+.sc-monstera img { position: relative; width: 100%; }
 .sc-monstera .sc-leaf { position: absolute; inset: 0; }
 .sc-hero-monstera { width: calc(159 * var(--u)); }
 .sc-hero-jade { width: calc(77 * var(--u)); margin-bottom: 0.75rem; }
