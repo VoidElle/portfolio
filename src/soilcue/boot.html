@@ -1,10 +1,5 @@
-<!-- Inlined by soilcueHtml (vite.config.js): in the head, before #root and after it, as the markers say. -->
-<style>
-  #sc-alert p { margin: 0; padding: 1rem 1.25rem; background: #20271A; color: #F4F1E8; font: 500 1rem/1.5 system-ui, sans-serif; text-align: center; }
-  #sc-alert a { display: inline-block; padding: 0.25rem; color: inherit; font-weight: 700; text-decoration: underline; }
-</style>
-<!-- Without the app: every answer open, no language button that does nothing. Also used when the script fails. -->
-<noscript><style>.sc .sc-lang { display: none; } .sc .sc-answer { grid-template-rows: 1fr; visibility: visible; opacity: 1; } .sc .sc-question button svg { display: none; }</style></noscript>
+<!-- Inlined by soilcueHtml (vite.config.js): in the head, before #root and after it, as the markers say.
+     The page's own styles go at `styles`: ahead of the splash they would hold back its first paint. -->
 <style>
   /* the landing opens green, so its splash is green too */
   .sc-home #sc-splash { background: #1F6F43; color: #F4F1E8; }
@@ -30,6 +25,13 @@
 <noscript><style>#sc-splash { display: none; }</style></noscript>
 <!-- `sc-splashing` holds the page entrance until the splash has left -->
 <script>window.scStart = performance.now(); document.documentElement.classList.add('sc-splashing');</script>
+<!-- styles -->
+<style>
+  #sc-alert p { margin: 0; padding: 1rem 1.25rem; background: #20271A; color: #F4F1E8; font: 500 1rem/1.5 system-ui, sans-serif; text-align: center; }
+  #sc-alert a { display: inline-block; padding: 0.25rem; color: inherit; font-weight: 700; text-decoration: underline; }
+</style>
+<!-- Without the app: every answer open, no language button that does nothing. Also used when the script fails. -->
+<noscript id="sc-plain"><style>.sc .sc-lang { display: none; } .sc .sc-answer { grid-template-rows: 1fr; visibility: visible; opacity: 1; } .sc .sc-question button svg { display: none; }</style></noscript>
 <!-- after-root -->
 <!-- empty until a failure fills it, so that it is announced -->
 <div id="sc-alert" role="alert"></div>
@@ -109,7 +111,7 @@
       if (live || failed) return;
       failed = true;
       removeEventListener('click', keep, true);
-      document.head.insertAdjacentHTML('beforeend', document.querySelector('head noscript').textContent);
+      document.body.insertAdjacentHTML('beforeend', document.getElementById('sc-plain').textContent);
       // a moment later, so the alert region is already known when its text arrives
       setTimeout(function () {
         var text = document.getElementById('sc-failure').content.querySelector('p[lang="' + lang + '"]');

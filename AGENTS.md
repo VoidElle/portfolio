@@ -196,7 +196,7 @@ storage or anything else that differs between the build and the browser (use eff
 `AppRoutes`, so change the tree there; anything already painted must not be hidden again by an effect (see `useReveal.ts`);
 without JavaScript the page is read in English (the `<noscript>` style in `boot.html`). The dev server does not prerender:
 check hydration on a build (`NODE_ENV=development npx vite build --mode development` shows the warnings in full).
-Their stylesheets are inlined, each followed by a `disabled` link that stops Vite's loader from fetching it again: keep the pair.
+Their stylesheets are inlined below the splash (ahead of it they would delay its first paint), each followed by a `disabled` link that stops Vite's loader from fetching it again: keep the pair.
 The `email_off` comments stop Cloudflare from rewriting the email addresses, which would break hydration: keep them around the page.
 The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags, with the prerendered page; links from Soilcue to the portfolio are plain `<a>` (full load). It also adds the portfolio's preloads to `dist/index.html`, and only there: chunk, CSS and, on `/` alone, the hero image (inline script). Space Grotesk and Parkinsans are self-hosted (`src/styles/fonts.css`, imported by `RootLayout`). Whatever `main.tsx` or `tailwind.css` import reaches the Soilcue pages too: keep portfolio-only code under `PortfolioApp.tsx`.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or

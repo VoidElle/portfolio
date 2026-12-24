@@ -18,7 +18,7 @@ const SOILCUE_PAGES = [
 // They also carry the page itself, rendered here in both languages, so it shows before any script.
 function soilcueHtml() {
   let outDir, root, mode, building, bootFile, preload, fontPreload, homePreload, heroPreload
-  const boot = () => readFileSync(bootFile, 'utf8').split(/<!-- (?:before|after)-root -->/).map(part => part.replace(/<!--[\s\S]*?-->\n?/g, ''))
+  const boot = () => readFileSync(bootFile, 'utf8').split(/<!-- (?:before-root|styles|after-root) -->/).map(part => part.replace(/<!--[\s\S]*?-->\n?/g, ''))
   const withIcon = html => html.replace('href="/icon.svg"', 'href="/soilcue/icon.svg"')
   // the SSR build of prerender.tsx: same plugins, so the same asset names as the pages' own build
   async function prerenderer() {
@@ -34,7 +34,8 @@ function soilcueHtml() {
     (_, href) => `<style>${readFileSync(join(outDir, href), 'utf8')}</style>\n    <link rel="stylesheet" crossorigin href="${href}" disabled>`)
   // English in #root, Italian beside it: boot.html swaps them before the first paint.
   function withPage(html, path, render) {
-    const [head, before, after] = boot()
+    const [head, splash, before, after] = boot()
+    let styles = ''
     const [en, it] = ['en', 'it'].map(lang => {
       const markup = render(`/${path}`, lang)
       for (const [, url] of markup.matchAll(/(?:src|srcSet)="([^"]*)"/g)) {
@@ -50,9 +51,11 @@ function soilcueHtml() {
       .replace('<html lang="en">', `<html lang="en" class="sc-page${path === 'soilcue' ? ' sc-home' : ''}">`)
       // first of all, so that nothing is fetched ahead of the font the splash waits for
       .replace('<meta charset="UTF-8" />', meta => `${meta}\n    ${fontPreload}`)
+      // below the splash, which is painted while they arrive
+      .replace(/<link rel="stylesheet" crossorigin href="\/assets\/[^>]*>\s*/g, link => { styles += link.trim(); return '' })
       .replace('</head>', () => `${head}</head>`)
       .replace(/<script type="module"(?=[^>]*\ssrc=)/g, `$& onerror="window.scFailed=true;window.scFail&&window.scFail()"`)
-      .replace('<div id="root"></div>', () => `<!--email_off-->${before}<div id="root" data-prerendered>${en}</div>\n<template id="sc-it">${it}</template>\n${after}<!--/email_off-->`)
+      .replace('<div id="root"></div>', () => `<!--email_off-->${splash}${styles}${before}<div id="root" data-prerendered>${en}</div>\n<template id="sc-it">${it}</template>\n${after}<!--/email_off-->`)
   }
   return {
     name: 'soilcue-html',
