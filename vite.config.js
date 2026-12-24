@@ -1,6 +1,7 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { defineConfig } from 'vite'
+import { pathToFileURL } from 'node:url'
+import { build, defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 
@@ -14,24 +15,51 @@ const SOILCUE_PAGES = [
 
 // Link previews don't run JavaScript: give the Soilcue routes their own static head.
 // Vercel serves these files before the SPA rewrite.
-// They also carry an inline loader (splash.html), so it shows before any script or font.
+// They also carry the page itself, rendered here in both languages, so it shows before any script.
 function soilcueHtml() {
-  let outDir, building, splashFile, preload, homePreload, heroPreload
-  // The built stylesheet moves below the loader: in the head it would hold back the first paint.
-  const withSplash = html => {
-    let styles = ''
-    return html
-      .replace('href="/icon.svg"', 'href="/soilcue/icon.svg"')
-      .replace(/<link rel="stylesheet"[^>]*href="\/assets\/[^>]*>\s*/g, link => { styles += link.trim(); return '' })
+  let outDir, root, mode, building, bootFile, preload, homePreload, heroPreload
+  const boot = () => readFileSync(bootFile, 'utf8').split('<!-- after-root -->').map(part => part.replace(/<!--[\s\S]*?-->\n?/g, ''))
+  const withIcon = html => html.replace('href="/icon.svg"', 'href="/soilcue/icon.svg"')
+  // the SSR build of prerender.tsx: same plugins, so the same asset names as the pages' own build
+  async function prerenderer() {
+    const dir = resolve(root, 'node_modules/.soilcue-prerender')
+    await build({ configFile: false, root, mode, logLevel: 'error', plugins: [react(), svgr()], build: { ssr: 'src/soilcue/prerender.tsx', outDir: dir } })
+    const { render } = await import(`${pathToFileURL(join(dir, 'prerender.js')).href}?${Date.now()}`)
+    rmSync(dir, { recursive: true })
+    return render
+  }
+  // Inline, the styles save the first paint a round trip. The disabled link is never fetched: it is there
+  // for Vite's loader, which would otherwise add the stylesheet again when the app's chunk is imported.
+  const withStyles = html => html.replace(/<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+)">/g,
+    (_, href) => `<style>${readFileSync(join(outDir, href), 'utf8')}</style>\n    <link rel="stylesheet" crossorigin href="${href}" disabled>`)
+  // English in #root, Italian beside it: boot.html swaps them before the first paint.
+  function withPage(html, path, render) {
+    const [head, after] = boot()
+    const [en, it] = ['en', 'it'].map(lang => {
+      const markup = render(`/${path}`, lang)
+      for (const [, url] of markup.matchAll(/(?:src|srcSet)="([^"]*)"/g)) {
+        if (!url.startsWith('data:') && !(url.startsWith('/assets/') && existsSync(join(outDir, url)))) {
+          throw new Error(`soilcue-html: the prerendered /${path} asks for ${url}, which this build did not write`)
+        }
+      }
+      return markup
+    })
+    if (!html.includes('<div id="root"></div>')) throw new Error('soilcue-html: no empty #root to fill')
+    // email_off: Cloudflare would rewrite the addresses, and React would not find the markup it expects
+    return withIcon(html)
+      .replace('<html lang="en">', `<html lang="en" class="sc-page${path === 'soilcue' ? ' sc-home' : ''}">`)
+      .replace('</head>', () => `${head}</head>`)
       .replace(/<script type="module"(?=[^>]*\ssrc=)/g, `$& onerror="window.scFailed=true;window.scFail&&window.scFail()"`)
-      .replace('<body>', () => `<body>\n${readFileSync(splashFile, 'utf8')}${styles}`)
+      .replace('<div id="root"></div>', () => `<!--email_off-->${after.slice(0, after.indexOf('<script>'))}<div id="root" data-prerendered>${en}</div>\n<template id="sc-it">${it}</template>\n${after.slice(after.indexOf('<script>'))}<!--/email_off-->`)
   }
   return {
     name: 'soilcue-html',
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir)
+      root = config.root
+      mode = config.mode
       building = config.command === 'build'
-      splashFile = resolve(config.root, 'src/soilcue/splash.html')
+      bootFile = resolve(config.root, 'src/soilcue/boot.html')
     },
     // What the Soilcue pages need next is asked for at once, under the names this build gave it.
     generateBundle(_, bundle) {
@@ -47,26 +75,20 @@ function soilcueHtml() {
       const app = chunk('/src/soilcue/SoilcueApp.tsx')
       // the portfolio is lazy only to spare the Soilcue pages: its own HTML asks for it at once
       const portfolio = chunk('/src/PortfolioApp.tsx')
+      // no font preloads: measured, they delay the first paint on a slow phone
+      homePreload = [...modules(portfolio), ...[...portfolio.viteMetadata.importedCss].map(name => `<link rel="stylesheet" crossorigin href="/${name}">`)]
       const url = name => {
         const file = files.find(f => f.type === 'asset' && f.names.includes(name))
         if (!file) throw new Error(`soilcue-html: ${name} is not in the bundle`)
         return `/${file.fileName}`
       }
-      // no font preloads: measured, they delay the first paint on a slow phone
-      homePreload = [
-        ...modules(portfolio),
-        ...[...portfolio.viteMetadata.importedCss].map(name => `<link rel="stylesheet" crossorigin href="/${name}">`),
-      ]
       // dist/index.html also answers /projects, which has no hero image: ask for it on the home only
       heroPreload = `<script>if (location.pathname === '/') {
       var hero = document.createElement('link'); hero.rel = 'preload'; hero.as = 'image'; hero.fetchPriority = 'high'; hero.href = '${url('heroCodeBackground.avif')}'; document.head.appendChild(hero);
     }</script>`
-      const shared = [
-        `<link rel="preload" as="font" type="font/woff2" crossorigin href="${url('Gabarito.woff2')}">`,
-        ...modules(app),
-        ...[...app.viteMetadata.importedCss].map(name => `<link rel="preload" as="style" crossorigin href="/${name}">`),
-      ]
-      // the landing's store badges, in the language LangContext will pick
+      // the stylesheets hold back the first paint of the prerendered page (withStyles inlines them); the scripts do not
+      const css = [...app.viteMetadata.importedCss].map(name => `<link rel="stylesheet" crossorigin href="/${name}">`)
+      // the landing's store badges, in the language LangContext will pick (the images themselves are lazy)
       const badges = Object.fromEntries(['en', 'it'].map(l => [l, [url(`app-store-${l}.svg`), url(`google-play-${l}.png`)]]))
       const pick = `<script>(function () {
       var lang; try { lang = localStorage.getItem('lang') } catch (e) {}
@@ -75,13 +97,21 @@ function soilcueHtml() {
         var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = href; document.head.appendChild(link);
       });
     })()</script>`
-      preload = { soilcue: [...shared, pick], 'soilcue/privacy': shared, 'soilcue/accessibility': shared }
+      const shared = [
+        ...css,
+        `<link rel="preload" as="font" type="font/woff2" crossorigin href="${url('Gabarito.woff2')}">`,
+        ...modules(app),
+      ]
+      // ahead of the stylesheets: a script after them would wait for them
+      preload = { soilcue: [pick, ...shared], 'soilcue/privacy': shared, 'soilcue/accessibility': shared }
     },
+    // dev renders in the browser, without the prerender
     transformIndexHtml(html, { server, originalUrl }) {
-      if (server && /^\/soilcue(\/(privacy|accessibility))?\/?([?#]|$)/.test(originalUrl ?? '')) return withSplash(html)
+      if (server && /^\/soilcue(\/(privacy|accessibility))?\/?([?#]|$)/.test(originalUrl ?? '')) return withIcon(html)
     },
-    closeBundle() {
+    async closeBundle() {
       if (!building) return
+      const render = await prerenderer()
       const home = readFileSync(join(outDir, 'index.html'), 'utf8')
       const base = home
         .replace(/<title>[\s\S]*?<\/title>/, '')
@@ -107,7 +137,10 @@ function soilcueHtml() {
             .map(([key, value]) => `<meta name="twitter:${key}" content="${value}" />`),
         ]
         mkdirSync(join(outDir, path), { recursive: true })
-        writeFileSync(join(outDir, path, 'index.html'), withSplash(base.replace('</head>', () => `  ${[...tags, ...preload[path]].join('\n    ')}\n  </head>`)))
+        // the app's stylesheet before the entry's, the order the browser had them in when the app added its own
+        const html = base.replace('<link rel="stylesheet"', () => `${preload[path].join('\n    ')}\n    <link rel="stylesheet"`)
+          .replace('</head>', () => `  ${tags.join('\n    ')}\n  </head>`)
+        writeFileSync(join(outDir, path, 'index.html'), withStyles(withPage(html, path, render)))
       }
       // after the Soilcue pages are made from it, so that they don't get these
       // the hero script goes before the stylesheet, which would otherwise delay it

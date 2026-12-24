@@ -1,0 +1,68 @@
+<!-- Inlined by soilcueHtml (vite.config.js): the first part goes in the head, the rest right after #root. -->
+<style>
+  #sc-alert p { margin: 0; padding: 1rem 1.25rem; background: #20271A; color: #F4F1E8; font: 500 1rem/1.5 system-ui, sans-serif; text-align: center; }
+  #sc-alert a { display: inline-block; padding: 0.25rem; color: inherit; font-weight: 700; text-decoration: underline; }
+</style>
+<!-- Without the app: every answer open, no language button that does nothing. Also used when the script fails. -->
+<noscript><style>.sc .sc-lang { display: none; } .sc .sc-answer { grid-template-rows: 1fr; visibility: visible; opacity: 1; } .sc .sc-question button svg { display: none; }</style></noscript>
+<!-- after-root -->
+<!-- empty until a failure fills it, so that it is announced -->
+<div id="sc-alert" role="alert"></div>
+<template id="sc-failure">
+  <p lang="en">Part of this page didn’t load. <a href="">Reload it</a> or write to <a href="mailto:info@lucadelcorona.com">info@lucadelcorona.com</a>.</p>
+  <p lang="it">Una parte della pagina non si è caricata. <a href="">Ricaricala</a> o scrivi a <a href="mailto:info@lucadelcorona.com">info@lucadelcorona.com</a>.</p>
+</template>
+<script>
+  // Runs before the first paint. The page is already there in English; React hydrates it later (main.tsx).
+  (function () {
+    var page = document.documentElement, root = document.getElementById('root'), italian = document.getElementById('sc-it');
+    // one language, picked as LangContext does
+    var lang; try { lang = localStorage.getItem('lang'); } catch (e) {}
+    if (lang !== 'en' && lang !== 'it') lang = navigator.language.indexOf('it') === 0 ? 'it' : 'en';
+    if (lang === 'it') root.replaceChildren(italian.content);
+    italian.remove();
+    page.lang = lang;
+
+    // what happens before React is there: kept for useReveal and SoilcueApp
+    var first = window.scFirst = { moved: false }, clicks = new Map(), live = false, failed = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+      addEventListener(type, function () { first.moved = true; }, { capture: true, passive: true, once: true });
+    });
+    // a press on a button is done again once it works: one per button, however many taps
+    function keep(e) {
+      var button = e.target.closest && e.target.closest('#root button');
+      if (button && !clicks.has(button)) clicks.set(button, button.getAttribute('aria-expanded'));
+    }
+    addEventListener('click', keep, true);
+
+    // in place before the page is seen: where it was (reload, back, forward; SoilcueApp keeps it in the
+    // entry), or else at the anchor, which the browser itself would reach only after the main script
+    var anchor = location.hash && document.getElementById(location.hash.slice(1));
+    if (history.state && history.state.scY !== undefined) scrollTo({ top: history.state.scY, behavior: 'instant' });
+    else if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+
+    function fail() {
+      if (live || failed) return;
+      failed = true;
+      removeEventListener('click', keep, true);
+      document.head.insertAdjacentHTML('beforeend', document.querySelector('head noscript').textContent);
+      // a moment later, so the alert region is already known when its text arrives
+      setTimeout(function () {
+        var text = document.getElementById('sc-failure').content.querySelector('p[lang="' + lang + '"]');
+        document.getElementById('sc-alert').appendChild(text.cloneNode(true));
+      }, 100);
+    }
+    window.scFail = fail; // the main script's onerror (vite.config.js)
+    if (window.scFailed) fail();
+    addEventListener('vite:preloadError', fail); // the page's own chunk did not arrive
+
+    window.scLive = function () {
+      live = true;
+      removeEventListener('click', keep, true);
+      clicks.forEach(function (expanded, button) {
+        setTimeout(function () { if (button.isConnected && button.getAttribute('aria-expanded') === expanded) button.click(); });
+      });
+      clicks.clear();
+    };
+  })();
+</script>

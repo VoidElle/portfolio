@@ -20,7 +20,7 @@ No test suite exists. Build validation is `tsc && vite build`.
 
 ```
 src/
-  main.tsx          # Entry point: loads the portfolio chunk before the first render (not on /soilcue), mounts <App />
+  main.tsx          # Entry point: hydrates a prerendered Soilcue page, else loads the portfolio chunk (not on /soilcue) and renders <App />
   App.tsx           # LangProvider + BrowserRouter: PortfolioApp or SoilcueApp
   PortfolioApp.tsx  # The portfolio's routes and translations, a chunk the Soilcue pages never load
   pages/            # Routed pages, default exports
@@ -185,8 +185,18 @@ Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `e
 The WCAG 2.2 AA badge and `/soilcue/accessibility` are a claim: if a check finds a violation, remove both until fixed.
 Update the date in the statement (`content.ts`) after every major change.
 The landing's plants and soil bands are SVG files in `src/soilcue/plants/`, written by `node scripts/soilcue-plants.mjs <folder of Penpot exports>`: don't edit them by hand. After new soil files, update the band table in `Art.tsx`.
-`splash.html` is the loader of both Soilcue pages, inlined by the plugin below (build and dev); `SoilcueApp` dismisses it.
-The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio are plain `<a>` (full load). It also adds the portfolio's preloads to `dist/index.html`, and only there: chunk, CSS and, on `/` alone, the hero image (inline script). Space Grotesk and Parkinsans are self-hosted (`src/styles/fonts.css`, imported by `RootLayout`). Whatever `main.tsx` or `tailwind.css` import reaches the Soilcue pages too: keep portfolio-only code under `PortfolioApp.tsx`.
+The three Soilcue pages are prerendered at build time in both languages (`prerender.tsx`, an SSR build run by the plugin below):
+English in `#root`, Italian in `<template id="sc-it">`. `boot.html` is inlined around them: before the first paint it swaps the
+language (same rule as `LangContext`) and puts the page at its anchor or saved place, keeps button presses made before
+hydration, and shows an alert if a script does not arrive. Rules that follow: render must not read `window`, `document`,
+storage or anything else that differs between the build and the browser (use effects); both App and prerender use
+`AppRoutes`, so change the tree there; anything already painted must not be hidden again by an effect (see `useReveal.ts`);
+without JavaScript the page is read in English (the `<noscript>` style in `boot.html`). The dev server does not prerender:
+check hydration on a build (`NODE_ENV=development npx vite build --mode development` shows the warnings in full).
+Their stylesheets are inlined, each followed by a `disabled` link that stops Vite's loader from fetching it again: keep the pair.
+The `email_off` comments stop Cloudflare from rewriting the email addresses, which would break hydration: keep them around the page.
+The `Gabarito fallback` faces in `soilcue.css` are Arial with Gabarito's metrics; redo them if the font changes.
+The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags, with the prerendered page; links from Soilcue to the portfolio are plain `<a>` (full load). It also adds the portfolio's preloads to `dist/index.html`, and only there: chunk, CSS and, on `/` alone, the hero image (inline script). Space Grotesk and Parkinsans are self-hosted (`src/styles/fonts.css`, imported by `RootLayout`). Whatever `main.tsx` or `tailwind.css` import reaches the Soilcue pages too: keep portfolio-only code under `PortfolioApp.tsx`.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
 `"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.
 **TODO at release:** in `src/soilcue/stores.ts` set the real store links (App Store ID is a placeholder, Play ID is the draft one), then `RELEASED = true` (until then the badges are not links).

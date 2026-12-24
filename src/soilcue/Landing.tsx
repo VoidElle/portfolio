@@ -17,6 +17,7 @@ const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 const ACCESSIBLE = 'accessible';
 
+// lazy: the English badges of the prerendered page must not load for an Italian reader (boot.html swaps them out first)
 function Stores({ t, lang }: { t: Copy['hero']; lang: Lang }) {
     // not released: same official images, but nothing to press or to reach with Tab
     const Badge = RELEASED ? 'a' : 'span';
@@ -24,8 +25,8 @@ function Stores({ t, lang }: { t: Copy['hero']; lang: Lang }) {
     return (
         <>
             <div className="sc-stores">
-                <Badge className="sc-store-apple" href={RELEASED ? APP_STORE_URL : undefined}><img src={BADGES[lang].apple} alt={RELEASED ? t.appStore : `App Store, ${soon}`} /></Badge>
-                <Badge className="sc-store-play" href={RELEASED ? PLAY_URL : undefined}><img src={BADGES[lang].play} alt={RELEASED ? t.play : `Google Play, ${soon}`} width="646" height="250" /></Badge>
+                <Badge className="sc-store-apple" href={RELEASED ? APP_STORE_URL : undefined}><img loading="lazy" src={BADGES[lang].apple} alt={RELEASED ? t.appStore : `App Store, ${soon}`} width="120" height="40" /></Badge>
+                <Badge className="sc-store-play" href={RELEASED ? PLAY_URL : undefined}><img loading="lazy" src={BADGES[lang].play} alt={RELEASED ? t.play : `Google Play, ${soon}`} width="646" height="250" /></Badge>
             </div>
             {!RELEASED && <p className="sc-soon">{t.soon}</p>}
         </>

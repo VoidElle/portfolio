@@ -10,8 +10,12 @@ import AppIcon from './icons/app_icon.svg?react';
 import './soilcue.css';
 
 declare global {
-    // set by the loader in the static HTML (splash.html) until it has left
-    interface Window { scSplashReady?: ((onLive?: () => void) => void) | null }
+    // set by the script after #root in a prerendered page (boot.html)
+    interface Window {
+        /** The first load, until its place is settled. */
+        scFirst?: { moved: boolean; key?: string };
+        scLive?: () => void;
+    }
 }
 
 /** Font and hero images, or 1.5 s, whichever comes first. */
@@ -66,6 +70,9 @@ export default function SoilcueApp() {
         return () => restore.forEach(undo => undo());
     }, [t, pathname]);
 
+    // hydrated: the buttons answer, and do what was pressed while they did not
+    useEffect(() => window.scLive?.(), []);
+
     useEffect(() => {
         const previous = history.scrollRestoration;
         history.scrollRestoration = 'manual';
@@ -77,21 +84,26 @@ export default function SoilcueApp() {
     useEffect(() => {
         const saved: number | undefined = type === 'POP' ? history.state?.scY : undefined;
         const target = hash ? document.getElementById(hash.slice(1)) : null;
+        // A prerendered page is already in place when this runs (at the top, at its anchor, or restored
+        // by boot.html), and may have been scrolled since: then it is left alone.
+        const first = window.scFirst;
+        if (first) first.key ??= key;
+        const initial = first?.key === key ? first : undefined;
+        if (first && !initial) window.scFirst = undefined;
         const place = () => {
+            if (initial?.moved) return;
             if (saved !== undefined) window.scrollTo({ top: saved, behavior: 'instant' });
-            else if (target) target.scrollIntoView({ behavior: window.scSplashReady ? 'instant' : 'auto' });
-            else window.scrollTo({ top: 0, behavior: 'instant' });
+            else if (target) target.scrollIntoView({ behavior: initial ? 'instant' : 'auto' });
+            else if (!initial) window.scrollTo({ top: 0, behavior: 'instant' });
         };
         place();
-        // first load: place again once the font has set the heights, then let the loader go
-        if (window.scSplashReady) {
+        // first load: place again once the font has set the heights
+        let left = false;
+        if (initial) {
             assetsReady().then(() => {
-                if (!window.scSplashReady) return;
+                if (left) return;
                 place();
-                // the page was inert under the loader: focus the opened question only once it is live
-                window.scSplashReady(() => {
-                    if (hash === '#accessible') target?.querySelector('button')?.focus({ preventScroll: true });
-                });
+                window.scFirst = undefined;
             });
         }
 
@@ -109,6 +121,7 @@ export default function SoilcueApp() {
         window.addEventListener('pagehide', save);
         document.addEventListener('click', save, true); // before a link leaves this entry
         return () => {
+            left = true;
             clearTimeout(timer);
             window.removeEventListener('scroll', later);
             window.removeEventListener('pagehide', save);

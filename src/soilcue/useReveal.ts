@@ -52,18 +52,25 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
         });
 
         const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-        const from = (target ? target.getBoundingClientRect().top + scrollY : 0) + innerHeight;
+        // A prerendered page is painted, and may be scrolled, before this runs: nothing in view gets hidden.
+        const painted = !!window.scFirst;
+        const anchor = target ? target.getBoundingClientRect().top + scrollY : 0;
+        const from = (painted ? Math.max(anchor, scrollY) : anchor) + innerHeight;
         const marked = [...node.querySelectorAll<HTMLElement>('[data-anim]')]
             .filter(el => {
                 const { top, height } = el.getBoundingClientRect();
                 // a drawing of which only a sliver shows waits too: its animation would be over unseen
-                return top + scrollY + (el.dataset.anim === 'enter' ? height * 0.1 : 0) >= from;
+                return top + scrollY + (el.dataset.anim === 'enter' && !painted ? height * 0.1 : 0) >= from;
             });
         for (const el of marked) {
             const kinds = el.dataset.anim!.split(' ');
             if (kinds.includes('reveal')) el.dataset.reveal = 'wait';
             if (kinds.includes('enter')) el.dataset.enter = 'wait';
             observer.observe(el);
+            // load animations of a painted page have been running unseen: back to their first frame
+            if (painted) el.getAnimations({ subtree: true }).forEach(animation => {
+                if (animation.timeline === document.timeline) animation.currentTime = 0;
+            });
         }
 
         // keyboard reaches it first: show it at once

@@ -3,23 +3,26 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { LangProvider } from "./context/LangContext";
 
-const SoilcueApp = lazy(() => import("./soilcue/SoilcueApp"));
+const LazySoilcueApp = lazy(() => import("./soilcue/SoilcueApp"));
 
-function AppInner({ PortfolioApp }: { PortfolioApp: ComponentType }) {
+type Pages = { PortfolioApp: ComponentType; SoilcueApp?: ComponentType };
+
+/** Shared with the build-time render (soilcue/prerender.tsx): hydration needs the same tree. */
+export function AppRoutes({ PortfolioApp, SoilcueApp = LazySoilcueApp }: Pages) {
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="*" element={<Suspense><PortfolioApp /></Suspense>} />
-                <Route path="soilcue/*" element={<Suspense><SoilcueApp /></Suspense>} />
-            </Routes>
-        </BrowserRouter>
+        <Routes>
+            <Route path="*" element={<Suspense><PortfolioApp /></Suspense>} />
+            <Route path="soilcue/*" element={<Suspense><SoilcueApp /></Suspense>} />
+        </Routes>
     );
 }
 
-function App({ PortfolioApp }: { PortfolioApp: ComponentType }) {
+function App(pages: Pages) {
     return (
         <LangProvider>
-            <AppInner PortfolioApp={PortfolioApp} />
+            <BrowserRouter>
+                <AppRoutes {...pages} />
+            </BrowserRouter>
         </LangProvider>
     );
 }
