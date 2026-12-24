@@ -437,8 +437,10 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 
     .sc-free { padding-top: 7.5rem; }
     .sc-free-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); max-width: 80rem; padding-inline: 100px 40px; }
-    .sc-free-text p { max-width: calc(350 * var(--u)); }
+    .sc-free-text p { max-width: calc(290 * var(--u)); }
     .sc-free-art { margin: 9rem 0 -0.75rem; }
+    /* here the pothos stands under the text: leave it a line more */
+    @media (max-width: 75em) { .sc-free-art { margin-top: 11.5rem; } }
     .sc-free-card { width: 26.25rem; max-width: calc(100% - 144px); min-height: 14.375rem; margin: 0 136px 0 auto; }
     .sc-free-pothos { right: calc(144px + min(26.25rem, 100% - 144px)); bottom: -1.75rem; width: calc(205 * var(--u)); }
     .sc-landing .sc-free-snake { display: block; position: absolute; right: 0; bottom: -0.875rem; width: calc(116 * var(--u)); }
