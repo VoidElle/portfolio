@@ -18,7 +18,8 @@ declare global {
 const assetsReady = () => Promise.race([
     Promise.allSettled([
         document.fonts.load('500 1em Gabarito'),
-        ...[...document.querySelectorAll<HTMLImageElement>('.sc-hero img')].map(img => img.decode()),
+        // lazy ones may be hidden at this width and never load
+        ...[...document.querySelectorAll<HTMLImageElement>('.sc-hero img:not([loading="lazy"])')].map(img => img.decode()),
     ]),
     new Promise(resolve => setTimeout(resolve, 1500)),
 ]);
@@ -31,17 +32,20 @@ export default function SoilcueApp() {
     const t = COPY[lang];
     const mail = `mailto:${SITE.email}`;
 
+    // the landing opens on the green hero: browser bar and overscroll follow it
+    const home = !/^\/soilcue\/(privacy|accessibility)\/?$/.test(pathname);
     useLayoutEffect(() => {
         const root = document.documentElement;
         const meta = document.querySelector('meta[name="theme-color"]');
         const previous = meta?.getAttribute('content');
         root.classList.add('sc-page');
-        meta?.setAttribute('content', getComputedStyle(root).getPropertyValue('--sc-paper').trim());
+        root.classList.toggle('sc-home', home);
+        meta?.setAttribute('content', getComputedStyle(root).getPropertyValue(home ? '--sc-fern' : '--sc-paper').trim());
         return () => {
-            root.classList.remove('sc-page');
+            root.classList.remove('sc-page', 'sc-home');
             if (previous) meta?.setAttribute('content', previous);
         };
-    }, []);
+    }, [home]);
 
     // description and share tags follow the language; the titles are set by each page
     useEffect(() => {

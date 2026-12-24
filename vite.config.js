@@ -81,7 +81,8 @@ function soilcueHtml() {
           `<title>${title}</title>`,
           `<meta name="description" content="${description}" />`,
           `<link rel="canonical" href="${url}" />`,
-          '<meta name="theme-color" content="#F3F0E6" />',
+          // the landing starts on its green hero, the text pages on paper
+          `<meta name="theme-color" content="${path === 'soilcue' ? '#1F6F43' : '#F3F0E6'}" />`,
           ...Object.entries({ type: 'website', url, site_name: 'Soilcue', locale: 'en_US', title, description, image, 'image:width': 1200, 'image:height': 630, 'image:alt': IMAGE_ALT })
             .map(([key, value]) => `<meta property="og:${key}" content="${value}" />`),
           ...Object.entries({ card: 'summary_large_image', title, description, image, 'image:alt': IMAGE_ALT })

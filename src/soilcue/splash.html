@@ -1,6 +1,12 @@
 <style>
   /* Paper until the app has drawn, so nothing dark or white shows between the loader and the page */
   :root:has(#root:empty) body { background: #F3F0E6; }
+  /* the landing opens green, so its loader is green too (class set by the script below) */
+  .sc-home-load:has(#root:empty) body { background: #1F6F43; }
+  .sc-home-load #sc-splash { background: #1F6F43; color: #F4F1E8; }
+  .sc-home-load #sc-splash div a { color: #F4F1E8; }
+  .sc-home-load #sc-splash path[fill="#1F6F43"] { fill: #F4F1E8; }
+  .sc-home-load #sc-splash path { stroke: #F4F1E8; }
   #sc-splash { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: #F3F0E6; color: #20271A; font: 500 1.125rem/1.5 system-ui, sans-serif; text-align: center; }
   /* the logo only if the wait passes 150 ms; it breathes only past 1 s */
   #sc-splash svg { opacity: 0; animation: sc-logo-in 0.2s ease-out 0.15s forwards, sc-breathe 1.2s ease-in-out 1s infinite alternate; }
@@ -53,6 +59,7 @@
       }, 100);
     }
     window.scFail = fail; // the main script's onerror (vite.config.js)
+    if (!/^\/soilcue\/(privacy|accessibility)/.test(location.pathname)) root.classList.add('sc-home-load');
     // one language, picked as LangContext does; without JavaScript both stay
     var lang; try { lang = localStorage.getItem('lang'); } catch (e) {}
     if (lang !== 'en' && lang !== 'it') lang = navigator.language.indexOf('it') === 0 ? 'it' : 'en';

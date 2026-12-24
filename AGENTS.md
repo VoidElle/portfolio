@@ -183,6 +183,7 @@ Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `e
 `soilcue-app/docs/privacy/privacy-{en,it}.md`: change both together.
 The WCAG 2.2 AA badge and `/soilcue/accessibility` are a claim: if a check finds a violation, remove both until fixed.
 Update the date in the statement (`content.ts`) after every major change.
+The landing's plants and soil bands are SVG files in `src/soilcue/plants/`, written by `node scripts/soilcue-plants.mjs <folder of Penpot exports>`: don't edit them by hand. After new soil files, update the band table in `Art.tsx`.
 `splash.html` is the loader of both Soilcue pages, inlined by the plugin below (build and dev); `SoilcueApp` dismisses it.
 The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
