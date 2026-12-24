@@ -393,10 +393,10 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc-thirsty { margin: -14em 0 0 -1em; font-size: 1rem; }
     .sc-landing .sc-hero-drop, .sc-landing .sc-hero-leaf { display: none; }
     .sc-hero-shelf { position: static; grid-column: 1; grid-row: 2; display: block; max-width: none; margin: 0; align-self: end; }
-    .sc-hero-monstera { width: calc(401 * var(--u)); margin: -2.5rem 0 -0.25rem calc(296 * var(--u)); }
+    .sc-hero-monstera { width: calc(401 * var(--u)); margin: 0.5rem 0 -0.25rem calc(12 * var(--u)); }
     .sc-hero-pothos, .sc-hero-jade, .sc-hero-lithops, .sc-hero-snake { position: absolute; z-index: 2; margin: 0; }
-    .sc-hero-pothos { left: calc(10 * var(--u)); bottom: -3.25rem; width: calc(188 * var(--u)); }
-    .sc-hero-jade { left: calc(206 * var(--u)); bottom: -0.5rem; width: calc(163 * var(--u)); }
+    .sc-hero-pothos { left: calc(628 * var(--u)); bottom: -3.25rem; width: calc(188 * var(--u)); }
+    .sc-hero-jade { left: calc(462 * var(--u)); bottom: -0.5rem; width: calc(163 * var(--u)); }
     .sc-hero-lithops { left: calc(826 * var(--u)); bottom: 0; width: calc(109 * var(--u)); }
     .sc-hero-snake { right: calc(18 * var(--u)); bottom: -1rem; width: calc(137 * var(--u)); }
 
@@ -492,11 +492,11 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc-landing .sc-end-blue { display: block; }
     .sc-closing-shelf > * { flex: none; }
     .sc-end-pothos { width: calc(214 * var(--u)); margin: 0 calc(11 * var(--u)) -1rem 0; }
-    .sc-end-jade { width: calc(170 * var(--u)); margin: 0 calc(9 * var(--u)) 1.25rem 0; }
-    .sc-end-monstera { width: calc(323 * var(--u)); margin: 0 calc(11 * var(--u)) -0.5rem 0; }
+    .sc-end-jade { width: calc(170 * var(--u)); margin-bottom: 1.25rem; }
+    .sc-end-monstera { width: calc(323 * var(--u)); margin: 0 calc(11 * var(--u)) 0.25rem 0; }
     .sc-end-lithops { width: calc(139 * var(--u)); margin: 0 calc(11 * var(--u)) 0.75rem 0; }
     .sc-end-snake { width: calc(162 * var(--u)); margin: 0 calc(11 * var(--u)) 1rem 0; }
-    .sc-end-blue { width: calc(197 * var(--u)); margin-bottom: -0.5rem; }
+    .sc-end-blue { width: calc(197 * var(--u)); margin: 0 calc(11 * var(--u)) -0.5rem 0; }
 
     .sc .sc-privacy h2 { font-size: 1.75rem; letter-spacing: 0; line-height: 1.15; }
     .sc .sc-privacy h1 { font-size: 3.75rem; line-height: 1; letter-spacing: -0.125rem; }

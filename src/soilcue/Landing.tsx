@@ -77,9 +77,9 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     </div>
                     {/* on phones the shelf starts below the screen: its plants then wait to be seen, instead of growing at load */}
                     <div data-anim="enter" className="sc-hero-shelf sc-stagger">
-                        <Pic name="pothos-pink" className="sc-deco sc-grow sc-hero-pothos" />
                         <Pic name="monstera-plant" className="sc-deco sc-grow sc-hero-monstera" eager />
                         <Pic name="jade" className="sc-deco sc-grow sc-hero-jade" eager />
+                        <Pic name="pothos-pink" className="sc-deco sc-grow sc-hero-pothos" />
                         <Pic name="lithops-awake" className="sc-deco sc-grow sc-hero-lithops" />
                         <Pic name="snake-plant" className="sc-deco sc-grow sc-hero-snake" eager />
                     </div>
@@ -210,12 +210,12 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     <LeafSticker className="sc-deco sc-float sc-closing-leaf" aria-hidden="true" />
                     <Pic name="step-sprout" className="sc-deco sc-float sc-closing-sprout" />
                     <div data-anim="enter" className="sc-closing-shelf sc-stagger">
-                        <Pic name="pothos-pink" className="sc-deco sc-grow sc-end-pothos" />
-                        <Pic name="jade" className="sc-deco sc-grow sc-end-jade" />
-                        <Pic name="monstera-plant" className="sc-deco sc-grow sc-end-monstera" />
-                        <Pic name="lithops-awake" className="sc-deco sc-grow sc-end-lithops" />
-                        <Pic name="snake-plant" className="sc-deco sc-grow sc-end-snake" />
                         <Pic name="pothos-blue" className="sc-deco sc-grow sc-end-blue" />
+                        <Pic name="snake-plant" className="sc-deco sc-grow sc-end-snake" />
+                        <Pic name="lithops-awake" className="sc-deco sc-grow sc-end-lithops" />
+                        <Pic name="pothos-pink" className="sc-deco sc-grow sc-end-pothos" />
+                        <Pic name="monstera-plant" className="sc-deco sc-grow sc-end-monstera" />
+                        <Pic name="jade" className="sc-deco sc-grow sc-end-jade" />
                     </div>
                 </div>
             </section>

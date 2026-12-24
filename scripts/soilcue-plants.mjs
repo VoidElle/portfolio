@@ -22,29 +22,9 @@ const shrink = (svg, file) => {
   .replace(/ d="[^"]*"/g, d => d.replace(/-?\d+\.\d{2,}/g, n => String(Math.round(n * 10) / 10)))
 }
 
-/** The `<g id="name">…</g>` element, nested groups included. */
-function group(svg, name) {
-  const start = svg.indexOf(`<g id="${name}"`)
-  if (start < 0) throw new Error(`no group ${name}`)
-  const tag = /<g[\s>]|<\/g>/g
-  tag.lastIndex = start
-  for (let depth = 0, m; (m = tag.exec(svg));) {
-    depth += m[0] === '</g>' ? -1 : 1
-    if (!depth) return svg.slice(start, tag.lastIndex)
-  }
-  throw new Error(`group ${name} never closes`)
-}
-
 for (const file of readdirSync(from).filter(f => f.endsWith('.svg'))) {
   let svg = readFileSync(join(from, file), 'utf8')
-  if (file === 'monstera-up.svg') continue // the same plant as monstera-droop without its leaf
   // the soil stretches to any width at a fixed height
   if (file.startsWith('soil-')) svg = svg.replace('<svg ', '<svg preserveAspectRatio="none" ')
-  if (file !== 'monstera-droop.svg') {
-    writeFileSync(join(to, file), shrink(svg, file))
-    continue
-  }
-  // the site shows the plant without its folded leaf
-  const leaf = ['stem-outline', 'leaf-outline', 'stem', 'leaf'].map(name => group(svg, name))
-  writeFileSync(join(to, 'monstera-plant.svg'), shrink(leaf.reduce((all, part) => all.replace(part, ''), svg), file))
+  writeFileSync(join(to, file), shrink(svg, file))
 }
