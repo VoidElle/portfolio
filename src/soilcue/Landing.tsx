@@ -46,7 +46,10 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
     useEffect(() => {
         if (hash !== `#${ACCESSIBLE}`) return;
         setOpen(current => ({ ...current, [last]: true }));
-        document.querySelector<HTMLButtonElement>(`#${ACCESSIBLE} button`)?.focus({ preventScroll: true });
+        const focus = () => document.querySelector<HTMLButtonElement>(`#${ACCESSIBLE} button`)?.focus({ preventScroll: true });
+        // under the splash the page is inert and cannot take the focus yet
+        if (window.scOpened) window.scOpened.then(focus);
+        else focus();
     }, [key, hash, last]);
 
     const { why, watering } = t;

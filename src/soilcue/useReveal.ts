@@ -52,8 +52,10 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
         });
 
         const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-        // A prerendered page is painted, and may be scrolled, before this runs: nothing in view gets hidden.
-        const painted = !!window.scFirst;
+        // A prerendered page may be out from under its splash, and scrolled, before this runs: then nothing
+        // in view gets hidden.
+        const splash = document.getElementById('sc-splash');
+        const painted = !!window.scFirst && (!splash || splash.classList.contains('out'));
         const anchor = target ? target.getBoundingClientRect().top + scrollY : 0;
         const from = (painted ? Math.max(anchor, scrollY) : anchor) + innerHeight;
         const marked = [...node.querySelectorAll<HTMLElement>('[data-anim]')]

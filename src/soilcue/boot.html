@@ -1,10 +1,35 @@
-<!-- Inlined by soilcueHtml (vite.config.js): the first part goes in the head, the rest right after #root. -->
+<!-- Inlined by soilcueHtml (vite.config.js): in the head, before #root and after it, as the markers say. -->
 <style>
   #sc-alert p { margin: 0; padding: 1rem 1.25rem; background: #20271A; color: #F4F1E8; font: 500 1rem/1.5 system-ui, sans-serif; text-align: center; }
   #sc-alert a { display: inline-block; padding: 0.25rem; color: inherit; font-weight: 700; text-decoration: underline; }
 </style>
 <!-- Without the app: every answer open, no language button that does nothing. Also used when the script fails. -->
 <noscript><style>.sc .sc-lang { display: none; } .sc .sc-answer { grid-template-rows: 1fr; visibility: visible; opacity: 1; } .sc .sc-question button svg { display: none; }</style></noscript>
+<style>
+  /* the landing opens green, so its splash is green too */
+  .sc-home #sc-splash { background: #1F6F43; color: #F4F1E8; }
+  .sc-home #sc-splash path[fill="#1F6F43"] { fill: #F4F1E8; }
+  .sc-home #sc-splash path { stroke: #F4F1E8; }
+  #sc-splash { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: #F3F0E6; color: #20271A; font: 500 1.125rem/1.5 system-ui, sans-serif; text-align: center; }
+  /* the logo only if the wait passes 150 ms; it breathes only past 1 s */
+  #sc-splash svg { opacity: 0; animation: sc-logo-in 0.2s ease-out 0.15s forwards, sc-breathe 1.2s ease-in-out 1s infinite alternate; }
+  #sc-splash.out { animation: sc-splash-out 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) forwards; }
+  #sc-splash.out svg { animation: sc-logo-out 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) forwards; }
+  @keyframes sc-logo-in { to { opacity: 1; } }
+  @keyframes sc-breathe { to { scale: 1.04; } }
+  @keyframes sc-splash-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes sc-logo-out { from { opacity: 1; } to { opacity: 0; scale: 0.8; } }
+  @media (prefers-reduced-motion: reduce) { #sc-splash svg { animation: sc-logo-in 1ms linear 0.15s forwards; } }
+  @media print { #sc-splash { display: none; } }
+</style>
+<!-- before-root -->
+<!-- covers the page until its font and first pictures are there; before #root, so that the page is never seen bare -->
+<div id="sc-splash">
+  <svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" aria-hidden="true" viewBox="0 0 1152 1152"><path d="M514,486.1C548.1,510.9,569.8,554.3,585.3,600.8C523.3,613.2,476.8,613.2,436.5,591.5C399.3,572.9,365.2,532.6,343.5,461.3C430.3,445.8,479.9,461.3,514,486.1Z" fill="#1F6F43" stroke="#1F6F43" stroke-width="49.6" stroke-linejoin="round"/><path d="M656.6,380.7C633.04,417.59,620.95,460.99,622.5,504.7C681.4,501.6,724.8,486.1,755.8,461.3C786.8,430.3,805.4,390,808.5,318.7C724.8,321.8,684.5,349.7,656.6,380.7Z" fill="#1F6F43" stroke="#1F6F43" stroke-width="49.6" stroke-linejoin="round"/><path d="M541.9,814.7C684.5,731,557.4,622.5,622.5,504.7" fill="none" stroke="#1F6F43" stroke-width="80.6" stroke-linecap="round"/></svg>
+</div>
+<noscript><style>#sc-splash { display: none; }</style></noscript>
+<!-- `sc-splashing` holds the page entrance until the splash has left -->
+<script>window.scStart = performance.now(); document.documentElement.classList.add('sc-splashing');</script>
 <!-- after-root -->
 <!-- empty until a failure fills it, so that it is announced -->
 <div id="sc-alert" role="alert"></div>
@@ -14,6 +39,7 @@
 </template>
 <script>
   // Runs before the first paint. The page is already there in English; React hydrates it later (main.tsx).
+  // The splash does not wait for React.
   (function () {
     var page = document.documentElement, root = document.getElementById('root'), italian = document.getElementById('sc-it');
     // one language, picked as LangContext does
@@ -23,10 +49,15 @@
     italian.remove();
     page.lang = lang;
 
+    var splash = document.getElementById('sc-splash');
+    // the page under the splash cannot be reached; every way out gives it back
+    root.inert = true;
+    function covered() { return splash.isConnected && !splash.classList.contains('out'); }
+
     // what happens before React is there: kept for useReveal and SoilcueApp
     var first = window.scFirst = { moved: false }, clicks = new Map(), live = false, failed = false;
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
-      addEventListener(type, function () { first.moved = true; }, { capture: true, passive: true, once: true });
+      addEventListener(type, function () { if (!covered()) first.moved = true; }, { capture: true, passive: true });
     });
     // a press on a button is done again once it works: one per button, however many taps
     function keep(e) {
@@ -36,10 +67,43 @@
     addEventListener('click', keep, true);
 
     // in place before the page is seen: where it was (reload, back, forward; SoilcueApp keeps it in the
-    // entry), or else at the anchor, which the browser itself would reach only after the main script
-    var anchor = location.hash && document.getElementById(location.hash.slice(1));
-    if (history.state && history.state.scY !== undefined) scrollTo({ top: history.state.scY, behavior: 'instant' });
-    else if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    // entry), or else at the anchor, or else at the top
+    var saved = history.state ? history.state.scY : undefined;
+    function place() {
+      var anchor = location.hash && document.getElementById(location.hash.slice(1));
+      if (saved !== undefined) scrollTo({ top: saved, behavior: 'instant' });
+      else if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+      else scrollTo({ top: 0, behavior: 'instant' });
+    }
+    place();
+
+    var opened;
+    window.scOpened = new Promise(function (resolve) { opened = resolve; });
+    function open() { root.inert = false; opened(); }
+    function remove() { open(); splash.remove(); page.classList.remove('sc-splashing'); }
+    function leave() {
+      place(); // the font has set the heights
+      // logo never shown: just go. Shown: it stays 400 ms at least
+      if (getComputedStyle(splash.querySelector('svg')).opacity === '0') return remove();
+      setTimeout(function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return remove();
+        open();
+        splash.classList.add('out');
+        setTimeout(remove, 300);
+      }, Math.max(0, 550 - (performance.now() - window.scStart)));
+    }
+    function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+    // the pictures of the first screen, lazy ones too
+    var pictures = [].filter.call(root.querySelectorAll('img'), function (img) {
+      var box = img.getBoundingClientRect();
+      return box.width && box.bottom > 0 && box.top < innerHeight;
+    }).map(function (img) { return img.decode(); });
+    var font = document.fonts.load('500 1em Gabarito').catch(function () {});
+    // pictures are waited for 1.5 s; the font 3 s from the start, then a readable page beats an endless splash
+    Promise.race([
+      Promise.all([font, Promise.race([Promise.allSettled(pictures), wait(1500)])]),
+      wait(3000 - (performance.now() - window.scStart)),
+    ]).then(leave);
 
     function fail() {
       if (live || failed) return;

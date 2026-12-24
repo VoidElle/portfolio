@@ -15,18 +15,10 @@ declare global {
         /** The first load, until its place is settled. */
         scFirst?: { moved: boolean; key?: string };
         scLive?: () => void;
+        /** Resolves when the splash lets the page be used. */
+        scOpened?: Promise<void>;
     }
 }
-
-/** Font and hero images, or 1.5 s, whichever comes first. */
-const assetsReady = () => Promise.race([
-    Promise.allSettled([
-        document.fonts.load('500 1em Gabarito'),
-        // lazy ones may be hidden at this width and never load
-        ...[...document.querySelectorAll<HTMLImageElement>('.sc-hero img:not([loading="lazy"])')].map(img => img.decode()),
-    ]),
-    new Promise(resolve => setTimeout(resolve, 1500)),
-]);
 
 /** Everything under /soilcue: own nav, footer and always-light colours, outside RootLayout. */
 export default function SoilcueApp() {
@@ -84,28 +76,18 @@ export default function SoilcueApp() {
     useEffect(() => {
         const saved: number | undefined = type === 'POP' ? history.state?.scY : undefined;
         const target = hash ? document.getElementById(hash.slice(1)) : null;
-        // A prerendered page is already in place when this runs (at the top, at its anchor, or restored
-        // by boot.html), and may have been scrolled since: then it is left alone.
+        // A prerendered page is put in place by boot.html, ahead of the splash leaving: once it has been
+        // scrolled by hand it is left alone.
         const first = window.scFirst;
         if (first) first.key ??= key;
         const initial = first?.key === key ? first : undefined;
-        if (first && !initial) window.scFirst = undefined;
-        const place = () => {
-            if (initial?.moved) return;
+        if (!initial?.moved) {
             if (saved !== undefined) window.scrollTo({ top: saved, behavior: 'instant' });
             else if (target) target.scrollIntoView({ behavior: initial ? 'instant' : 'auto' });
             else if (!initial) window.scrollTo({ top: 0, behavior: 'instant' });
-        };
-        place();
-        // first load: place again once the font has set the heights
-        let left = false;
-        if (initial) {
-            assetsReady().then(() => {
-                if (left) return;
-                place();
-                window.scFirst = undefined;
-            });
         }
+        // after the effects of this load, StrictMode's second run included
+        const settled = window.setTimeout(() => { window.scFirst = undefined; });
 
         // kept in the history entry itself; debounced because browsers limit replaceState
         let timer = 0;
@@ -121,7 +103,7 @@ export default function SoilcueApp() {
         window.addEventListener('pagehide', save);
         document.addEventListener('click', save, true); // before a link leaves this entry
         return () => {
-            left = true;
+            clearTimeout(settled);
             clearTimeout(timer);
             window.removeEventListener('scroll', later);
             window.removeEventListener('pagehide', save);

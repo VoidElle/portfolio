@@ -187,7 +187,10 @@ Update the date in the statement (`content.ts`) after every major change.
 The landing's plants and soil bands are SVG files in `src/soilcue/plants/`, written by `node scripts/soilcue-plants.mjs <folder of Penpot exports>`: don't edit them by hand. After new soil files, update the band table in `Art.tsx`.
 The three Soilcue pages are prerendered at build time in both languages (`prerender.tsx`, an SSR build run by the plugin below):
 English in `#root`, Italian in `<template id="sc-it">`. `boot.html` is inlined around them: before the first paint it swaps the
-language (same rule as `LangContext`) and puts the page at its anchor or saved place, keeps button presses made before
+language (same rule as `LangContext`), puts the page at its anchor or saved place, and covers it with the splash (logo)
+until Gabarito and the first screen's pictures are there, or 3 s have passed. The splash does not wait for React; under it
+the page is `inert` and `.sc-splashing` pauses the entrances (`window.scOpened` resolves when it lets go). Text must never
+be seen in a stand-in font: keep `font-display: fallback` and the high-priority preload. `boot.html` also keeps button presses made before
 hydration, and shows an alert if a script does not arrive. Rules that follow: render must not read `window`, `document`,
 storage or anything else that differs between the build and the browser (use effects); both App and prerender use
 `AppRoutes`, so change the tree there; anything already painted must not be hidden again by an effect (see `useReveal.ts`);
@@ -195,7 +198,6 @@ without JavaScript the page is read in English (the `<noscript>` style in `boot.
 check hydration on a build (`NODE_ENV=development npx vite build --mode development` shows the warnings in full).
 Their stylesheets are inlined, each followed by a `disabled` link that stops Vite's loader from fetching it again: keep the pair.
 The `email_off` comments stop Cloudflare from rewriting the email addresses, which would break hydration: keep them around the page.
-The `Gabarito fallback` faces in `soilcue.css` are Arial with Gabarito's metrics; redo them if the font changes.
 The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags, with the prerendered page; links from Soilcue to the portfolio are plain `<a>` (full load). It also adds the portfolio's preloads to `dist/index.html`, and only there: chunk, CSS and, on `/` alone, the hero image (inline script). Space Grotesk and Parkinsans are self-hosted (`src/styles/fonts.css`, imported by `RootLayout`). Whatever `main.tsx` or `tailwind.css` import reaches the Soilcue pages too: keep portfolio-only code under `PortfolioApp.tsx`.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
 `"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.

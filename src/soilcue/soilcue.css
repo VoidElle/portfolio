@@ -3,12 +3,9 @@
     font-family: 'Gabarito';
     src: url('./Gabarito.woff2') format('woff2');
     font-weight: 400 900;
-    font-display: swap;
+    /* never swapped in on a page already seen: the splash waits for it 3 s, the swap period of `fallback` */
+    font-display: fallback;
 }
-/* Stands in while Gabarito loads, with its widths and line box, so that little moves when it arrives. */
-@font-face { font-family: 'Gabarito fallback'; src: local('Arial'), local('ArialMT'); font-weight: 400 600; size-adjust: 99.8%; ascent-override: 94.2%; descent-override: 26.1%; line-gap-override: 0%; }
-@font-face { font-family: 'Gabarito fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 700; size-adjust: 93.8%; ascent-override: 100.2%; descent-override: 27.7%; line-gap-override: 0%; }
-@font-face { font-family: 'Gabarito fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 800 900; size-adjust: 94.5%; ascent-override: 99.5%; descent-override: 27.5%; line-gap-override: 0%; }
 
 html.sc-page {
     --sc-t-enter: 600ms;
@@ -41,7 +38,7 @@ html.sc-page body { background: var(--sc-paper); color: var(--sc-ink); }
 html.sc-page body::before,
 html.sc-page body::after { display: none; }
 
-.sc { font-family: 'Gabarito', 'Gabarito fallback', system-ui, sans-serif; font-weight: 500; overflow-wrap: break-word; }
+.sc { font-family: 'Gabarito', system-ui, sans-serif; font-weight: 500; overflow-wrap: break-word; }
 /* the ring follows the ground: ink on light, cream on dark; the white cards inside dark grounds are light */
 .sc :focus-visible { outline: 3px solid var(--sc-ink); outline-offset: 2px; }
 .sc .sc-dark :focus-visible { outline-color: var(--sc-cream); }
@@ -565,6 +562,9 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc-days svg { animation: sc-fill 200ms var(--sc-ease) calc(var(--start) + 320ms + var(--i) * 40ms) both; }
     .sc-days svg:nth-child(9) { animation: sc-fill 200ms var(--sc-ease) calc(var(--start) + 640ms) both, sc-hop 300ms var(--sc-ease) calc(var(--start) + 770ms); }
     .sc-hero-shelf > .sc-grow { --in: sc-grow 700ms var(--sc-spring) calc(500ms + var(--i) * 90ms) both; }
+
+    /* the page entrance starts only once the splash has left */
+    .sc-splashing .sc * { animation-play-state: paused !important; }
 
     /* scroll: what useReveal marked (it only marks what starts below the screen).
        A text block (.sc-seq) comes line by line, anything else in one piece. */
