@@ -19,7 +19,7 @@ const file = (name: string) => FILES[`./plants/${name}.svg`];
 const SIZES = {
     'arrow-curve': [159, 54], drop: [62, 82], jade: [164, 214],
     'lithops-asleep': [144, 146], 'lithops-awake': [109, 111], 'monstera-leaf': [401, 465], 'monstera-plant': [401, 465],
-    moon: [74, 95], 'pot-ceramic': [139, 189], 'pot-plastic': [124, 201], 'pot-terracotta': [126, 219],
+    moon: [74, 95], 'pot-ceramic': [139, 189], 'pot-plastic': [124, 201], 'pot-terracotta': [126, 247],
     'pothos-blue': [205, 233], 'pothos-pink': [188, 213], 'snake-plant': [137, 254], snowflake: [30, 26],
     'step-sprout': [71, 87], zzz: [77, 76],
 };
@@ -82,14 +82,14 @@ export function TodayArt({ t, label }: { t: Copy['today']; label: string }) {
                     ))}
                 </div>
             </div>
-            <div className="sc-thirsty">
+            <div data-anim="enter" className="sc-thirsty">
                 <LeafSticker className="sc-thirsty-leaf" />
                 <DropSticker className="sc-thirsty-drop" />
                 <span className="sc-thirsty-label">{t.label}</span>
                 <span className="sc-thirsty-title">{t.name}<br />{t.needs}</span>
                 <span className="sc-thirsty-every">{t.every}</span>
                 <span className="sc-days">
-                    {Array.from({ length: 9 }, (_, i) => <Drop key={i} />)}
+                    {Array.from({ length: 9 }, (_, i) => <Drop key={i} style={{ '--i': i } as CSSProperties} />)}
                     {t.day}
                 </span>
                 <span className="sc-actions">
@@ -105,14 +105,14 @@ export function EarlyArt({ t }: { t: Copy['why']['early'] }) {
     return (
         <div data-anim="enter" className="sc-early-art" aria-hidden="true">
             <span className="sc-card sc-early-card">
-                <span className="sc-old">{t.old}</span>
+                <span className="sc-old" data-text={t.old}>{t.old}</span>
                 <Chevron className="sc-chevron" />
                 <span className="sc-done">
                     <span className="sc-done-check"><Check /></span>
                     <span><b>{t.done}</b><br />{t.next}</span>
                 </span>
             </span>
-            <span className="sc-watered sc-deco">
+            <span className="sc-watered sc-deco sc-grow sc-stagger">
                 {[0, 1, 2].map(i => <Pic key={i} name="drop" className="sc-rain-drop" />)}
                 <Monstera />
             </span>
@@ -122,11 +122,11 @@ export function EarlyArt({ t }: { t: Copy['why']['early'] }) {
 
 export function DampArt({ t }: { t: Copy['why']['learns'] }) {
     return (
-        <div className="sc-damp-art" aria-hidden="true">
+        <div data-anim="enter" className="sc-damp-art" aria-hidden="true">
             <span className="sc-caption">{t.pill}<Pic name="arrow-curve" /></span>
-            <span className="sc-steps">
-                {t.days.map((day, i) => <span key={i} className="sc-step"><Pic name="step-sprout" /><b>{day}</b></span>)}
-                <Pic name="jade" className="sc-deco sc-damp-jade" />
+            <span className="sc-steps sc-stagger">
+                {t.days.map((day, i) => <span key={i} className="sc-step"><Pic name="step-sprout" className="sc-grow" /><b>{day}</b></span>)}
+                <Pic name="jade" className="sc-deco sc-grow sc-damp-jade" />
             </span>
         </div>
     );
@@ -137,11 +137,11 @@ const MONTH_HEIGHTS = [29, 35, 48, 66, 86, 108, 123, 114, 88, 62, 40, 22];
 
 export function WinterArt({ t }: { t: Copy['why']['winter'] }) {
     return (
-        <div className="sc-card sc-winter-card" aria-hidden="true">
+        <div data-anim="enter" className="sc-card sc-winter-card" aria-hidden="true">
             <span className="sc-months">
                 {t.months.map((month, i) => (
                     <span key={i} className={i === 11 || i < 2 ? 'sc-month-rest' : i > 4 && i < 8 ? 'sc-month-high' : undefined}>
-                        <i style={{ '--h': MONTH_HEIGHTS[i] } as CSSProperties} />{month}
+                        <i style={{ '--h': MONTH_HEIGHTS[i], '--i': i } as CSSProperties} />{month}
                     </span>
                 ))}
             </span>
@@ -154,7 +154,7 @@ export function FreeArt({ t }: { t: Copy['why']['free'] }) {
     return (
         <div className="sc-card sc-free-card" aria-hidden="true">
             <span className="sc-free-tag">{t.free}</span>
-            <span className="sc-struck">{t.struck.map((word, i) => <s key={i}>{word}</s>)}</span>
+            <span className="sc-struck sc-stagger">{t.struck.map((word, i) => <s key={i} data-text={word}>{word}</s>)}</span>
         </div>
     );
 }
@@ -180,11 +180,11 @@ const POTS = ['pot-plastic', 'pot-terracotta', 'pot-ceramic'] as const;
 
 export function GuessArt({ t }: { t: Copy['watering']['guess'] }) {
     return (
-        <div className="sc-guess-art" aria-hidden="true">
+        <div data-anim="enter" className="sc-guess-art" aria-hidden="true">
             <div className="sc-card sc-guess"><small>{t.label}</small>{t.value}</div>
-            <div className="sc-pots">
+            <div className="sc-pots sc-stagger">
                 {t.pots.map((pot, i) => (
-                    <span key={i} className={`sc-pot sc-${POTS[i]}`}><Pic name={POTS[i]} className="sc-deco" /><span>{pot}</span></span>
+                    <span key={i} className={`sc-pot sc-${POTS[i]}`}><Pic name={POTS[i]} className="sc-deco sc-grow" /><span>{pot}</span></span>
                 ))}
             </div>
         </div>

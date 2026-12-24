@@ -10,6 +10,7 @@ import { Rich } from './Rich';
 import { APP_STORE_URL, BADGES, PLAY_URL, RELEASED } from './stores';
 import Plus from './icons/plus.svg?react';
 import Accessible from './icons/accessibility.svg?react';
+import LeafSticker from './icons/leaf_sticker.svg?react';
 
 /** When each part of the hero starts, one after the other. */
 const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
@@ -38,12 +39,12 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
 
     const questions = [...t.faq.items, t.faq.accessible];
     const last = questions.length - 1;
-    const [open, setOpen] = useState(() => questions.map((_, i) => i === 0));
+    const [open, setOpen] = useState<Record<number, boolean>>({});
     // a link to /soilcue#accessible opens its answer on arrival
     const { key, hash } = useLocation();
     useEffect(() => {
         if (hash !== `#${ACCESSIBLE}`) return;
-        setOpen(current => current.map((o, i) => o || i === last));
+        setOpen(current => ({ ...current, [last]: true }));
         document.querySelector<HTMLButtonElement>(`#${ACCESSIBLE} button`)?.focus({ preventScroll: true });
     }, [key, hash, last]);
 
@@ -65,17 +66,18 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                         </p>
                         <p className="sc-note sc-load" style={at(400)}>{t.hero.note}</p>
                     </div>
-                    <div className="sc-hero-visual sc-load sc-load-card" style={at(480)}>
-                        <Pic name="drop" className="sc-deco sc-hero-drop" eager />
-                        <Pic name="drop" className="sc-deco sc-hero-drop-small" eager />
+                    <div className="sc-hero-visual sc-load" style={at(480)}>
+                        <Pic name="drop" className="sc-deco sc-float sc-hero-drop" eager />
+                        <LeafSticker className="sc-deco sc-float sc-hero-leaf" aria-hidden="true" />
                         <TodayArt t={t.today} label={t.hero.alt} />
                     </div>
-                    <div className="sc-hero-shelf">
-                        <Pic name="pothos-pink" className="sc-deco sc-hero-pothos" />
-                        <Monstera className="sc-deco sc-hero-monstera" eager />
-                        <Pic name="jade" className="sc-deco sc-hero-jade" eager />
-                        <Pic name="lithops-awake" className="sc-deco sc-hero-lithops" />
-                        <Pic name="snake-plant" className="sc-deco sc-hero-snake" eager />
+                    {/* on phones the shelf starts below the screen: its plants then wait to be seen, instead of growing at load */}
+                    <div data-anim="enter" className="sc-hero-shelf sc-stagger">
+                        <Pic name="pothos-pink" className="sc-deco sc-grow sc-hero-pothos" />
+                        <Monstera className="sc-deco sc-grow sc-hero-monstera" eager />
+                        <Pic name="jade" className="sc-deco sc-grow sc-hero-jade" eager />
+                        <Pic name="lithops-awake" className="sc-deco sc-grow sc-hero-lithops" />
+                        <Pic name="snake-plant" className="sc-deco sc-grow sc-hero-snake" eager />
                     </div>
                 </div>
             </div>
@@ -85,7 +87,7 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                 <h2 data-anim="reveal">{why.title}</h2>
                 <ul className="sc-news">
                     <li className="sc-early">
-                        <div data-anim="reveal">
+                        <div data-anim="reveal" className="sc-seq">
                             <h3>{why.early.title}</h3>
                             <p>{why.early.body}</p>
                         </div>
@@ -93,7 +95,7 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     </li>
                     <li className="sc-damp">
                         <Soil mobile={2} />
-                        <div data-anim="reveal">
+                        <div data-anim="reveal" className="sc-seq">
                             <h3>{why.learns.title}</h3>
                             <p>{why.learns.body}</p>
                         </div>
@@ -102,31 +104,31 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     <li className="sc-winter sc-dark">
                         <Soil desktop={2} mobile={3} />
                         <div className="sc-wrap sc-winter-wrap">
-                            <div data-anim="reveal" className="sc-winter-text">
+                            <div data-anim="reveal" className="sc-winter-text sc-seq">
                                 <h3>{why.winter.title}</h3>
                                 <p>{why.winter.body}</p>
                             </div>
                             <WinterArt t={why.winter} />
-                            <div className="sc-sleepers" aria-hidden="true">
-                                <Pic name="zzz" className="sc-zzz" />
-                                <Pic name="lithops-asleep" className="sc-deco sc-asleep" />
+                            <div data-anim="enter" className="sc-sleepers" aria-hidden="true">
+                                <Pic name="zzz" className="sc-float sc-zzz" />
+                                <Pic name="lithops-asleep" className="sc-deco sc-grow sc-asleep" />
                             </div>
-                            <Pic name="moon" className="sc-moon" />
-                            {[1, 2, 3, 4, 5, 6, 7].map(n => <Pic key={n} name="snowflake" className={`sc-snow sc-snow-${n}`} />)}
+                            <Pic name="moon" className="sc-float sc-moon" />
+                            {[1, 2, 3, 4, 5, 6, 7].map(n => <Pic key={n} name="snowflake" className={`sc-float sc-snow sc-snow-${n}`} />)}
                         </div>
                     </li>
                     <li className="sc-free">
                         <Soil desktop={3} mobile={4} />
                         <div className="sc-wrap sc-free-wrap">
-                            <div data-anim="reveal" className="sc-free-text">
+                            <div data-anim="reveal" className="sc-free-text sc-seq">
                                 <h3>{why.free.title}</h3>
                                 <p>{why.free.body}</p>
                                 <p className="sc-only-read">{why.free.none}</p>
                             </div>
-                            <div className="sc-free-art">
+                            <div data-anim="enter" className="sc-free-art sc-stagger">
                                 <FreeArt t={why.free} />
-                                <Pic name="pothos-blue" className="sc-deco sc-free-pothos" />
-                                <Pic name="snake-plant" className="sc-deco sc-free-snake" />
+                                <Pic name="pothos-blue" className="sc-deco sc-grow sc-free-pothos" />
+                                <Pic name="snake-plant" className="sc-deco sc-grow sc-free-snake" />
                             </div>
                         </div>
                     </li>
@@ -138,20 +140,20 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                     <Soil desktop={4} mobile={5} />
                     <div className="sc-wrap sc-split">
                         <h2 data-anim="reveal">{watering.title}</h2>
-                        <div data-anim="reveal" className="sc-split-text">
+                        <div data-anim="reveal" className="sc-split-text sc-seq">
                             <h3>{watering.lock.title}</h3>
                             <p>{watering.lock.body}</p>
                         </div>
-                        <div className="sc-split-art sc-lock-art">
+                        <div data-anim="enter" className="sc-split-art sc-lock-art">
                             <LockArt t={watering.lock} today={t.today} />
-                            <Monstera className="sc-deco sc-lock-monstera" leaf={false} />
+                            <Monstera className="sc-deco sc-grow sc-lock-monstera" leaf={false} />
                         </div>
                     </div>
                 </div>
                 <div className="sc-pot-part">
                     <Soil desktop={5} mobile={6} />
                     <div className="sc-wrap sc-split">
-                        <div data-anim="reveal" className="sc-split-text">
+                        <div data-anim="reveal" className="sc-split-text sc-seq">
                             <h3>{watering.guess.title}</h3>
                             <p>{watering.guess.body}</p>
                         </div>
@@ -162,14 +164,14 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
 
             <section className="sc-data">
                 <Soil desktop={6} mobile={7} />
-                <div className="sc-wrap sc-data-wrap">
+                <div data-anim="enter" className="sc-wrap sc-data-wrap sc-stagger">
                     <div data-anim="reveal" className="sc-card sc-data-card">
                         <h2>{t.data.title}</h2>
                         <p>{t.data.body}</p>
                         <Link to="/soilcue/privacy">{t.data.link}</Link>
                     </div>
-                    <Pic name="snake-plant" className="sc-deco sc-data-snake" />
-                    <Pic name="pothos-pink" className="sc-deco sc-data-pothos" />
+                    <Pic name="snake-plant" className="sc-deco sc-grow sc-data-snake" />
+                    <Pic name="pothos-pink" className="sc-deco sc-grow sc-data-pothos" />
                 </div>
             </section>
 
@@ -180,12 +182,12 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
                 {questions.map((item, i) => (
                     <div key={i} id={i === last ? ACCESSIBLE : undefined} className="sc-question" data-anim="reveal">
                         <h3>
-                            <button type="button" aria-expanded={open[i]} aria-controls={`sc-answer-${i}`} onClick={() => setOpen(open.map((o, j) => (j === i ? !o : o)))}>
+                            <button type="button" aria-expanded={!!open[i]} aria-controls={`sc-answer-${i}`} onClick={() => setOpen({ ...open, [i]: !open[i] })}>
                                 {item.q}
                                 <Plus aria-hidden="true" />
                             </button>
                         </h3>
-                        <div className="sc-answer" id={`sc-answer-${i}`} data-open={open[i]}>
+                        <div className="sc-answer" id={`sc-answer-${i}`} data-open={!!open[i]}>
                             <div><p><Rich text={item.a} /></p></div>
                         </div>
                     </div>
@@ -196,20 +198,20 @@ export default function Landing({ t, lang }: { t: Copy; lang: Lang }) {
             <section className="sc-closing sc-dark">
                 <Soil desktop={8} mobile={9} />
                 <div className="sc-wrap sc-closing-wrap">
-                    <div data-anim="reveal" className="sc-closing-text">
+                    <div data-anim="reveal" className="sc-closing-text sc-seq">
                         <h2>{t.closing.title}</h2>
                         <p>{t.closing.sub}</p>
                         <Stores t={t.hero} lang={lang} />
                     </div>
-                    <Pic name="drop" className="sc-deco sc-closing-drop" />
-                    <Pic name="drop" className="sc-deco sc-closing-drop-small" />
-                    <div className="sc-closing-shelf">
-                        <Pic name="pothos-pink" className="sc-deco sc-end-pothos" />
-                        <Pic name="jade" className="sc-deco sc-end-jade" />
-                        <Monstera className="sc-deco sc-end-monstera" />
-                        <Pic name="lithops-awake" className="sc-deco sc-end-lithops" />
-                        <Pic name="snake-plant" className="sc-deco sc-end-snake" />
-                        <Pic name="pothos-blue" className="sc-deco sc-end-blue" />
+                    <LeafSticker className="sc-deco sc-float sc-closing-leaf" aria-hidden="true" />
+                    <Pic name="step-sprout" className="sc-deco sc-float sc-closing-sprout" />
+                    <div data-anim="enter" className="sc-closing-shelf sc-stagger">
+                        <Pic name="pothos-pink" className="sc-deco sc-grow sc-end-pothos" />
+                        <Pic name="jade" className="sc-deco sc-grow sc-end-jade" />
+                        <Monstera className="sc-deco sc-grow sc-end-monstera" />
+                        <Pic name="lithops-awake" className="sc-deco sc-grow sc-end-lithops" />
+                        <Pic name="snake-plant" className="sc-deco sc-grow sc-end-snake" />
+                        <Pic name="pothos-blue" className="sc-deco sc-grow sc-end-blue" />
                     </div>
                 </div>
             </section>

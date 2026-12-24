@@ -53,7 +53,7 @@ const en = {
             body: 'The countdown restarts from the day you did. Running late doesn’t change the plant’s usual gap.',
             old: 'Water Monstera, Friday',
             done: 'Watered on Tuesday',
-            next: 'Next: Tuesday',
+            next: 'Next: in 9 days',
         },
         learns: {
             title: 'Damp soil counts',
@@ -199,7 +199,7 @@ const it: typeof en = {
             body: 'Il conto riparte dal giorno in cui l’hai fatto. Un ritardo non cambia l’intervallo abituale della pianta.',
             old: 'Annaffia Monstera, venerdì',
             done: 'Annaffiata martedì',
-            next: 'Prossima: martedì',
+            next: 'Prossima: tra 9 giorni',
         },
         learns: {
             title: 'La terra umida conta',

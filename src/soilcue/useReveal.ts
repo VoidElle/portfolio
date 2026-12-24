@@ -7,7 +7,7 @@ const INNER_AFTER_MS = 500;
 /**
  * Scroll entrances for every `[data-anim]` under `root`, with one observer.
  * `data-anim="reveal"` rises into place, `"enter"` runs the drawing's own animation (CSS does both).
- * Only what starts below the screen is ever hidden; without this hook the page is simply complete.
+ * Only what starts below the screen (or shows a sliver of itself) is ever hidden; without this hook the page is simply complete.
  */
 export function useReveal(root: RefObject<HTMLElement | null>) {
     useLayoutEffect(() => {
@@ -21,7 +21,7 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
             observer.unobserve(el);
         };
         const observer = new IntersectionObserver(entries => {
-            const started: DOMRectReadOnly[] = [];
+            let started = 0; // what starts together goes one after the other
             const ordered = [...entries].sort((a, b) =>
                 a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
             for (const { target, boundingClientRect: rect } of ordered) {
@@ -33,8 +33,7 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
                 const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
                 const shows = (share: number) => visible >= Math.min(rect.height, innerHeight) * share;
                 if (el.dataset.reveal === 'wait' && shows(0.14)) {
-                    const delay = started.filter(o => o.top < rect.bottom && o.bottom > rect.top).length * ROW_GAP_MS;
-                    started.push(rect);
+                    const delay = started++ * ROW_GAP_MS;
                     el.style.setProperty('--sc-delay', `${delay}ms`);
                     el.dataset.reveal = 'play';
                     el.dataset.until = String(performance.now() + delay + INNER_AFTER_MS);
@@ -55,7 +54,11 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
         const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
         const from = (target ? target.getBoundingClientRect().top + scrollY : 0) + innerHeight;
         const marked = [...node.querySelectorAll<HTMLElement>('[data-anim]')]
-            .filter(el => el.getBoundingClientRect().top + scrollY >= from);
+            .filter(el => {
+                const { top, height } = el.getBoundingClientRect();
+                // a drawing of which only a sliver shows waits too: its animation would be over unseen
+                return top + scrollY + (el.dataset.anim === 'enter' ? height * 0.1 : 0) >= from;
+            });
         for (const el of marked) {
             const kinds = el.dataset.anim!.split(' ');
             if (kinds.includes('reveal')) el.dataset.reveal = 'wait';

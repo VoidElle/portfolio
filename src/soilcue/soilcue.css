@@ -124,8 +124,9 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-lead { margin-top: 1.5rem; font-size: 1.125rem; }
 .sc-note { margin-top: 1.5rem; font-size: 0.875rem; }
 .sc-hero-visual { position: relative; z-index: 3; margin-top: 2.5rem; }
-.sc-hero-drop, .sc-hero-drop-small { position: absolute; left: calc(29 * var(--u)); top: 0; width: calc(41 * var(--u)); }
-.sc-hero-drop-small { left: calc(1 * var(--u)); top: 6.5rem; width: calc(26 * var(--u)); }
+.sc-hero-drop, .sc-hero-leaf { position: absolute; left: calc(29 * var(--u)); top: 0; width: calc(41 * var(--u)); }
+/* a leaf's file has a margin around it: the drawing is three quarters of these widths */
+.sc-hero-leaf { --r: 14deg; left: calc(-4 * var(--u)); top: 6.5rem; width: calc(44 * var(--u)); }
 .sc-hero-shelf { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; width: 100%; max-width: 34rem; margin: 1rem auto -1rem; }
 .sc-monstera { position: relative; display: block; }
 /* positioned like the leaf, so that the pot, later in the page, is painted over the leaf's stem */
@@ -191,7 +192,11 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-early, .sc-damp { width: 100%; max-width: 36rem; margin-inline: auto; padding-inline: 1.25rem; }
 .sc-early-art { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.5rem; margin: 2.5rem 0 -0.5rem; }
 .sc-early-card { display: flex; flex-direction: column; align-items: center; gap: 0.625rem; min-width: 0; padding: 1.25rem 0.625rem; font-size: 0.8125rem; line-height: 1.35; text-align: center; }
-.sc-old { padding: 0.5rem 1.5rem; border: 2px solid transparent; border-radius: 999px; background: #EAE4D6; color: var(--sc-text); font-weight: 700; text-decoration: line-through; }
+.sc-old { padding: 0.5rem 1.5rem; border: 2px solid transparent; border-radius: 999px; background: #EAE4D6; color: var(--sc-text); font-weight: 700; }
+/* the strike is a copy of the words, so that it wraps as they do and can be drawn from left to right */
+.sc-old, .sc-struck s { position: relative; text-decoration: none; }
+.sc-old::after, .sc-struck s::after { content: attr(data-text); position: absolute; inset: 0; padding: inherit; color: transparent; text-decoration: line-through var(--sc-text); }
+.sc-struck s::after { text-decoration-color: var(--sc-ink); }
 .sc-chevron { width: 1.5rem; height: 1.5rem; rotate: 90deg; color: var(--sc-fern); }
 .sc-done { display: flex; align-items: center; gap: 0.75rem; max-width: 100%; padding: 0.625rem 1.25rem 0.625rem 0.75rem; border: 2px solid var(--sc-fern); border-radius: 999px; text-align: left; color: var(--sc-text); }
 .sc-done b { color: var(--sc-ink); }
@@ -263,7 +268,7 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-easy h2 { margin-bottom: 2rem; }
 .sc-split-art { position: relative; z-index: 2; margin-top: 2.5rem; }
 .sc-lock-art { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.5rem; margin-bottom: -0.25rem; }
-.sc-notification { display: flex; flex-direction: column; flex: 0 1 30rem; min-width: 0; padding: 0.875rem 1rem 1rem; line-height: 1.35; }
+.sc-notification { display: flex; flex-direction: column; flex: 0 1 30rem; min-width: 0; padding: 18px; line-height: 1.35; }
 .sc-notification-app { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.8125rem; }
 .sc-notification-app > span:last-child { margin-left: auto; color: var(--sc-text); }
 .sc-mark-small { width: 1.5rem; height: 1.5rem; border-radius: 7px; }
@@ -277,7 +282,7 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-guess { display: flex; flex-direction: column; padding: 0.875rem 1.25rem 1rem; background: var(--sc-fern); color: var(--sc-white); font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
 .sc-guess small { font-size: 0.875rem; font-weight: 700; color: var(--sc-sprout); }
 /* pots stand on one line, whatever their height, each with its name centred under it */
-.sc-pots { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 0.75rem 0.25rem; margin-top: 1rem; }
+.sc-pots { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 0.75rem 0.25rem; margin-top: 1.25rem; }
 .sc-pot { display: flex; flex-direction: column; align-items: center; gap: 0.625rem; }
 .sc-pot > img { width: calc(86 * var(--u)); }
 .sc-pot.sc-pot-terracotta > img { width: calc(87 * var(--u)); }
@@ -322,7 +327,7 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 .sc-closing p { margin-top: 1.25rem; font-size: 1.0625rem; }
 .sc-closing .sc-stores { justify-content: center; margin-top: 1.5rem; }
 .sc-closing .sc-soon { margin-top: 0.75rem; }
-.sc-landing .sc-closing-drop, .sc-landing .sc-closing-drop-small { display: none; }
+.sc-landing .sc-closing-leaf, .sc-landing .sc-closing-sprout { display: none; }
 .sc-closing-shelf { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; max-width: 34rem; margin: 3.5rem auto -0.5rem; }
 .sc-end-pothos { width: calc(105 * var(--u)); margin-bottom: -0.75rem; }
 .sc-end-monstera { width: calc(170 * var(--u)); }
@@ -355,9 +360,10 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc-hero-lithops { width: calc(65 * var(--u)); }
     .sc-end-jade { width: calc(95 * var(--u)); }
     .sc-end-lithops { width: calc(75 * var(--u)); }
-    .sc-landing .sc-closing-drop, .sc-landing .sc-closing-drop-small { display: block; position: absolute; left: 6%; top: 0; width: 70px; }
-    .sc-landing .sc-closing-drop-small { left: auto; right: 6%; top: 3rem; width: 53px; }
-    .sc-closing-text { padding-inline: calc(6% + 80px); }
+    .sc-landing .sc-closing-leaf, .sc-landing .sc-closing-sprout { display: block; position: absolute; left: 6%; top: 0; width: 110px; }
+    .sc-landing .sc-closing-leaf { --r: -12deg; }
+    .sc-landing .sc-closing-sprout { left: auto; right: 6%; top: 3rem; width: 62px; }
+    .sc-closing-text { padding-inline: calc(6% + 122px); }
     .sc-early, .sc-damp { max-width: 44rem; }
     .sc-damp { margin-top: 5rem; padding-top: 0; }
     .sc-winter-text { padding-right: calc(96 * var(--u)); }
@@ -385,7 +391,7 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc-hero-visual { grid-column: 2; grid-row: 1 / 3; margin-top: 0.25rem; padding-bottom: 12.5rem; }
     .sc-phone { width: min(19em, 100%); font-size: 1rem; min-height: 40em; margin-right: 0.5em; }
     .sc-thirsty { margin: -14em 0 0 -1em; font-size: 1rem; }
-    .sc-landing .sc-hero-drop, .sc-landing .sc-hero-drop-small { display: none; }
+    .sc-landing .sc-hero-drop, .sc-landing .sc-hero-leaf { display: none; }
     .sc-hero-shelf { position: static; grid-column: 1; grid-row: 2; display: block; max-width: none; margin: 0; align-self: end; }
     .sc-hero-monstera { width: calc(401 * var(--u)); margin: -2.5rem 0 -0.25rem calc(296 * var(--u)); }
     .sc-hero-pothos, .sc-hero-jade, .sc-hero-lithops, .sc-hero-snake { position: absolute; z-index: 2; margin: 0; }
@@ -453,11 +459,10 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc-split-art { margin-top: 0; }
     .sc-lock-art { margin: -1rem -4rem 0 0; }
     .sc-lock-art { gap: 0.5rem; }
-    .sc-notification { flex: 0 1 28.75rem; min-height: 12.5rem; }
+    .sc-notification { flex: 0 1 28.75rem; }
     .sc-lock-monstera { width: calc(232 * var(--u)); margin-bottom: -0.25rem; }
     .sc-pot-part .sc-split-art { justify-self: end; width: min(100%, 27.75rem); margin: -0.25rem 2.5rem -1.125rem 0; }
     .sc-guess { width: 26.25rem; max-width: 100%; margin-inline: auto; font-size: 1.5rem; }
-    .sc-pots { margin-top: 1.25rem; }
     .sc-pot > img { width: calc(124 * var(--u)); }
     .sc-pot.sc-pot-terracotta > img { width: calc(126 * var(--u)); }
     .sc-pot.sc-pot-ceramic > img { width: calc(139 * var(--u)); }
@@ -481,8 +486,8 @@ html.sc-home .sc-footer { padding-top: 4rem; }
     .sc .sc-closing h2 { font-size: 3.75rem; }
     .sc-closing p { font-size: 1.25rem; }
     /* above the title until the full width leaves room beside it */
-    .sc-landing .sc-closing-drop { left: calc(155 * var(--u)); top: -5rem; width: calc(70 * var(--u)); }
-    .sc-landing .sc-closing-drop-small { right: calc(174 * var(--u)); top: -4rem; width: calc(53 * var(--u)); }
+    .sc-landing .sc-closing-leaf { left: calc(142 * var(--u)); top: -5rem; width: calc(110 * var(--u)); }
+    .sc-landing .sc-closing-sprout { right: calc(174 * var(--u)); top: -4rem; width: calc(62 * var(--u)); }
     .sc-closing-shelf { justify-content: center; max-width: none; margin: 4rem 0 -1rem; }
     .sc-landing .sc-end-blue { display: block; }
     .sc-closing-shelf > * { flex: none; }
@@ -502,50 +507,137 @@ html.sc-home .sc-footer { padding-top: 4rem; }
 /* the hero's drops need the room of the full drawing */
 @media (min-width: 75em) {
     .sc-wrap { padding-inline: 80px; }
-    .sc-landing .sc-closing-drop { top: 0.5rem; }
-    .sc-landing .sc-closing-drop-small { top: 3.75rem; }
-    .sc-landing .sc-hero-drop, .sc-landing .sc-hero-drop-small { display: block; left: -80px; top: 0; width: 62px; }
-    .sc-landing .sc-hero-drop-small { left: -15px; top: 11.5rem; width: 42px; }
+    .sc-landing .sc-closing-leaf { top: 0.5rem; }
+    .sc-landing .sc-closing-sprout { top: 3.75rem; }
+    .sc-landing .sc-hero-drop, .sc-landing .sc-hero-leaf { display: block; left: -80px; top: 0; width: 62px; }
+    .sc-landing .sc-hero-leaf { left: -28px; top: 11rem; width: 68px; }
 }
+
+/* What a group counts: --i is the place in the sequence, --dir the side a plant leans to. */
+:is(.sc-stagger, .sc-seq) > * { --i: 0; }
+:is(.sc-stagger, .sc-seq) > :nth-child(2) { --i: 1; --dir: -0.7; }
+:is(.sc-stagger, .sc-seq) > :nth-child(3) { --i: 2; }
+:is(.sc-stagger, .sc-seq) > :nth-child(4) { --i: 3; --dir: -1; }
+:is(.sc-stagger, .sc-seq) > :nth-child(5) { --i: 4; }
+:is(.sc-stagger, .sc-seq) > :nth-child(6) { --i: 5; --dir: -0.7; }
+.sc-grow { --sway: 2deg; transform-origin: 50% 100%; }
+/* the big ones lean less: their tops travel further */
+.sc-hero-monstera, .sc-end-monstera { --sway: 1deg; }
+/* stickers, moon and snow: --fy is half the way they travel with the scroll, --fr half the turn */
+.sc-float { rotate: var(--r, 0deg); }
+:where(.sc-float) { --fy: 24px; --fr: 12deg; }
+.sc-hero-drop { --fy: 30px; --fr: 10deg; }
+.sc-hero-leaf { --fy: 18px; --fr: -18deg; }
+.sc-closing-leaf { --fy: 28px; --fr: 14deg; }
+.sc-closing-sprout { --fy: 16px; --fr: -10deg; }
+.sc-moon { --fy: 14px; --fr: 10deg; }
+.sc-zzz { --fy: 14px; --fr: -10deg; }
+/* snow falls */
+.sc-snow { --fy: -20px; --fr: 20deg; }
+.sc-snow-1, .sc-snow-4, .sc-snow-7 { --fy: -28px; }
+.sc-snow-3, .sc-snow-6 { --fy: -12px; --fr: -15deg; }
+/* the two by the title fall above it: their whole way is lifted */
+.sc-landing :is(.sc-snow-1, .sc-snow-2) { --fy: -20px; --lift: 18px; }
 
 /* Motion. Everything at rest is the default, so print, reduced motion and old browsers get it complete. */
 @media screen and (prefers-reduced-motion: no-preference) {
-    .sc-lang, .sc-nav a, .sc-footer a, .sc-question button, .sc-a11y { transition: transform var(--sc-t-press) var(--sc-ease); }
+    html.sc-page { --sc-spring: cubic-bezier(0.34, 1.4, 0.64, 1); }
+    .sc-lang, .sc-nav a, .sc-footer a, .sc-data a, .sc-question button, .sc-a11y, a.sc-store-apple, a.sc-store-play { transition: transform var(--sc-t-press) var(--sc-ease), translate 200ms var(--sc-ease); }
     .sc-lang:active, .sc-nav a:active, .sc-footer a:active, .sc-question button:active, .sc-a11y:active { transform: scale(0.96); }
 
-    .sc-question button svg { transition: transform var(--sc-t-long) var(--sc-ease); }
+    .sc-question button svg { transition: transform var(--sc-t-long) var(--sc-ease), rotate var(--sc-t-long) var(--sc-ease); }
     .sc-answer { transition: grid-template-rows var(--sc-t-long) var(--sc-ease), margin-top var(--sc-t-long) var(--sc-ease), opacity var(--sc-t-long) var(--sc-ease), visibility var(--sc-t-long); }
 
-    /* page load: nav, then the hero one piece after the other, over by 1.3 s */
+    /* page load: nav, the hero's text and phone one after the other, then the card, its days and the plants; over by 2 s */
     .sc-load { animation: sc-rise var(--sc-t-enter) var(--sc-ease-quart) var(--d, 0ms) both; }
-    .sc-load-card { animation-name: sc-card; }
     .sc-privacy { animation: sc-rise var(--sc-t-long) var(--sc-ease-quart) both; }
+    .sc-thirsty { --start: 680ms; animation: sc-card var(--sc-t-enter) var(--sc-spring) var(--start) both; }
+    /* on phones the card starts below the screen: it waits to be seen */
+    .sc-thirsty[data-enter] { --start: var(--sc-after, 0ms); }
+    .sc-thirsty[data-enter='wait'] { animation-play-state: paused !important; }
+    .sc-days svg { animation: sc-fill 200ms var(--sc-ease) calc(var(--start) + 320ms + var(--i) * 40ms) both; }
+    .sc-days svg:nth-child(9) { animation: sc-fill 200ms var(--sc-ease) calc(var(--start) + 640ms) both, sc-hop 300ms var(--sc-ease) calc(var(--start) + 770ms); }
+    .sc-hero-shelf > .sc-grow { --in: sc-grow 700ms var(--sc-spring) calc(500ms + var(--i) * 90ms) both; }
 
     /* the page entrance starts only once the loader has left */
     .sc-splashing .sc * { animation-play-state: paused !important; }
 
-    /* scroll: what useReveal marked (it only marks what starts below the screen) */
-    [data-reveal='wait'] { opacity: 0; translate: 0 24px; }
-    [data-reveal='play'] { animation: sc-rise var(--sc-t-enter) var(--sc-ease-quart) var(--sc-delay, 0ms) both; }
+    /* scroll: what useReveal marked (it only marks what starts below the screen).
+       A text block (.sc-seq) comes line by line, anything else in one piece. */
+    [data-reveal='wait']:not(.sc-seq), [data-reveal='wait'].sc-seq > * { opacity: 0; translate: 0 24px; }
+    [data-reveal='play']:not(.sc-seq), [data-reveal='play'].sc-seq > * { animation: sc-rise var(--sc-t-enter) var(--sc-ease-quart) calc(var(--sc-delay, 0ms) + var(--i, 0) * 80ms) both; }
 
-    /* watered: the folded leaf rises and fades, three drops fall into the pot; once */
-    [data-enter='wait'] .sc-leaf { opacity: 1; }
-    [data-enter='play'] .sc-leaf { animation: sc-leaf-up 600ms cubic-bezier(0.34, 1.3, 0.64, 1) var(--sc-after, 0ms) both; }
-    [data-enter='play'] .sc-rain-drop { animation: sc-fall 500ms ease-in var(--sc-after, 0ms) both; }
-    [data-enter='play'] .sc-rain-drop:nth-child(2) { animation-delay: calc(var(--sc-after, 0ms) + 100ms); }
-    [data-enter='play'] .sc-rain-drop:nth-child(3) { animation-delay: calc(var(--sc-after, 0ms) + 200ms); }
+    /* the drawings: each one holds its first frame until its box is on screen */
+    [data-enter] .sc-grow { --in: sc-grow 700ms var(--sc-spring) calc(var(--sc-after, 0ms) + var(--at, 0ms) + var(--i, 0) * 90ms) both; }
+    /* watered: the old line is struck, the new one lands, then water falls and the folded leaf rises */
+    [data-enter] .sc-old::after { animation: sc-wipe 350ms var(--sc-ease) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-chevron { --y: -10px; animation: sc-rise 200ms var(--sc-ease) calc(var(--sc-after, 0ms) + 300ms) both; }
+    [data-enter] .sc-done { animation: sc-grow 450ms var(--sc-spring) calc(var(--sc-after, 0ms) + 450ms) both; }
+    [data-enter] .sc-done-check { animation: sc-grow 300ms var(--sc-spring) calc(var(--sc-after, 0ms) + 750ms) both; }
+    [data-enter] .sc-rain-drop { animation: sc-fall 500ms ease-in calc(var(--sc-after, 0ms) + 900ms + var(--i) * 100ms) both; }
+    .sc-early-art[data-enter] .sc-leaf { animation: sc-leaf-up 600ms cubic-bezier(0.34, 1.3, 0.64, 1) calc(var(--sc-after, 0ms) + 900ms) both; }
+    /* steps: each block comes up, then its sprout; the number is uncovered, never stretched */
+    [data-enter] .sc-step b { animation: sc-up 450ms var(--sc-ease-quart) calc(var(--sc-after, 0ms) + var(--i) * 100ms) both; }
+    [data-enter] .sc-step .sc-grow { --at: 350ms; }
+    [data-enter] .sc-caption img { animation: sc-wipe 450ms var(--sc-ease) calc(var(--sc-after, 0ms) + 700ms) both; }
+    /* winter: January to December, then what it means */
+    [data-enter] .sc-months i { animation: sc-bar 450ms var(--sc-ease-quart) calc(var(--sc-after, 0ms) + var(--i) * 40ms) both; }
+    [data-enter] .sc-winter-pill { animation: sc-rise 300ms var(--sc-ease) calc(var(--sc-after, 0ms) + 750ms) both; }
+    [data-enter] .sc-free-tag { animation: sc-grow 450ms var(--sc-spring) calc(var(--sc-after, 0ms) + 100ms) both; }
+    [data-enter] .sc-struck s::after { animation: sc-wipe 250ms var(--sc-ease) calc(var(--sc-after, 0ms) + 500ms + var(--i) * 150ms) both; }
+    /* the reminder comes down as a real one does, then its button is pressed once */
+    [data-enter] .sc-notification { animation: sc-notify var(--sc-t-enter) var(--sc-spring) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-notification .sc-btn-sprout { animation: sc-press 300ms var(--sc-ease) calc(var(--sc-after, 0ms) + 900ms); }
+    /* first guess, the three pots, their names */
+    [data-enter] .sc-guess { animation: sc-rise var(--sc-t-long) var(--sc-ease-quart) var(--sc-after, 0ms) both; }
+    [data-enter] .sc-pot > .sc-grow { --at: 250ms; }
+    [data-enter] .sc-pot > span { --y: 12px; animation: sc-rise 300ms var(--sc-ease) calc(var(--sc-after, 0ms) + 500ms + var(--i) * 90ms) both; }
+    [data-enter='wait'] *, [data-enter='wait'] *::after { animation-play-state: paused !important; }
 
-    /* the soil and what stands on it drift with the scroll; within the solid row of the soil, so no gap opens */
+    /* a plant can carry three animations at once: its entrance, the pointer's, the scroll's */
+    .sc-soil, .sc-landing :is(.sc-deco, .sc-grow, .sc-float) { animation: var(--in, none), var(--hover, none), var(--move, none); }
+
+    /* the soil and what stands on it drift with the scroll; within the solid row of the soil, so no gap opens.
+       The plants also lean on their pots, and what floats goes further, each at its own speed. */
     @supports (animation-timeline: view()) {
-        .sc-soil, .sc-landing .sc-deco { --drift: 5px; animation: sc-drift linear both; animation-timeline: view(); }
+        .sc-soil, .sc-landing .sc-deco { --drift: 5px; --move: sc-drift linear both; }
+        .sc-landing .sc-float { --move: sc-float linear both; }
+        .sc-soil, .sc-landing :is(.sc-deco, .sc-grow, .sc-float) { animation-timeline: auto, auto, view(); }
+        /* leaving the hero, the card goes a little faster than the phone */
+        .sc-phone { --away: -10px; animation: sc-away linear both; animation-timeline: view(); animation-range: exit; }
+        .sc-thirsty { --away: -24px; animation: sc-card var(--sc-t-enter) var(--sc-spring) var(--start) both, sc-away linear both; animation-timeline: auto, view(); animation-range: normal, exit; }
     }
 }
 @media screen and (min-width: 48em) and (prefers-reduced-motion: no-preference) {
     .sc-soil, .sc-landing .sc-deco { --drift: 8px; }
 }
-@keyframes sc-rise { from { opacity: 0; translate: 0 24px; } }
-@keyframes sc-card { from { opacity: 0; translate: 0 24px; scale: 0.96; } }
-@keyframes sc-drift { from { transform: translateY(var(--drift)); } to { transform: translateY(calc(-1 * var(--drift))); } }
+/* the pointer gets an answer; the plants stay drawings: no cursor, nothing to press */
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .sc-landing .sc-grow:hover { --hover: sc-wiggle 600ms ease-in-out; }
+    .sc-lang:hover, .sc-nav a:hover, .sc-footer a:hover, .sc-data a:hover, .sc-a11y:hover, a.sc-store-apple:hover, a.sc-store-play:hover { translate: 0 -2px; }
+    .sc-question button:hover { translate: 4px 0; }
+    .sc-question button:hover svg { rotate: 90deg; }
+}
+@keyframes sc-rise { from { opacity: 0; translate: 0 var(--y, 24px); } }
+@keyframes sc-card { from { opacity: 0; scale: 0.9; rotate: 4deg; } }
+@keyframes sc-fill { from { opacity: 0.2; scale: 0.6; } }
+@keyframes sc-hop { 50% { translate: 0 -0.5em; } }
+@keyframes sc-grow { from { opacity: 0; scale: 0.6; } }
+@keyframes sc-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sc-up { from { clip-path: inset(0 0 100% 0); translate: 0 100%; } to { clip-path: inset(0); } }
+@keyframes sc-bar { from { clip-path: inset(100% 0 0 0 round 999px); } to { clip-path: inset(0 round 999px); } }
+@keyframes sc-notify { from { opacity: 0; translate: 0 -40px; scale: 0.96; } }
+@keyframes sc-press { 50% { scale: 0.94; } }
+@keyframes sc-wiggle { 30% { rotate: -3deg; } 65% { rotate: 2deg; } }
+@keyframes sc-away { to { translate: 0 var(--away); } }
+@keyframes sc-drift {
+    from { transform: translateY(var(--drift)) rotate(calc(-1 * var(--sway, 0deg) * var(--dir, 1))); }
+    to { transform: translateY(calc(-1 * var(--drift))) rotate(calc(var(--sway, 0deg) * var(--dir, 1))); }
+}
+@keyframes sc-float {
+    from { translate: 0 calc(var(--fy) - var(--lift, 0px)); rotate: calc(var(--r, 0deg) - var(--fr)); }
+    to { translate: 0 calc(-1 * var(--fy) - var(--lift, 0px)); rotate: calc(var(--r, 0deg) + var(--fr)); }
+}
 @keyframes sc-leaf-up { from { opacity: 1; rotate: 0deg; } 60% { opacity: 1; } to { opacity: 0; rotate: -40deg; } }
 @keyframes sc-fall { from { opacity: 0; translate: 0 -200%; } 30% { opacity: 1; } to { opacity: 0; translate: 0 100%; } }
 
