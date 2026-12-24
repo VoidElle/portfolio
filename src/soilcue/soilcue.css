@@ -1,7 +1,7 @@
 /* Soilcue pages only: loaded with their lazy chunk, scoped under .sc / html.sc-page. */
 @font-face {
     font-family: 'Gabarito';
-    src: url('./Gabarito.ttf') format('truetype');
+    src: url('./Gabarito.woff2') format('woff2');
     font-weight: 400 900;
     font-display: swap;
 }

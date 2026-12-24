@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import SunIcon from '../assets/sun.svg?react';
 import MoonIcon from '../assets/moon.svg?react';
 
+import '../styles/icons.css';
 import Nav from './Nav';
 import { useLang } from '../context/useLang';
 

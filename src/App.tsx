@@ -1,33 +1,25 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import RootLayout from "./components/RootLayout";
-import Home from "./pages/Home";
-import CaseStudy from "./pages/CaseStudy";
-import Projects from "./pages/Projects";
 import { LangProvider } from "./context/LangContext";
 
 const SoilcueApp = lazy(() => import("./soilcue/SoilcueApp"));
 
-function AppInner() {
+function AppInner({ PortfolioApp }: { PortfolioApp: ComponentType }) {
     return (
         <BrowserRouter>
             <Routes>
-                <Route element={<RootLayout />}>
-                    <Route index element={<Home />} />
-                    <Route path="projects" element={<Projects />} />
-                    <Route path="projects/:slug" element={<CaseStudy />} />
-                </Route>
+                <Route path="*" element={<Suspense><PortfolioApp /></Suspense>} />
                 <Route path="soilcue/*" element={<Suspense><SoilcueApp /></Suspense>} />
             </Routes>
         </BrowserRouter>
     );
 }
 
-function App() {
+function App({ PortfolioApp }: { PortfolioApp: ComponentType }) {
     return (
         <LangProvider>
-            <AppInner />
+            <AppInner PortfolioApp={PortfolioApp} />
         </LangProvider>
     );
 }

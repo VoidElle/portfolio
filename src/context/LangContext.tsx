@@ -1,50 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import en from '../assets/lang/en.json';
-import type { Lang, Translations } from './useLang';
+import type { Lang } from './useLang';
 import { LangContext } from './useLang';
 
-const translations: Partial<Record<Lang, Translations>> = { en };
-
-async function loadLang(lang: Lang): Promise<Translations> {
-    if (translations[lang]) return translations[lang]!;
-    // Only non-default languages need dynamic loading; 'en' is already bundled
-    if (lang === 'it') {
-        const mod = await import('../assets/lang/it.json');
-        translations['it'] = mod.default as Translations;
-    }
-    return translations[lang]!;
-}
-
+/** Picks and remembers the language. The portfolio's words come with its own chunk (TranslationsProvider). */
 export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [lang, setLangState] = useState<Lang>(() => {
         const stored = localStorage.getItem('lang');
         if (stored === 'en' || stored === 'it') return stored;
         return navigator.language.startsWith('it') ? 'it' : 'en';
     });
-    const [loadedLang, setLoadedLang] = useState<Lang>('en');
-
-    // Eagerly preload the initial language (may differ from 'en')
-    useEffect(() => {
-        loadLang(lang).then(() => setLoadedLang(lang));
-    }, []);
 
     const setLang = (l: Lang) => {
-        loadLang(l).then(() => {
-            setLangState(l);
-            setLoadedLang(l);
-            localStorage.setItem('lang', l);
-        });
-    };
-
-    const t = (key: string): any => {
-        const activeLang = translations[lang] ?? translations[loadedLang] ?? translations['en']!;
-        const keys = key.split('.');
-        let val: any = activeLang;
-        for (const k of keys) {
-            if (val == null) return key;
-            val = val[k];
-        }
-        return val ?? key;
+        setLangState(l);
+        localStorage.setItem('lang', l);
     };
 
     useEffect(() => {
@@ -52,7 +20,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, [lang]);
 
     return (
-        <LangContext.Provider value={{ lang, setLang, t }}>
+        <LangContext.Provider value={{ lang, setLang, t: key => key }}>
             {children}
         </LangContext.Provider>
     );

@@ -16,7 +16,7 @@ const SOILCUE_PAGES = [
 // Vercel serves these files before the SPA rewrite.
 // They also carry an inline loader (splash.html), so it shows before any script or font.
 function soilcueHtml() {
-  let outDir, building, splashFile, preload
+  let outDir, building, splashFile, preload, homePreload
   // The built stylesheet moves below the loader: in the head it would hold back the first paint.
   const withSplash = html => {
     let styles = ''
@@ -36,17 +36,26 @@ function soilcueHtml() {
     // What the Soilcue pages need next is asked for at once, under the names this build gave it.
     generateBundle(_, bundle) {
       const files = Object.values(bundle)
-      const app = files.find(f => f.facadeModuleId?.endsWith('/src/soilcue/SoilcueApp.tsx'))
+      const chunk = path => {
+        const found = files.find(f => f.facadeModuleId?.endsWith(path))
+        if (!found) throw new Error(`soilcue-html: the ${path} chunk is not in the bundle`)
+        return found
+      }
+      // a lazy chunk and what it imports, without the entry
+      const modules = app => [app.fileName, ...app.imports.filter(name => !bundle[name].isEntry)]
+        .map(name => `<link rel="modulepreload" crossorigin href="/${name}">`)
+      const app = chunk('/src/soilcue/SoilcueApp.tsx')
+      // the portfolio is lazy only to spare the Soilcue pages: its own HTML asks for it at once
+      const portfolio = chunk('/src/PortfolioApp.tsx')
+      homePreload = [...modules(portfolio), ...[...portfolio.viteMetadata.importedCss].map(name => `<link rel="stylesheet" crossorigin href="/${name}">`)]
       const url = name => {
         const file = files.find(f => f.type === 'asset' && f.names.includes(name))
         if (!file) throw new Error(`soilcue-html: ${name} is not in the bundle`)
         return `/${file.fileName}`
       }
-      if (!app) throw new Error('soilcue-html: the SoilcueApp chunk is not in the bundle')
       const shared = [
-        `<link rel="preload" as="font" type="font/ttf" crossorigin href="${url('Gabarito.ttf')}">`,
-        ...[app.fileName, ...app.imports.filter(name => !bundle[name].isEntry)]
-          .map(name => `<link rel="modulepreload" crossorigin href="/${name}">`),
+        `<link rel="preload" as="font" type="font/woff2" crossorigin href="${url('Gabarito.woff2')}">`,
+        ...modules(app),
         ...[...app.viteMetadata.importedCss].map(name => `<link rel="preload" as="style" crossorigin href="/${name}">`),
       ]
       // the landing's store badges, in the language LangContext will pick
@@ -65,7 +74,8 @@ function soilcueHtml() {
     },
     closeBundle() {
       if (!building) return
-      const base = readFileSync(join(outDir, 'index.html'), 'utf8')
+      const home = readFileSync(join(outDir, 'index.html'), 'utf8')
+      const base = home
         .replace(/<title>[\s\S]*?<\/title>/, '')
         .replace(/<meta\s+(name="(description|theme-color|twitter:[^"]*)"|property="og:[^"]*")[^>]*>/g, '')
         .replace(/<link\s[^>]*(rel="(canonical|preconnect)"|href="https:)[^>]*>/g, '')
@@ -91,6 +101,8 @@ function soilcueHtml() {
         mkdirSync(join(outDir, path), { recursive: true })
         writeFileSync(join(outDir, path, 'index.html'), withSplash(base.replace('</head>', () => `  ${[...tags, ...preload[path]].join('\n    ')}\n  </head>`)))
       }
+      // after the Soilcue pages are made from it, so that they don't get these
+      writeFileSync(join(outDir, 'index.html'), home.replace('</head>', () => `  ${homePreload.join('\n    ')}\n  </head>`))
     },
   }
 }

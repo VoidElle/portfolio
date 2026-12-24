@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import en from '../assets/lang/en.json';
+import type en from '../assets/lang/en.json';
 
 export type Lang = 'en' | 'it';
 

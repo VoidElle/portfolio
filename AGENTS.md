@@ -10,7 +10,7 @@ There is **no styled-components** and no styled-components dependency - styling 
 
 ```bash
 npm run dev       # Start dev server at http://localhost:5173
-npm run build     # Type-check (tsc) then bundle (vite build) → dist/
+npm run build     # Icon check, type-check (tsc), then bundle (vite build) → dist/
 npm run preview   # Serve the dist/ build locally
 ```
 
@@ -20,8 +20,9 @@ No test suite exists. Build validation is `tsc && vite build`.
 
 ```
 src/
-  main.tsx          # Entry point: mounts <App />
-  App.tsx           # LangProvider + BrowserRouter + the route tree
+  main.tsx          # Entry point: loads the portfolio chunk before the first render (not on /soilcue), mounts <App />
+  App.tsx           # LangProvider + BrowserRouter: PortfolioApp or SoilcueApp
+  PortfolioApp.tsx  # The portfolio's routes and translations, a chunk the Soilcue pages never load
   pages/            # Routed pages, default exports
     Home.tsx        # The single scrollable column (index route)
     CaseStudy.tsx   # /projects/:slug, resolves via getCaseStudy
@@ -30,7 +31,7 @@ src/
     CaseStudyHeader.tsx  # Case study title, meta badges, links, cover image
     CaseStudySection.tsx # One numbered case study section (body, bullets, callout)
   hooks/            # useInView, useDocumentTitle, useContactForm, useGithubContributions, useLeetCode
-  context/          # LangContext (en/it i18n, lazy-loads it.json)
+  context/          # LangContext (language choice), TranslationsProvider (t(), lazy-loads it.json)
   data/             # Pure TS data files - single source of truth for content
     caseStudies.ts  # CaseStudy[] + getCaseStudy(slug)
   styles/tailwind.css  # Tailwind import + @theme tokens + keyframes
@@ -54,7 +55,7 @@ All editable content lives in `src/data/`. **Never hardcode content in component
 | `src/data/achievements.ts` | Achievement entries `{ id, year?, title, subtitle, dotColor?, detailsKey, chips[] }` |
 | `src/data/skills.ts` | Skill groups `{ id, labelKey, icon, items[] }` |
 | `src/data/stats.ts` | `GITHUB_USERNAME`, `LEETCODE_USERNAME`, `LEETCODE_URL`, `COMPETITIVE_PROFILES` |
-| `src/data/techIcons.ts` | `TECH_ICONS` map: tech label → icon class |
+| `src/data/techIcons.ts` | `TECH_ICONS` map: tech label → icon class (new icon: see Icons) |
 | `src/data/endpoints.ts` | `CONTACT_FORM_ENDPOINT` (Formspree) |
 
 Images are imported at the top of `portfolio.ts` from `src/assets/`.
@@ -157,7 +158,7 @@ case-study pill. Four steps:
 
 ## Routing Conventions
 
-Routes are defined in `src/App.tsx` using nested `<Route>` syntax under a layout route.
+Portfolio routes are defined in `src/PortfolioApp.tsx` using nested `<Route>` syntax under a layout route.
 `src/components/RootLayout.tsx` owns the theme state and renders `Nav` plus the shared content
 wrapper (`max-w-[860px] w-11/12 mx-auto`) around an `<Outlet />`:
 
@@ -185,7 +186,7 @@ The WCAG 2.2 AA badge and `/soilcue/accessibility` are a claim: if a check finds
 Update the date in the statement (`content.ts`) after every major change.
 The landing's plants and soil bands are SVG files in `src/soilcue/plants/`, written by `node scripts/soilcue-plants.mjs <folder of Penpot exports>`: don't edit them by hand. After new soil files, update the band table in `Art.tsx`.
 `splash.html` is the loader of both Soilcue pages, inlined by the plugin below (build and dev); `SoilcueApp` dismisses it.
-The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or fonts and icons go missing.
+The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags; links from Soilcue to the portfolio must be plain `<a>` (full load) or the Google Fonts go missing. It also adds the portfolio chunk's preloads to `dist/index.html`, and only there. Whatever `main.tsx` or `tailwind.css` import reaches the Soilcue pages too: keep portfolio-only code under `PortfolioApp.tsx`.
 Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
 `"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.
 **TODO at release:** in `src/soilcue/stores.ts` set the real store links (App Store ID is a placeholder, Play ID is the draft one), then `RELEASED = true` (until then the badges are not links).
@@ -238,6 +239,13 @@ Implemented in `App.tsx` with a single `theme` state (`'dark' | 'light'`).
 - **`src/components/Title.tsx`** is currently **unused** (the port moved headings inline). It can be
   removed; do not add new `<Title>` usages.
 
+## Icons
+
+Font Awesome 6.4.0 and Devicon 2.17.0 are self-hosted fonts cut down to the icons in use (`src/assets/fonts/`).
+Write classes in full: `fas fa-x`, `fab fa-x`, `devicon-x-plain colored`. Font Awesome utilities (`fa-spin`, `fa-lg`...) are not included.
+After using a new icon, run `node scripts/icons.mjs` (needs network and Python with `pip install fonttools brotli`) and commit
+the generated files. `npm run build` fails if an icon is missing.
+
 ## External Integrations
 
 | Service | Where | Purpose |
@@ -254,11 +262,15 @@ integration**. Do not point it at a different provider.
 
 | File | Role |
 |---|---|
-| `src/App.tsx` | Provider + BrowserRouter + the route tree |
+| `src/App.tsx` | Provider + BrowserRouter: portfolio or Soilcue |
+| `src/PortfolioApp.tsx` | Portfolio route tree and translations |
+| `src/styles/icons.css` | Generated icon rules, do not edit |
+| `scripts/icons.mjs` | Builds the icon fonts and `icons.css` |
 | `src/components/RootLayout.tsx` | Layout route: theme state + Nav + content wrapper + `<Outlet />` |
 | `src/pages/Home.tsx` / `src/pages/CaseStudy.tsx` | The two routed pages (scroll column / `/projects/:slug`) |
 | `src/hooks/useDocumentTitle.ts` | Sets `document.title` for a page, restores it on cleanup |
-| `src/context/LangContext.tsx` | `useLang()` / `t()` i18n |
+| `src/context/LangContext.tsx` | Language choice, for portfolio and Soilcue |
+| `src/context/TranslationsProvider.tsx` | `t()` and the portfolio's translations |
 | `src/data/portfolio.ts` | All project entries |
 | `src/data/caseStudies.ts` | Case study pages + `getCaseStudy(slug)` |
 | `src/data/timeline.ts` | Work experience entries |
