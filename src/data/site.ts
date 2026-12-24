@@ -1,4 +1,5 @@
-import heroBackground from '../assets/heroCodeBackground.jpeg';
+import avatar from '../assets/avatar.jpeg';
+import heroBackground from '../assets/heroCodeBackground.avif';
 
 export interface SocialLink {
     id: string;
@@ -10,7 +11,7 @@ export interface SocialLink {
 export const SITE = {
     name: "Luca Del Corona",
     heroBackground,
-    avatar: "https://avatars.githubusercontent.com/u/26171008?s=200&v=4", // GitHub profile picture (VoidElle); null -> gradient initials fallback
+    avatar: avatar as string | null,        // copy of the GitHub profile picture (VoidElle), update by hand; null -> gradient initials fallback
     resumeUrl: null as string | null,       // download link; hide button when null
     email: "info@lucadelcorona.com",
     socials: [

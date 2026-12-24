@@ -16,7 +16,7 @@ const SOILCUE_PAGES = [
 // Vercel serves these files before the SPA rewrite.
 // They also carry an inline loader (splash.html), so it shows before any script or font.
 function soilcueHtml() {
-  let outDir, building, splashFile, preload, homePreload
+  let outDir, building, splashFile, preload, homePreload, heroPreload
   // The built stylesheet moves below the loader: in the head it would hold back the first paint.
   const withSplash = html => {
     let styles = ''
@@ -47,12 +47,20 @@ function soilcueHtml() {
       const app = chunk('/src/soilcue/SoilcueApp.tsx')
       // the portfolio is lazy only to spare the Soilcue pages: its own HTML asks for it at once
       const portfolio = chunk('/src/PortfolioApp.tsx')
-      homePreload = [...modules(portfolio), ...[...portfolio.viteMetadata.importedCss].map(name => `<link rel="stylesheet" crossorigin href="/${name}">`)]
       const url = name => {
         const file = files.find(f => f.type === 'asset' && f.names.includes(name))
         if (!file) throw new Error(`soilcue-html: ${name} is not in the bundle`)
         return `/${file.fileName}`
       }
+      // no font preloads: measured, they delay the first paint on a slow phone
+      homePreload = [
+        ...modules(portfolio),
+        ...[...portfolio.viteMetadata.importedCss].map(name => `<link rel="stylesheet" crossorigin href="/${name}">`),
+      ]
+      // dist/index.html also answers /projects, which has no hero image: ask for it on the home only
+      heroPreload = `<script>if (location.pathname === '/') {
+      var hero = document.createElement('link'); hero.rel = 'preload'; hero.as = 'image'; hero.fetchPriority = 'high'; hero.href = '${url('heroCodeBackground.avif')}'; document.head.appendChild(hero);
+    }</script>`
       const shared = [
         `<link rel="preload" as="font" type="font/woff2" crossorigin href="${url('Gabarito.woff2')}">`,
         ...modules(app),
@@ -102,7 +110,10 @@ function soilcueHtml() {
         writeFileSync(join(outDir, path, 'index.html'), withSplash(base.replace('</head>', () => `  ${[...tags, ...preload[path]].join('\n    ')}\n  </head>`)))
       }
       // after the Soilcue pages are made from it, so that they don't get these
-      writeFileSync(join(outDir, 'index.html'), home.replace('</head>', () => `  ${homePreload.join('\n    ')}\n  </head>`))
+      // the hero script goes before the stylesheet, which would otherwise delay it
+      writeFileSync(join(outDir, 'index.html'), home
+        .replace('<script type="module"', tag => `${heroPreload}\n    ${tag}`)
+        .replace('</head>', () => `  ${homePreload.join('\n    ')}\n  </head>`))
     },
   }
 }

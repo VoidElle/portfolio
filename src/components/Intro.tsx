@@ -23,6 +23,7 @@ const Intro: React.FC = () => {
                         alt=""
                         width={1400}
                         height={350}
+                        fetchPriority="high"
                         className="absolute inset-0 h-full w-full object-cover"
                     />
                 </div>
