@@ -17,7 +17,7 @@ A modern, responsive portfolio website showcasing my journey as an Android Nativ
 - **📱 Fully Responsive**: Optimized experience across all devices and screen sizes
 - **♿ Accessible**: WCAG compliant with semantic HTML and proper ARIA labels
 - **🔍 SEO Optimized**: Structured data and meta tags for better discoverability
-- **📊 Analytics Ready**: Integrated with Vercel Analytics and Speed Insights
+- **📊 Analytics Ready**: Cloudflare Web Analytics, enabled from the Cloudflare dashboard
 
 ## 🛠️ Tech Stack
 
@@ -37,8 +37,7 @@ A modern, responsive portfolio website showcasing my journey as an Android Nativ
 - **TypeScript 5** - Static type checking
 
 ### Monitoring
-- **Vercel Analytics** - Privacy-friendly website analytics
-- **Vercel Speed Insights** - Real-time performance metrics
+- **Cloudflare Web Analytics** - Page views and Core Web Vitals, without cookies
 
 ## 📂 Project Structure
 ```

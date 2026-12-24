@@ -1,9 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
-import { SpeedInsights } from "@vercel/speed-insights/react";
-import { Analytics } from "@vercel/analytics/react";
-
 import App from './App';
 
 import './styles/tailwind.css';
@@ -16,8 +13,6 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-        <SpeedInsights />
-        <Analytics />
         <App />
     </React.StrictMode>
 );

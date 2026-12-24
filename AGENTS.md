@@ -20,7 +20,7 @@ No test suite exists. Build validation is `tsc && vite build`.
 
 ```
 src/
-  main.tsx          # Entry point: mounts <SpeedInsights />, <Analytics />, <App />
+  main.tsx          # Entry point: mounts <App />
   App.tsx           # LangProvider + BrowserRouter + the route tree
   pages/            # Routed pages, default exports
     Home.tsx        # The single scrollable column (index route)
@@ -243,8 +243,7 @@ Implemented in `App.tsx` with a single `theme` state (`'dark' | 'light'`).
 | Service | Where | Purpose |
 |---|---|---|
 | Formspree | `src/data/endpoints.ts` → `useContactForm` | Contact form submissions |
-| Vercel Analytics | `src/main.tsx` | Page-view analytics |
-| Vercel Speed Insights | `src/main.tsx` | Performance monitoring |
+| Cloudflare Web Analytics | Cloudflare dashboard (script injected at the edge, not in the repo) | Page views and Core Web Vitals |
 | GitHub contributions API | `src/hooks/useGithubContributions.ts` (`github-contributions-api.jogruber.de`, user `VoidElle`) | Stats calendar, total, streak |
 | LeetCode API | `src/hooks/useLeetCode.ts` (`alfa-leetcode-api.onrender.com`) | Stats card; gated by `LEETCODE_USERNAME`, currently empty |
 

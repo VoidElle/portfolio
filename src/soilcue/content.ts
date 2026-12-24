@@ -130,7 +130,7 @@ const en = {
     privacy: {
         documentTitle: 'Soilcue privacy policy',
         title: 'Soilcue privacy policy',
-        updated: 'Last updated: 22 December 2026',
+        updated: 'Last updated: 24 December 2026',
         lead: 'Soilcue collects no data.',
         intro: 'There is no account, no ads, no analytics, and the app does not connect to the internet.',
         sections: [
@@ -140,7 +140,7 @@ const en = {
             ['Your phone\'s own backup', 'If iCloud or Google backup is on, your phone may include the app\'s data in it. That backup belongs to your account and we have no access to it. You manage it in your phone\'s settings.'],
             ['Deleting your data', 'Delete a plant in the app, or uninstall the app to remove everything from your phone. Files you exported, and your phone\'s backups, stay until you delete them.'],
             ['The stores', 'Apple and Google may give us aggregate figures, such as downloads and crashes, according to your settings and their own policies. The app itself sends nothing.'],
-            ['This website', 'This policy is about the app. This website is hosted by Vercel and uses Vercel\'s tools to count visits, without cookies, and to measure page speed with anonymous data. The app does none of this.'],
+            ['This website', 'This policy is about the app. This website is hosted by Vercel and delivered through Cloudflare. It uses Cloudflare\'s tools to count visits, without cookies, and to measure page speed with anonymous data. The app does none of this.'],
             ['Changes', 'If the app ever starts to handle data in a different way, this page changes before that version is released.'],
         ],
         contact: 'Contact',
@@ -274,7 +274,7 @@ const it: typeof en = {
     privacy: {
         documentTitle: 'Informativa sulla privacy di Soilcue',
         title: 'Informativa sulla privacy di Soilcue',
-        updated: 'Ultimo aggiornamento: 22 dicembre 2026',
+        updated: 'Ultimo aggiornamento: 24 dicembre 2026',
         lead: 'Soilcue non raccoglie nessun dato.',
         intro: 'Non c\'è un account, non ci sono pubblicità né analisi, e l\'app non si collega a internet.',
         sections: [
@@ -284,7 +284,7 @@ const it: typeof en = {
             ['Il backup del telefono', 'Se il backup di iCloud o di Google è attivo, il telefono può includere i dati dell\'app. Quel backup appartiene al tuo account e noi non vi abbiamo accesso. Lo gestisci dalle impostazioni del telefono.'],
             ['Cancellare i dati', 'Elimina una pianta nell\'app, oppure disinstalla l\'app per togliere tutto dal telefono. I file esportati e i backup del telefono restano finché non li elimini.'],
             ['Gli store', 'Apple e Google possono darci dati aggregati, come download e arresti anomali, secondo le tue impostazioni e le loro informative. L\'app non invia nulla.'],
-            ['Questo sito', 'Questa informativa riguarda l\'app. Il sito è ospitato da Vercel e usa gli strumenti di Vercel per contare le visite, senza cookie, e per misurare la velocità delle pagine con dati anonimi. L\'app non fa nulla di tutto questo.'],
+            ['Questo sito', 'Questa informativa riguarda l\'app. Il sito è ospitato da Vercel e distribuito tramite Cloudflare. Usa gli strumenti di Cloudflare per contare le visite, senza cookie, e per misurare la velocità delle pagine con dati anonimi. L\'app non fa nulla di tutto questo.'],
             ['Modifiche', 'Se un giorno l\'app tratterà i dati in modo diverso, questa pagina cambierà prima di pubblicare quella versione.'],
         ],
         contact: 'Contatti',
