@@ -19,6 +19,7 @@ import dabEsyboxLocalBridgeImage from "../assets/projects/dabEsyboxLocalBridge.w
 import hassTtsFallbackImage from "../assets/projects/hassTtsFallback.svg";
 import tuscanyCupCheckerImage from "../assets/projects/tuscanyCupChecker.webp";
 import avvaleLogomark from "../assets/projects/avvaleLogomark.png";
+import hassOpenEcovacsImage from "../assets/projects/hassOpenEcovacs.webp";
 
 // Display order of the groups on the all-projects page.
 export const PROJECT_CATEGORIES = ['mobile', 'smart-home', 'libraries', 'web', 'tools'] as const;
@@ -46,6 +47,15 @@ const portfolio: Project[] = [
         imgContain: true,
         stack: ["Flutter", "Dart", "React Native", "Expo", "TypeScript", "Kotlin", "Java", "Jetpack Compose", "Firebase", "Android", "iOS"],
         caseStudy: "avvale-projects"
+    },
+    {
+        id: 21,
+        title: "Hass Open Ecovacs",
+        category: "smart-home",
+        imgUrl: hassOpenEcovacsImage,
+        stack: ["Python", "Home Assistant", "JavaScript"],
+        link: "https://github.com/VoidElle/hass-open-ecovacs",
+        caseStudy: "hass-open-ecovacs"
     },
     {
         id: 20,
@@ -234,7 +244,7 @@ const portfolio: Project[] = [
 ];
 
 // Shown on the home page, in this order: Avvale, the most popular projects, then the newest.
-const FEATURED_IDS = [15, 7, 6, 5, 20, 19];
+const FEATURED_IDS = [15, 7, 6, 5, 21, 20];
 export const featuredProjects = FEATURED_IDS.map((id) => {
     const project = portfolio.find((p) => p.id === id);
     if (!project) throw new Error(`Featured project ${id} not found`);

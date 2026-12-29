@@ -19,6 +19,7 @@ import alphonseClubImage from "../assets/projects/alphonseClub.webp";
 import portfolioImage from "../assets/portfolio.webp";
 import avvaleLogoLight from "../assets/projects/avvaleLogoLight.png";
 import avvaleLogoDark from "../assets/projects/avvaleLogoDark.png";
+import hassOpenEcovacsImage from "../assets/projects/hassOpenEcovacs.webp";
 
 export interface CaseStudySection {
     id: string;
@@ -119,6 +120,47 @@ export const caseStudies: CaseStudy[] = [
                 id: "outcome",
                 titleKey: "caseStudies.avvale-projects.sections.outcome.title",
                 bodyKey: "caseStudies.avvale-projects.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "hass-open-ecovacs",
+        projectId: 21,
+        title: "Hass Open Ecovacs",
+        subtitleKey: "caseStudies.hass-open-ecovacs.subtitle",
+        roleKey: "caseStudies.hass-open-ecovacs.role",
+        stack: ["Python", "Home Assistant", "JavaScript"],
+        coverImg: hassOpenEcovacsImage,
+        coverCaptionKey: "caseStudies.hass-open-ecovacs.coverCaption",
+        sourceUrl: "https://github.com/VoidElle/hass-open-ecovacs",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.hass-open-ecovacs.sections.overview.title",
+                bodyKey: "caseStudies.hass-open-ecovacs.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.hass-open-ecovacs.sections.stack.title",
+                bodyKey: "caseStudies.hass-open-ecovacs.sections.stack.body",
+                calloutKey: "caseStudies.hass-open-ecovacs.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.hass-open-ecovacs.sections.how-it-works.title",
+                bodyKey: "caseStudies.hass-open-ecovacs.sections.how-it-works.body",
+                bulletsKey: "caseStudies.hass-open-ecovacs.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.hass-open-ecovacs.sections.challenges.title",
+                bodyKey: "caseStudies.hass-open-ecovacs.sections.challenges.body",
+                bulletsKey: "caseStudies.hass-open-ecovacs.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.hass-open-ecovacs.sections.outcome.title",
+                bodyKey: "caseStudies.hass-open-ecovacs.sections.outcome.body"
             }
         ]
     },

@@ -43,6 +43,7 @@
     "portfolio": {
         "title": "Portfolio",
         "projects": {
+            "21": { "description": "Integrazione per Home Assistant che sostituisce quella ufficiale Ecovacs e aggiunge pulizia per stanza, video in diretta, pattugliamento e altro per DEEBOT T50 PRO OMNI" },
             "20": { "description": "Libreria Python per leggere e modificare ogni impostazione della tastiera AULA F75 via USB, dongle 2.4G o Bluetooth, senza driver ufficiale" },
             "19": { "description": "Client HTTPS per Expo e React Native che si fida solo dei certificati forniti dall'app, per dispositivi IoT self-signed e host raggiungibili solo via IP" },
             "18": { "description": "Bridge ESP32 ed ESPHome che controlla una pompa DAB Esybox da Home Assistant via Bluetooth, senza cloud e senza interruzioni per manutenzione" },
@@ -240,6 +241,47 @@
             "links": "Link",
             "live": "Live",
             "code": "Sorgente"
+        },
+        "hass-open-ecovacs": {
+            "subtitle": "Un'integrazione per Home Assistant che avvicina un DEEBOT T50 PRO OMNI a ciò che fa l'app Ecovacs.",
+            "summary": "Case study di Open Ecovacs, un fork dell'integrazione ufficiale Ecovacs di Home Assistant con login funzionante, video in diretta, pattugliamento e più impostazioni.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Panoramica del progetto",
+                    "body": "Open Ecovacs è un fork non ufficiale dell'integrazione Ecovacs di Home Assistant, costruito attorno a un robot: il DEEBOT T50 PRO OMNI Gen3. L'integrazione ufficiale non riusciva più a completare la verifica email al login, e le manca molto di ciò che l'app Ecovacs fa con questo modello. Il fork mantiene lo stesso domain, quindi sostituisce quella ufficiale lasciando invariati dispositivi, entità, dashboard e automazioni."
+                },
+                "stack": {
+                    "title": "02. Stack tecnico",
+                    "body": "L'integrazione è scritta in Python a partire dal codice ufficiale di Home Assistant e dalla libreria deebot-client, con una piccola card JavaScript per la dashboard che salva le foto. Il video in diretta usa WebRTC e i test girano su un robot simulato.",
+                    "callout": "Il video va dal robot al browser senza passare da Home Assistant, e la videocamera del robot è accesa solo mentre qualcuno sta guardando."
+                },
+                "how-it-works": {
+                    "title": "03. Come funziona",
+                    "body": "La maggior parte delle aggiunte è ricavata dai comandi che l'app Ecovacs invia al robot.",
+                    "bullets": [
+                        "Il login segue il flusso dell'app attuale, compreso il controllo di rischio con codice via email.",
+                        "Le nuove impostazioni compaiono come entità solo se il robot risponde.",
+                        "Le azioni coprono l'ordine delle stanze, la pulizia a zone e lo spostamento verso un punto, insieme ai pulsanti di pattugliamento e guida.",
+                        "Il video in diretta supporta il microfono, e una card della dashboard salva un fotogramma come foto."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Sfide e decisioni",
+                    "body": "Un fork di un'integrazione core deve restare vicino all'originale e fare attenzione a una macchina che si muove.",
+                    "bullets": [
+                        "Un branch upstream conserva copie non modificate dell'integrazione ufficiale, così le nuove versioni di Home Assistant si possono unire.",
+                        "Pattugliamento e spostamento verso un punto vengono rifiutati mentre il robot o la stazione sono occupati, come fa l'app.",
+                        "La libreria per il video viene installata solo se è impostato il PIN video, così un'installazione fallita non blocca il robot.",
+                        "La documentazione indica per ognuna delle 39 funzioni dell'app se è stata davvero provata sul robot reale."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Risultato",
+                    "body": "Open Ecovacs è rilasciata con licenza GPL-3.0-or-later e installabile tramite HACS come repository personalizzato. Il nuovo login e il video in diretta sono confermati su un'installazione reale, mentre molte delle impostazioni aggiunte devono ancora essere provate da Home Assistant."
+                }
+            }
         },
         "open-aula-f75-api": {
             "subtitle": "Una libreria Python che controlla la tastiera AULA F75 via USB, 2.4G e Bluetooth, senza il driver ufficiale.",

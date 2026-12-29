@@ -43,6 +43,7 @@
     "portfolio": {
         "title": "Portfolio",
         "projects": {
+            "21": { "description": "Home Assistant integration that replaces the official Ecovacs one and adds room cleaning, camera live view, patrol and more for the DEEBOT T50 PRO OMNI" },
             "20": { "description": "Python library to read and change every setting of the AULA F75 keyboard over USB, the 2.4G dongle or Bluetooth, no official driver needed" },
             "19": { "description": "HTTPS client for Expo and React Native that trusts only the certificates you ship, for self-signed IoT devices and IP-only hosts" },
             "18": { "description": "ESP32 and ESPHome bridge that controls a DAB Esybox pump from Home Assistant over Bluetooth, with no cloud and no maintenance outages" },
@@ -240,6 +241,47 @@
             "links": "Links",
             "live": "Live",
             "code": "Source"
+        },
+        "hass-open-ecovacs": {
+            "subtitle": "A Home Assistant integration that brings a DEEBOT T50 PRO OMNI closer to what the Ecovacs app can do.",
+            "summary": "Case study of Open Ecovacs, a fork of the official Home Assistant Ecovacs integration with a working login, live view, patrol and more settings.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "Open Ecovacs is an unofficial fork of the Ecovacs integration of Home Assistant, built around one robot: the DEEBOT T50 PRO OMNI Gen3. The official integration could no longer complete the email verification at login, and it lacks much of what the Ecovacs app does with this model. The fork keeps the same domain, so it replaces the official one while devices, entities, dashboards and automations stay as they are."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "The integration is written in Python on top of the official Home Assistant code and the deebot-client library, with a small JavaScript dashboard card to save photos. The live view uses WebRTC, and the tests run against a simulated robot.",
+                    "callout": "The video goes from the robot to the browser without passing through Home Assistant, and the camera of the robot runs only while somebody is watching."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "Most additions were built from the commands the Ecovacs app sends to the robot.",
+                    "bullets": [
+                        "Login follows the flow of the current app, including the risk check with an emailed code.",
+                        "New settings appear as entities only if the robot answers them.",
+                        "Actions cover room sequence, zone cleaning and going to a point, next to patrol and drive buttons.",
+                        "The live view supports the microphone, and a dashboard card saves a frame as a photo."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "A fork of a core integration has to stay close to its origin and be careful with a machine that moves.",
+                    "bullets": [
+                        "An upstream branch holds unmodified copies of the official integration, so new Home Assistant versions can be merged.",
+                        "Patrol and go to a point are refused while the robot or the station is busy, as the app does.",
+                        "The library for the live view is installed only when the video PIN is set, so a failed install cannot take the robot down.",
+                        "The documentation states for each of the 39 app features whether it was actually tried on the real robot."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "Open Ecovacs is released under GPL-3.0-or-later and installable through HACS as a custom repository. The new login and the live view are confirmed on a real setup, while many of the added settings are still to be tried from Home Assistant."
+                }
+            }
         },
         "open-aula-f75-api": {
             "subtitle": "A Python library that controls the AULA F75 keyboard over USB, 2.4G and Bluetooth, without the official driver.",
