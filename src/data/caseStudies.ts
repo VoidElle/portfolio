@@ -20,6 +20,7 @@ import portfolioImage from "../assets/portfolio.webp";
 import avvaleLogoLight from "../assets/projects/avvaleLogoLight.png";
 import avvaleLogoDark from "../assets/projects/avvaleLogoDark.png";
 import hassOpenEcovacsImage from "../assets/projects/hassOpenEcovacs.webp";
+import soilcueImage from "../assets/projects/soilcue.webp";
 
 export interface CaseStudySection {
     id: string;
@@ -120,6 +121,47 @@ export const caseStudies: CaseStudy[] = [
                 id: "outcome",
                 titleKey: "caseStudies.avvale-projects.sections.outcome.title",
                 bodyKey: "caseStudies.avvale-projects.sections.outcome.body"
+            }
+        ]
+    },
+    {
+        slug: "soilcue",
+        projectId: 22,
+        title: "Soilcue",
+        subtitleKey: "caseStudies.soilcue.subtitle",
+        roleKey: "caseStudies.soilcue.role",
+        stack: ["Flutter", "Dart", "SQLite", "Android", "iOS"],
+        coverImg: soilcueImage,
+        coverCaptionKey: "caseStudies.soilcue.coverCaption",
+        liveUrl: "https://soilcue.lucadelcorona.com",
+        sections: [
+            {
+                id: "overview",
+                titleKey: "caseStudies.soilcue.sections.overview.title",
+                bodyKey: "caseStudies.soilcue.sections.overview.body"
+            },
+            {
+                id: "stack",
+                titleKey: "caseStudies.soilcue.sections.stack.title",
+                bodyKey: "caseStudies.soilcue.sections.stack.body",
+                calloutKey: "caseStudies.soilcue.sections.stack.callout"
+            },
+            {
+                id: "how-it-works",
+                titleKey: "caseStudies.soilcue.sections.how-it-works.title",
+                bodyKey: "caseStudies.soilcue.sections.how-it-works.body",
+                bulletsKey: "caseStudies.soilcue.sections.how-it-works.bullets"
+            },
+            {
+                id: "challenges",
+                titleKey: "caseStudies.soilcue.sections.challenges.title",
+                bodyKey: "caseStudies.soilcue.sections.challenges.body",
+                bulletsKey: "caseStudies.soilcue.sections.challenges.bullets"
+            },
+            {
+                id: "outcome",
+                titleKey: "caseStudies.soilcue.sections.outcome.title",
+                bodyKey: "caseStudies.soilcue.sections.outcome.body"
             }
         ]
     },

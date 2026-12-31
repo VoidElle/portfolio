@@ -20,9 +20,9 @@ No test suite exists. Build validation is `tsc && vite build`.
 
 ```
 src/
-  main.tsx          # Entry point: hydrates a prerendered Soilcue page, else loads the portfolio chunk (not on /soilcue) and renders <App />
-  App.tsx           # LangProvider + BrowserRouter: PortfolioApp or SoilcueApp
-  PortfolioApp.tsx  # The portfolio's routes and translations, a chunk the Soilcue pages never load
+  main.tsx          # Entry point: renders <App />
+  App.tsx           # LangProvider + BrowserRouter + PortfolioApp
+  PortfolioApp.tsx  # Routes and translations
   pages/            # Routed pages, default exports
     Home.tsx        # The single scrollable column (index route)
     CaseStudy.tsx   # /projects/:slug, resolves via getCaseStudy
@@ -59,7 +59,7 @@ All editable content lives in `src/data/`. **Never hardcode content in component
 | `src/data/endpoints.ts` | `CONTACT_FORM_ENDPOINT` (Formspree) |
 
 Images are imported at the top of `portfolio.ts` from `src/assets/`.
-Projects are ordered newest-first by descending `id` (current highest: `14`).
+Projects are ordered newest-first by descending `id` (current highest: `22`).
 `timeline.ts` holds ids `0`-`2`; `achievements.ts` holds ids `3`-`9` (education ids `3`/`4`, certifications `5`-`9`). `year` is optional - certifications render without a date.
 
 ### Adding a Portfolio Project
@@ -68,7 +68,7 @@ Projects are ordered newest-first by descending `id` (current highest: `14`).
    ```ts
    import myProjectImage from "../assets/projects/myProject.webp";
    ```
-3. Prepend a new object to the array with `id` = current highest `id` + 1 (currently `15`):
+3. Prepend a new object to the array with `id` = current highest `id` + 1 (currently `23`):
    ```ts
    {
        id: 13,
@@ -177,31 +177,11 @@ Pages are default-exported components in `src/pages/`. `Home` is the scroll colu
 reads `useParams().slug`, resolves it with `getCaseStudy`, and renders the `caseStudies.notFound.*`
 fallback when the slug is unknown. Each page renders its own `Footer`; the layout does not.
 
-`/soilcue` (landing of the Soilcue app), `/soilcue/privacy` and `/soilcue/accessibility` sit outside `RootLayout`: one lazy route
-`soilcue/*` loads `src/soilcue/SoilcueApp.tsx`, which has its own nav, footer and always-light colours.
-Everything for it lives in `src/soilcue/` (EN/IT copy in `content.ts`, not in `en.json`; plain CSS in
-`soilcue.css`, excluded from the Tailwind scan). The privacy text is a word-for-word copy of
-`soilcue-app/docs/privacy/privacy-{en,it}.md`: change both together.
-The WCAG 2.2 AA badge and `/soilcue/accessibility` are a claim: if a check finds a violation, remove both until fixed.
-Update the date in the statement (`content.ts`) after every major change.
-The landing's plants and soil bands are SVG files in `src/soilcue/plants/`, written by `node scripts/soilcue-plants.mjs <folder of Penpot exports>`: don't edit them by hand. After new soil files, update the band table in `Art.tsx`.
-The three Soilcue pages are prerendered at build time in both languages (`prerender.tsx`, an SSR build run by the plugin below):
-English in `#root`, Italian in `<template id="sc-it">`. `boot.html` is inlined around them: before the first paint it swaps the
-language (same rule as `LangContext`), puts the page at its anchor or saved place, and covers it with the splash (logo)
-until Gabarito and the first screen's pictures are there, or 3 s have passed. The splash does not wait for React; under it
-the page is `inert` and `.sc-splashing` pauses the entrances (`window.scOpened` resolves when it lets go). Text must never
-be seen in a stand-in font: keep `font-display: fallback` and the high-priority preload. `boot.html` also keeps button presses made before
-hydration, and shows an alert if a script does not arrive. Rules that follow: render must not read `window`, `document`,
-storage or anything else that differs between the build and the browser (use effects); both App and prerender use
-`AppRoutes`, so change the tree there; anything already painted must not be hidden again by an effect (see `useReveal.ts`);
-without JavaScript the page is read in English (the `<noscript>` style in `boot.html`). The dev server does not prerender:
-check hydration on a build (`NODE_ENV=development npx vite build --mode development` shows the warnings in full).
-Their stylesheets are inlined below the splash (ahead of it they would delay its first paint), each followed by a `disabled` link that stops Vite's loader from fetching it again: keep the pair.
-The `email_off` comments stop Cloudflare from rewriting the email addresses, which would break hydration: keep them around the page.
-The `soilcueHtml` plugin in `vite.config.js` writes `dist/soilcue{,/privacy,/accessibility}/index.html` with their own meta and no third-party tags, with the prerendered page; links from Soilcue to the portfolio are plain `<a>` (full load). It also adds the portfolio's preloads to `dist/index.html`, and only there: chunk, CSS and, on `/` alone, the hero image (inline script). Space Grotesk and Parkinsans are self-hosted (`src/styles/fonts.css`, imported by `RootLayout`). Whatever `main.tsx` or `tailwind.css` import reaches the Soilcue pages too: keep portfolio-only code under `PortfolioApp.tsx`.
-Motion: CSS only, at-rest is the default. Scroll entrances: mark an element `data-anim="reveal"` (rise) or
-`"enter"` (its drawing's animation); `useReveal.ts` hides only what starts below the screen.
-**TODO at release:** in `src/soilcue/stores.ts` set the real store links (App Store ID is a placeholder, Play ID is the draft one), then `RELEASED = true` (until then the badges are not links).
+The Soilcue app has its own site and repository (`soilcue-website`, https://soilcue.lucadelcorona.com). Here it is only a project;
+`vercel.json` redirects `/soilcue/*` there for good: keep the redirect, old links and shared previews use it.
+
+The `heroPreload` plugin in `vite.config.js` asks for the hero image early, on `/` alone (inline script). Space Grotesk and Parkinsans are
+self-hosted (`src/styles/fonts.css`, imported by `RootLayout`).
 
 `vercel.json` rewrites all paths to `/` to support client-side routing on Vercel. Deep links to
 `/projects/:slug` already work - do not edit the rewrites.
@@ -274,14 +254,14 @@ integration**. Do not point it at a different provider.
 
 | File | Role |
 |---|---|
-| `src/App.tsx` | Provider + BrowserRouter: portfolio or Soilcue |
+| `src/App.tsx` | Language provider + BrowserRouter |
 | `src/PortfolioApp.tsx` | Portfolio route tree and translations |
 | `src/styles/icons.css` | Generated icon rules, do not edit |
 | `scripts/icons.mjs` | Builds the icon fonts and `icons.css` |
 | `src/components/RootLayout.tsx` | Layout route: theme state + Nav + content wrapper + `<Outlet />` |
 | `src/pages/Home.tsx` / `src/pages/CaseStudy.tsx` | The two routed pages (scroll column / `/projects/:slug`) |
 | `src/hooks/useDocumentTitle.ts` | Sets `document.title` for a page, restores it on cleanup |
-| `src/context/LangContext.tsx` | Language choice, for portfolio and Soilcue |
+| `src/context/LangContext.tsx` | Language choice |
 | `src/context/TranslationsProvider.tsx` | `t()` and the portfolio's translations |
 | `src/data/portfolio.ts` | All project entries |
 | `src/data/caseStudies.ts` | Case study pages + `getCaseStudy(slug)` |
@@ -289,4 +269,4 @@ integration**. Do not point it at a different provider.
 | `src/data/achievements.ts` | Education/achievement entries |
 | `src/data/site.ts` | Site identity + social links |
 | `src/styles/tailwind.css` | Tailwind entry + `@theme` tokens + keyframes |
-| `vercel.json` | SPA rewrite rule for Vercel |
+| `vercel.json` | SPA rewrite and `/soilcue` redirect for Vercel |

@@ -43,6 +43,9 @@
     "portfolio": {
         "title": "Portfolio",
         "projects": {
+            "22": {
+                "description": "App per la cura delle piante che ti ricorda quando annaffiare e impara i tempi di ognuna, senza account e senza connessione a internet"
+            },
             "21": { "description": "Integrazione per Home Assistant che sostituisce quella ufficiale Ecovacs e aggiunge pulizia per stanza, video in diretta, pattugliamento e altro per DEEBOT T50 PRO OMNI" },
             "20": { "description": "Libreria Python per leggere e modificare ogni impostazione della tastiera AULA F75 via USB, dongle 2.4G o Bluetooth, senza driver ufficiale" },
             "19": { "description": "Client HTTPS per Expo e React Native che si fida solo dei certificati forniti dall'app, per dispositivi IoT self-signed e host raggiungibili solo via IP" },
@@ -241,6 +244,49 @@
             "links": "Link",
             "live": "Live",
             "code": "Sorgente"
+        },
+        "soilcue": {
+            "subtitle": "Un'app per iPhone e Android che ti ricorda quando annaffiare le piante e impara da quello che fai.",
+            "summary": "Case study di Soilcue, un'app Flutter per la cura delle piante con un calendario che si adatta a ogni pianta, funziona offline e non raccoglie dati.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Panoramica del progetto",
+                    "body": "Soilcue è un'app per annaffiare le piante di casa, in italiano e in inglese. I promemoria fissi spesso sbagliano: il calendario dice venerdì ma la terra è ancora bagnata, e si finisce per ignorarlo. Soilcue parte da una stima e lascia che ogni pianta la corregga. Non ci sono account né pubblicità, e l'app non si collega a internet."
+                },
+                "stack": {
+                    "title": "02. Stack tecnico",
+                    "body": "L'app è scritta in Flutter con Riverpod e go_router, e tiene i dati sul telefono con Drift, basato su SQLite. Il sito è un progetto a parte: pagine statiche generate con Astro e servite da Cloudflare.",
+                    "callout": "Il codice ha tre livelli, e le regole di annaffiatura sono Dart puro, senza Flutter. Un test fallisce se i livelli si mescolano."
+                },
+                "how-it-works": {
+                    "title": "03. Come funziona",
+                    "body": "Ogni pianta trova il suo intervallo da ciò che viene segnato.",
+                    "bullets": [
+                        "Specie, dimensione e materiale del vaso e luce decidono la prima stima.",
+                        "\"Annaffiata\" fa ripartire il conto da quel giorno, mentre \"Terra ancora umida\" sposta il promemoria e allunga un po' l'intervallo.",
+                        "D'inverno gli intervalli si allungano, e piante come i lithops possono riposare per mesi senza promemoria.",
+                        "Una sola notifica al giorno copre tutte le piante che hanno sete, e si può rispondere senza aprire l'app.",
+                        "Piante e storico si possono esportare in un file e importare su un altro telefono."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Sfide e decisioni",
+                    "body": "Un'app che impara da sola deve restare prevedibile, e utilizzabile da tutti.",
+                    "bullets": [
+                        "Ogni schermata è stata disegnata prima in Penpot, poi confrontata con il disegno dai golden test.",
+                        "Il mutation testing cambia apposta le regole per verificare che i test se ne accorgano: intercettano circa il 96% delle modifiche.",
+                        "Più di 70 percorsi end-to-end girano su ciascuna piattaforma, su simulatore ed emulatore.",
+                        "Sono supportati lettori di schermo, tastiera, testo grande e movimento ridotto, e un'impostazione rende più marcati contorni e stati.",
+                        "Il layout si adatta a tablet e pieghevoli in base alla dimensione della finestra, mai al dispositivo."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Risultato",
+                    "body": "La versione 1.0.0 è quasi pronta per App Store e Google Play. Il sito è già online, in italiano e in inglese."
+                }
+            }
         },
         "hass-open-ecovacs": {
             "subtitle": "Un'integrazione per Home Assistant che avvicina un DEEBOT T50 PRO OMNI a ciò che fa l'app Ecovacs.",

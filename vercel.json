@@ -1,4 +1,7 @@
 {
+    "redirects": [
+        {"source": "/soilcue/:path*", "destination": "https://soilcue.lucadelcorona.com/:path*", "permanent": true}
+    ],
     "rewrites": [
         {"source": "/(.*)", "destination": "/"}
     ],

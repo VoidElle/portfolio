@@ -43,6 +43,9 @@
     "portfolio": {
         "title": "Portfolio",
         "projects": {
+            "22": {
+                "description": "Plant care app that reminds you when to water and learns each plant's pace, with no account and no internet connection"
+            },
             "21": { "description": "Home Assistant integration that replaces the official Ecovacs one and adds room cleaning, camera live view, patrol and more for the DEEBOT T50 PRO OMNI" },
             "20": { "description": "Python library to read and change every setting of the AULA F75 keyboard over USB, the 2.4G dongle or Bluetooth, no official driver needed" },
             "19": { "description": "HTTPS client for Expo and React Native that trusts only the certificates you ship, for self-signed IoT devices and IP-only hosts" },
@@ -241,6 +244,49 @@
             "links": "Links",
             "live": "Live",
             "code": "Source"
+        },
+        "soilcue": {
+            "subtitle": "A plant care app for iPhone and Android that reminds you when to water and learns from what you do.",
+            "summary": "Case study of Soilcue, a Flutter plant care app with a watering calendar that adapts to each plant, works offline and collects no data.",
+            "role": "",
+            "coverCaption": " ",
+            "sections": {
+                "overview": {
+                    "title": "01. Project Overview",
+                    "body": "Soilcue is a watering app for house plants, in English and Italian. Fixed reminders are often wrong: the calendar says Friday while the soil is still wet, so people learn to ignore it. Soilcue starts from a guess and lets each plant correct it. There is no account and there are no ads, and the app does not connect to the internet."
+                },
+                "stack": {
+                    "title": "02. Tech Stack",
+                    "body": "The app is written in Flutter with Riverpod and go_router, and keeps its data on the phone with Drift, on top of SQLite. The website is a separate project: static pages built with Astro and served by Cloudflare.",
+                    "callout": "The code has three layers, and the watering rules are plain Dart with no Flutter inside. A test fails if the layers get mixed."
+                },
+                "how-it-works": {
+                    "title": "03. How It Works",
+                    "body": "Each plant finds its own gap from what gets logged.",
+                    "bullets": [
+                        "Species, pot size, material and light set the first guess.",
+                        "\"Watered\" restarts the count from that day, while \"Soil still damp\" moves the reminder and makes the gap a little longer.",
+                        "Gaps get longer in winter, and plants like lithops can rest for whole months without reminders.",
+                        "One notification a day covers all the thirsty plants, and can be answered without opening the app.",
+                        "Plants and history can be exported to a file and imported on another phone."
+                    ]
+                },
+                "challenges": {
+                    "title": "04. Challenges & Decisions",
+                    "body": "An app that learns on its own has to be predictable, and usable by everyone.",
+                    "bullets": [
+                        "Every screen was drawn in Penpot first, then compared with the design by golden tests.",
+                        "Mutation testing changes the rules on purpose to check that the tests notice: they catch about 96% of the changes.",
+                        "More than 70 end-to-end flows run on each platform, on simulator and emulator.",
+                        "Screen readers, keyboard, large text and reduced motion are supported, and one setting makes outlines and states stronger.",
+                        "The layout adapts to tablets and foldables by looking at the window size, never at the device."
+                    ]
+                },
+                "outcome": {
+                    "title": "05. Outcome",
+                    "body": "Version 1.0.0 is almost ready for the App Store and Google Play. The website is already online, in English and Italian."
+                }
+            }
         },
         "hass-open-ecovacs": {
             "subtitle": "A Home Assistant integration that brings a DEEBOT T50 PRO OMNI closer to what the Ecovacs app can do.",

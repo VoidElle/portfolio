@@ -6,7 +6,7 @@ import CaseStudy from "./pages/CaseStudy";
 import Projects from "./pages/Projects";
 import { TranslationsProvider } from "./context/TranslationsProvider";
 
-/** The portfolio's routes and words: a chunk of their own, which the Soilcue pages never ask for. */
+/** The portfolio's routes and words. */
 export default function PortfolioApp() {
     return (
         <TranslationsProvider>

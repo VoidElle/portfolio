@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, sep } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const src = fileURLToPath(new URL('../src/', import.meta.url))
@@ -17,8 +17,7 @@ const fail = message => { console.error(`icons: ${message}`); process.exit(1) }
 function usedIcons() {
   const used = new Set()
   for (const file of readdirSync(src, { recursive: true })) {
-    // Soilcue draws its own art and never loads icons.css
-    if (!/\.tsx?$/.test(file) || file.startsWith(`soilcue${sep}`)) continue
+    if (!/\.tsx?$/.test(file)) continue
     const code = readFileSync(join(src, file), 'utf8')
     if (/\b(fa|devicon)-\$\{/.test(code)) fail(`${file}: icon class built at run time, write it in full`)
     for (const [, devicon, style, fa] of code.matchAll(/(?<![\w-])(?:(devicon-[a-z0-9-]+(?: colored)?)|(?:(fas|fab) )?(fa-[a-z0-9-]+))/g)) {
