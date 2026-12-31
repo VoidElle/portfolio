@@ -55,7 +55,7 @@ const portfolio: Project[] = [
         category: "mobile",
         imgUrl: soilcueImage,
         stack: ["Flutter", "Dart", "SQLite", "Android", "iOS"],
-        link: "https://soilcue.lucadelcorona.com",
+        link: "https://www.soilcue.lucadelcorona.com",
         caseStudy: "soilcue"
     },
     {

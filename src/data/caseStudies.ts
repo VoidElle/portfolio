@@ -133,7 +133,7 @@ export const caseStudies: CaseStudy[] = [
         stack: ["Flutter", "Dart", "SQLite", "Android", "iOS"],
         coverImg: soilcueImage,
         coverCaptionKey: "caseStudies.soilcue.coverCaption",
-        liveUrl: "https://soilcue.lucadelcorona.com",
+        liveUrl: "https://www.soilcue.lucadelcorona.com",
         sections: [
             {
                 id: "overview",

@@ -177,7 +177,7 @@ Pages are default-exported components in `src/pages/`. `Home` is the scroll colu
 reads `useParams().slug`, resolves it with `getCaseStudy`, and renders the `caseStudies.notFound.*`
 fallback when the slug is unknown. Each page renders its own `Footer`; the layout does not.
 
-The Soilcue app has its own site and repository (`soilcue-website`, https://soilcue.lucadelcorona.com). Here it is only a project;
+The Soilcue app has its own site and repository (`soilcue-website`, https://www.soilcue.lucadelcorona.com). Here it is only a project;
 `vercel.json` redirects `/soilcue/*` there for good: keep the redirect, old links and shared previews use it.
 
 The `heroPreload` plugin in `vite.config.js` asks for the hero image early, on `/` alone (inline script). Space Grotesk and Parkinsans are
